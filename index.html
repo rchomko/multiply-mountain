@@ -538,6 +538,7 @@ td.n{font:600 17px Fredoka,sans-serif}
       </div></details>
       <details><summary>Players, versus and your climber</summary><div class="hb">
         <ul><li>Add players with <b>+ Add player</b>. Each one keeps their own records and settings.</li>
+        <li>To <b>delete a player</b>, open their <b>Profile</b> and tap <b>Delete [name]…</b> at the bottom. It warns you first, offers to save a backup, and asks you to tap twice. With only one player, there's nothing to delete.</li>
         <li><b>Versus:</b> pick two players. They take turns on the same cards, and the faster climber wins.</li>
         <li>Tap the <b>gear</b> to change the name, hairstyle, cap, clothes and colors. The climber on the mountain matches.</li></ul>
       </div></details>
@@ -2450,7 +2451,7 @@ function openDel(pid){
   if (live().length < 2) return;
   delPid = pid; delArm = false; const n = nameOf(pid);
   $('delH').textContent = 'Delete ' + n + '?';
-  $('delTxt').innerHTML = '<b>This can’t be undone.</b> It removes ' + esc(n) + ' from the players and deletes all of their timed runs, best times, practice sessions, camps, badges and geodes, for both Climb and Dig, on this device and in the data file. Other players are not affected.';
+  $('delTxt').innerHTML = '<b>Without a backup, this can’t be undone.</b> It removes ' + esc(n) + ' from the players and deletes all of their timed runs, best times, practice sessions, camps, badges and geodes, for both Climb and Dig, on this device and in the data file. Other players are not affected.';
   $('delNote').hidden = true; $('delSave').disabled = false; $('delSave').textContent = 'Save a copy first';
   delUI(); $('delVeil').hidden = false;
 }

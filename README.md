@@ -111,9 +111,12 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 
 ## Updates
 
-**Current version: 1.62.** The version number is shown at the bottom of the app's Help screen (the **?** button). Big updates go up a whole step (1.5 → 1.6). Small fixes go up a little (1.5 → 1.51).
+**Current version: 1.63.** The version number is shown at the bottom of the app's Help screen (the **?** button). Big updates go up a whole step (1.5 → 1.6). Small fixes go up a little (1.5 → 1.51).
 
 New versions go live here as soon as they're published. On the iPad or computer, close the app and open it again to get the latest version. Records and settings are kept.
+
+### 1.63 — December 15, 2026
+- **Delete a player** from the bottom of their Profile. A warning explains what will be deleted (all their records in Climb and Dig), offers to save a backup first, and needs a second tap. Opening that backup later brings the player back.
 
 ### 1.62 — December 15, 2026
 - The Data button names its world ("Climbing Data" or "Digging Data") and opens that world's data.
