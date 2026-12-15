@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:16px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;border-radius:12px;min-height:44px;padding:0 20px;font:600 18px Fredoka,sans-serif;cursor:pointer}
 .seg button.on{background:var(--card);box-shadow:0 2px 0 var(--line)}
-.seg.three{grid-template-columns:repeat(3,auto)}.ios .seg.three{grid-template-columns:repeat(2,auto)}.ios [data-m=voice]{display:none}.seg.three button{padding:0 14px;font-size:16px}
+.seg.three{grid-template-columns:repeat(3,auto)}.seg.four{grid-template-columns:repeat(4,auto)}.seg.four button{padding:0 14px;font-size:16px}@media(max-width:600px){.seg.four{grid-template-columns:repeat(2,auto)}}.ios .seg.three{grid-template-columns:repeat(2,auto)}.ios [data-m=voice]{display:none}.seg.three button{padding:0 14px;font-size:16px}
 #say{font:600 22px Nunito,sans-serif;padding:14px 16px;border-radius:16px;border:0;min-height:56px;width:100%;background:rgba(255,255,255,.95);color:#14213d;box-shadow:0 5px 0 var(--bg2)}
 .kb .fc{padding:18px 16px 14px}.kb .q{font-size:clamp(56px,13vw,96px)}
 .tile.slowt{background:light-dark(#fff1cc,#3a3010)}
@@ -145,8 +145,13 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 @keyframes bigHop{40%{transform:translateY(-26px) rotate(-8deg)}100%{transform:translateY(-6px)}}
 .camp text{font:700 11px Fredoka,sans-serif}
 /* music toggle */
-.mus{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;min-height:44px;font:600 16px Fredoka,sans-serif;cursor:pointer}
-.mus svg{width:20px;height:20px}
+.mus{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:50%;padding:0;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.mus span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mus[aria-pressed="true"]{background:rgba(255,255,255,.22)}
+.mus[aria-pressed="false"]::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2.6px;margin-top:-1.3px;border-radius:2px;background:rgba(255,255,255,.85);transform:rotate(-45deg)}
+#volPop{position:fixed;z-index:60;background:var(--card);border-radius:999px;padding:14px 8px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:grid;place-items:center;touch-action:none}
+#volPop input{writing-mode:vertical-lr;direction:rtl;width:28px;height:150px;margin:0;accent-color:#174ea8;cursor:pointer}
+.mus svg{width:22px;height:22px}
 .mus[aria-pressed=false] .wave{display:none}
 .mus[aria-pressed=true]{background:rgba(255,255,255,.16)}
 #splash .corner{position:absolute;top:16px;right:16px;display:flex;flex-direction:column-reverse;gap:8px;align-items:flex-end}
@@ -307,7 +312,7 @@ td.n{font:600 17px Fredoka,sans-serif}
     <p class="note" id="mNote" style="margin-top:8px"></p>
     <button class="more" id="micSetupBtn">Set up and test the microphone</button>
     <h3>Background music</h3>
-    <div class="seg three" id="musicStyle" role="group" aria-label="Music style"><button data-ms="beat">Bouncy beat</button><button data-ms="calm">Calm space</button><button data-ms="brown">Brown noise</button></div>
+    <div class="seg four" id="musicStyle" role="group" aria-label="Music style"><button data-ms="beat">Bouncy beat</button><button data-ms="calm">Calm space</button><button data-ms="brown">Brown noise</button><button data-ms="none">No music</button></div>
     <p class="note" id="musicNote" style="margin-top:8px"></p>
 
     <div class="go">
@@ -591,7 +596,7 @@ const savePrefsLocal = () => lsSet(PREF_KEY, { cur, mode, vsPick, set: setId, me
 // a new session, a cleared browser or a move to another device; the newest copy wins
 const SYNC_KEY = 'ttf-sync-v1';
 const settingsNow = () => ({ kind: 'prefs', cur, mode, vsPick, set: setId, method: prefs.method,
-  music: { on: musPref.on, style: musPref.style }, mic: micState, kb: kbState, upd: lsGet(SYNC_KEY, 0) || 0 });
+  music: { on: musPref.on, style: musPref.style, vol: musPref.vol }, mic: micState, kb: kbState, upd: lsGet(SYNC_KEY, 0) || 0 });
 function syncSettings(){ setTimeout(() => { lsSet(SYNC_KEY, Date.now()); cloudSet('prefs', settingsNow()); fileChanged(); }, 0); }
 const savePrefs = () => { savePrefsLocal(); syncSettings(); };
 function applySettings(st){
@@ -604,7 +609,8 @@ function applySettings(st){
   if (st.music) {
     if (typeof st.music.on === 'boolean') musPref.on = st.music.on;
     if (['beat','calm','brown'].includes(st.music.style)) musPref.style = st.music.style;
-    lsSet(MUS_KEY, { on: musPref.on, style: musPref.style });
+    if (st.music.vol >= 0 && st.music.vol <= 1) musPref.vol = st.music.vol;
+    lsSet(MUS_KEY, { on: musPref.on, style: musPref.style, vol: musPref.vol });
     if (!musPref.on && Music.on) Music.stop();
     musicUI();
   }
@@ -1042,7 +1048,8 @@ $('delBtn').addEventListener('click', () => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('veil').hidden) closeName(); });
 
 /* ---------- voice ---------- */
-let dict = null, nativeRec = null, listening = false, wantMic = true, dictStop = null, dictRetry = 0, dictFails = 0;
+let dict = null, nativeRec = null, listening = false, wantMic = true, dictStop = null, dictRetry = 0, dictFails = 0, micTry = 0, blockedOnce = false;
+const used = new Map();   // how many numbers of each recognition result were already used, so old words never answer a new card
 const NativeSR = window.SpeechRecognition || window.webkitSpeechRecognition;
 (async () => {
   try { dict = await claude.use('dictation'); } catch (e) { dict = null; }
@@ -1063,6 +1070,7 @@ const NativeSR = window.SpeechRecognition || window.webkitSpeechRecognition;
 setTimeout(() => { if (!dict && $('micNote').textContent.startsWith('Checking')) $('micNote').textContent = NativeSR ? 'Voice answers will be tried in this browser; the number pad always works.' : 'Voice answers need Chrome or Edge. The number pad works everywhere.'; }, 4000);
 
 function startMic(){
+  micTry = performance.now();
   if (dict) {
     // never start while a stop is still finishing, or the late stop ends the new session
     const go = () => dict.start().then(() => { dictFails = 0; if (setupOpen && micStep === 'ask') setStep('listen'); }).catch(err => { listening = false; dictFails++; const m = String(err && (err.message || err.code || err));
@@ -1073,20 +1081,30 @@ function startMic(){
   if (!NativeSR) { if (setupOpen) setStep('none'); micUI('No voice in this browser — use the number pad'); return; }
   if (nativeRec) { const o = nativeRec; o.onend = o.onresult = o.onerror = o.onstart = null; try { o.abort(); } catch (e) {} }   // only one recogniser at a time
   try {
+    used.clear();
     nativeRec = new NativeSR(); nativeRec.lang = 'en-US'; nativeRec.continuous = true; nativeRec.interimResults = true;
-    nativeRec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) heard(e.results[i][0].transcript, e.results[i].isFinal); };
-    nativeRec.onstart = () => { listening = true; micUI(); if (setupOpen && micStep === 'ask') setStep('listen'); };
+    nativeRec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) heard(e.results[i][0].transcript, e.results[i].isFinal, i); };
+    nativeRec.onstart = () => { listening = true; blockedOnce = false; micUI(); if (setupOpen && micStep === 'ask') setStep('listen'); };
     // a fresh recogniser on every restart is the most reliable
     nativeRec.onend = () => { listening = false; micUI(); if (wantMic && (playing || setupOpen) && micState !== 'denied') setTimeout(() => { if (!listening && (playing || setupOpen)) startMic(); }, 250); };
-    nativeRec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { wantMic = false; micDenied(); micUI('Microphone blocked — use the number pad'); } };
+    nativeRec.onerror = e => {
+      if (e.error !== 'not-allowed' && e.error !== 'service-not-allowed') return;   // no-speech, network, aborted: the restart handles them
+      if (micState === 'ok' && !blockedOnce) { blockedOnce = true; return; }        // a one-off refusal after it worked: try once more before giving up
+      wantMic = false; micDenied(); micUI('Microphone blocked — use the number pad');
+    };
     nativeRec.start();
-  } catch (e) { micUI('No voice in this browser — use the number pad'); }
+  } catch (e) { micUI('Microphone restarting…'); }   // the watchdog tries again
 }
 function stopMic(){ clearTimeout(dictRetry); if (dict) { const st = dict.stop().catch(() => {}); dictStop = st; st.then(() => { if (dictStop === st) dictStop = null; }); } if (nativeRec) { try { nativeRec.stop(); } catch (e) {} } listening = false; micUI(); }
 function micUI(msg){
   if (typeof Music !== 'undefined') Music.duck(listening ? .35 : 1);
   $('micBtn').classList.toggle('on', listening);
   $('micText').textContent = msg || (listening ? 'Listening… say the answer' : 'Microphone off — tap to talk');
+}
+// if the browser quietly stops listening mid-run, switch the microphone back on
+function micWatch(){
+  if (!playing || setupOpen || answerBy !== 'voice' || !wantMic || listening || micState === 'denied') return;
+  if (performance.now() - micTry > 2500) startMic();
 }
 $('micBtn').addEventListener('click', () => { if (listening) { wantMic = false; stopMic(); } else { wantMic = true; startMic(); } });
 
@@ -1156,9 +1174,10 @@ function enterPlay(pid){
   $('play').classList.toggle('kb', answerBy === 'kb');
   $('say').hidden = answerBy !== 'kb'; $('pad').hidden = answerBy === 'kb'; $('micBtn').hidden = answerBy !== 'voice';
   if (answerBy === 'kb') { $('say').value = ''; consumed = 0; $('say').focus(); }
-  else if (answerBy === 'voice' && wantMic) startMic(); else micUI();
+  else if (answerBy === 'voice') { wantMic = true; startMic(); } else micUI();
   t0 = performance.now(); $('clock').textContent = pr ? '10:00 left' : '0:00';
   clearInterval(tick); tick = setInterval(() => {
+    micWatch();
     const el = performance.now() - t0;
     if (!pr) { $('clock').textContent = fmtC(el); return; }
     const left = PR_MS - el;
@@ -1181,20 +1200,20 @@ function showCard(){
 }
 const answerOf = () => deck[idx][0] * deck[idx][1];
 
-function heard(text, final){
+function heard(text, final, key = 'd'){
   if (setupOpen) return setupHeard(text, final);
-  if (!playing || locked) { if (final) skip = 0; else if (locked) skip = Math.max(skip, numbersIn(text).length); return; }
-  const nums = numbersIn(text).slice(skip);
-  if (final) skip = 0;
-  if (!nums.length) return;
+  const all = numbersIn(text), base = used.get(key) || 0;
+  const done = () => { if (final && key === 'd') used.delete('d'); };   // Claude dictation starts a fresh text after each final
+  if (!playing || locked) { used.set(key, Math.max(base, all.length)); done(); return; }
+  const nums = all.slice(base);
+  if (!nums.length) { done(); return; }
   const n = nums[nums.length - 1];
   $('ans').textContent = n;
-  if (n === answerOf()) correct(text, final);
-  else if (final) wrong();
+  if (n === answerOf()) { used.set(key, all.length); done(); correct(text, final); }
+  else if (final) { used.set(key, all.length); done(); wrong(); }
 }
 function correct(text, final){
   locked = true;
-  skip = final ? 0 : numbersIn(text).length;
   const [a, b] = deck[idx];
   times.push({ f: a + '×' + b, ms: performance.now() - cardT0, miss: tries });
   $('ans').textContent = answerOf();
@@ -1421,10 +1440,11 @@ setTimeout(() => { deviceReady = true; renderMethod(); }, 2500);
 // Steady tempo, no words, a short repeating loop and a low volume: the kind of background
 // sound usually suggested for focus. Brown noise is a soft, even whoosh.
 const MUS_KEY = 'ttf-music-v1';
-const musPref = { on: true, style: 'beat', ...lsGet(MUS_KEY, {}) };
+const musPref = { on: true, style: 'beat', vol: 1, ...lsGet(MUS_KEY, {}) };
+if (!(musPref.vol >= 0 && musPref.vol <= 1)) musPref.vol = 1;
 const Music = (() => {
   let ctx = null, master, nb, brownBuf, timer = null, nextT = 0, step = 0, noise = null, on = false, duckBy = 1;
-  const VOL = { beat: .55, calm: .6, brown: .5 };
+  const VOL = { beat: .55, calm: .6, brown: .25 };
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   const CHORDS = [[60,64,67],[55,59,62],[57,60,64],[53,57,60]];   // C, G, A minor, F
   const ARP = [0,1,2,3,2,1,2,0], MASK = [1,0,1,1,0,1,1,1];
@@ -1473,7 +1493,7 @@ const Music = (() => {
     }
   }
   function tick(){ while (nextT < ctx.currentTime + .15) { playStep(step, nextT); nextT += 60 / bpm() / 2; step++; } }
-  function level(){ return on ? VOL[musPref.style] * duckBy : 0; }
+  function level(){ return on ? VOL[musPref.style] * duckBy * musPref.vol : 0; }
   function fade(){ if (ctx) master.gain.setTargetAtTime(level(), ctx.currentTime, .15); }
   function startSound(){
     stopSound();
@@ -1489,21 +1509,52 @@ const Music = (() => {
     stop(){ on = false; fade(); setTimeout(() => { if (!on) stopSound(); }, 500); },
     restyle(){ if (on && ctx) { startSound(); fade(); } },
     duck(x){ duckBy = x; fade(); },
+    volume(){ fade(); },
     get on(){ return on; }
   };
 })();
 function musicUI(){
-  for (const b of document.querySelectorAll('[data-music]')) { b.setAttribute('aria-pressed', String(Music.on)); b.querySelector('span').textContent = Music.on ? 'Music on' : 'Music off'; }
-  for (const b of document.querySelectorAll('[data-ms]')) b.classList.toggle('on', b.dataset.ms === musPref.style);
-  $('musicNote').textContent = musPref.style === 'brown'
+  for (const b of document.querySelectorAll('[data-music]')) { b.setAttribute('aria-pressed', String(Music.on)); b.querySelector('span').textContent = Music.on ? 'Music on' : 'Music off'; b.title = (Music.on ? 'Music on: tap to mute' : 'Music off: tap to play') + ', press and hold for volume'; }
+  for (const b of document.querySelectorAll('[data-ms]')) b.classList.toggle('on', musPref.on ? b.dataset.ms === musPref.style : b.dataset.ms === 'none');
+  $('musicNote').textContent = !musPref.on ? 'No background sound. Pick a style to turn music back on, or tap the music note at the top.' : musPref.style === 'brown'
     ? 'A soft, steady whoosh with no tune at all. Some kids with ADHD find it the easiest sound to focus with.'
     : (musPref.style === 'calm' ? 'Slow, gentle chords with no beat.' : 'A light, steady beat with no words.') + ' It plays quietly and drops lower while she’s talking her answers.';
 }
-const saveMus = () => { lsSet(MUS_KEY, { on: musPref.on, style: musPref.style }); syncSettings(); };
+// press and hold a music button: a volume slider appears beside it until it's left alone for a moment
+let volHeld = false, holdT = 0, volHide = 0;
+const volPop = document.createElement('div'); volPop.id = 'volPop'; volPop.hidden = true;
+volPop.innerHTML = '<input id="volR" type="range" min="0" max="100" step="1" aria-label="Music volume" aria-orientation="vertical">';
+document.body.appendChild(volPop);
+function openVol(btn){
+  const r = btn.getBoundingClientRect(), w = 44;
+  volPop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+  volPop.style.top = (r.bottom + 8) + 'px';
+  $('volR').value = Math.round(musPref.vol * 100);
+  volPop.hidden = false; armVolHide();
+}
+const armVolHide = () => { clearTimeout(volHide); volHide = setTimeout(() => { volPop.hidden = true; }, 2500); };
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-music]');
+  if (!b) { if (!volPop.hidden && !e.target.closest('#volPop')) volPop.hidden = true; return; }
+  volHeld = false; clearTimeout(holdT);
+  holdT = setTimeout(() => { volHeld = true; openVol(b); }, 500);
+});
+for (const t of ['pointerup', 'pointercancel', 'pointerleave']) document.addEventListener(t, e => { if (e.target.closest && e.target.closest('[data-music]')) clearTimeout(holdT); }, true);
+document.addEventListener('contextmenu', e => { if (e.target.closest('[data-music]')) e.preventDefault(); });
+$('volR').addEventListener('input', () => {
+  musPref.vol = +$('volR').value / 100;
+  if (!Music.on && musPref.vol > 0) { musPref.on = true; Music.play(); musicUI(); }
+  Music.volume(); armVolHide();
+});
+$('volR').addEventListener('change', () => saveMus());
+volPop.addEventListener('pointerdown', armVolHide);
+const saveMus = () => { lsSet(MUS_KEY, { on: musPref.on, style: musPref.style, vol: musPref.vol }); syncSettings(); };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-music]');
+  if (b && volHeld) { volHeld = false; return; }   // a press-and-hold opened the volume, so it isn't a tap
   if (b) { musPref.on = !Music.on; saveMus(); musPref.on ? Music.play() : Music.stop(); musicUI(); return; }
   const st = e.target.closest('[data-ms]');
+  if (st && st.dataset.ms === 'none') { musPref.on = false; saveMus(); Music.stop(); musicUI(); return; }
   if (st) { musPref.style = st.dataset.ms; saveMus(); if (!Music.on) { musPref.on = true; saveMus(); Music.play(); } else Music.restyle(); musicUI(); }
 });
 // browsers only allow sound after a tap: start it on the first one if it was left on
