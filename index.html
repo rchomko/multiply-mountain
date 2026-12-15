@@ -426,7 +426,7 @@ td.n{font:600 17px Fredoka,sans-serif}
         <li><b>On iPad, talking does nothing:</b> choose <b>iPad keyboard mic</b> and use the 🎤 key on the keyboard.</li>
         <li><b>Records are missing on another device:</b> records stay on each device unless both use the same data file.</li></ul>
       </div></details>
-      <div class="row hDone"><button class="btn" id="hDone">Done</button></div>
+      <div class="row hDone" style="justify-content:space-between;align-items:center"><button class="btn" id="hDone">Done</button><span class="note" id="verNote">Version <span id="appVer"></span></span></div>
     </div>
   </section>
   <section id="avatar" hidden>
@@ -643,6 +643,7 @@ function factStats(pid){
 }
 const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
 
+const APP_VER = '1.4';   // bump with every published change; listed under Updates in README.md
 /* ---------- spoken-number parsing ---------- */
 const ONES = {zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -1946,6 +1947,7 @@ $('aNameIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preve
 $('pAvBtn').addEventListener('click', () => openAvatar(profId, 'profile'));
 $('helpBtn').addEventListener('click', () => { show('help'); for (const d of document.querySelectorAll('#help details')) d.open = d === document.querySelector('#help details'); });
 $('hDone').addEventListener('click', openSplash);
+$('appVer').textContent = APP_VER;
 $('aDone').addEventListener('click', () => { saveAName(); if (avFrom === 'profile') openProfile(profId); else openSplash(); });
 $('pMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { updatePlayer(profId, { method: b.dataset.m }); prefs.method = b.dataset.m; savePrefs(); renderProfile(); } });
 $('pGoal').addEventListener('change', () => { updatePlayer(profId, { goal: +$('pGoal').value || null }); });

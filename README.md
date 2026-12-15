@@ -97,21 +97,33 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 
 ## Updates
 
+**Current version: 1.4.** The version number is shown at the bottom of the app's Help screen (the **?** button). Each release is also tagged in this repo (`v1.0`, `v1.1` and so on).
+
 New versions go live here as soon as they're published. On the iPad or computer, close the app and open it again to get the latest version. Records and settings are kept.
 
-### December 15, 2026
-- **Help screen:** a new **?** button under the gear on the start screen. It explains installing, answering, climbing, Practice Mode, records, music, saving and troubleshooting.
-- **Home button:** a **Home** button at the top of every screen goes back to the start screen. It's hidden during a run, where **Stop** is shown.
+### 1.4 — December 15, 2026
+- **Help screen:** a new **?** button under the gear on the start screen. It explains installing, answering, climbing, Practice Mode, records, music, saving and troubleshooting. The version number is shown at the bottom.
+
+### 1.3 — December 15, 2026
 - **Ready, Set, Go:** a countdown before each run gives the microphone time to wake up, and the clock starts on "Go!".
 - **Looser voice answers for big numbers:** "one hundred twenty", "one-twenty", "one twenty" and "one two zero" all count for 120. The same goes for 108, 144 and the rest.
-- **More reliable voice answers:** the working microphone test carries straight into the run. If the microphone hears speech but returns no words, it restarts on its own, and a one-time permission glitch no longer turns voice off for good. Add `?micdebug` to the address to see a live microphone log.
+- **Voice carries over from the mic test:** the working microphone test carries straight into the run. If the microphone hears speech but returns no words, it restarts on its own.
+- **Home button:** a **Home** button at the top of every screen goes back to the start screen. It's hidden during a run, where **Stop** is shown.
+
+### 1.2 — December 15, 2026
 - **Reset all history:** a button at the bottom of Records. It can save a backup file first, asks twice before deleting, and can reset everyone or one player.
 - **Music button:** now just a ♪ icon. One tap mutes it, and a line across the circle shows it's off. Press and hold it for a volume slider. There's a new **No music** choice, and brown noise is half as loud.
-- **Settings remembered:** the player, set, mode, answer method, music and volume are kept between visits and copied into the data file.
+- **Voice stays on for the whole run:** a one-time permission glitch no longer turns voice off for good. Add `?micdebug` to the address to see a live microphone log.
+
+### 1.1 — December 15, 2026
 - **Name box** on the Customize your climber screen.
+- **Settings remembered:** the player, set, mode, answer method, music and volume are kept between visits and copied into the data file.
+- **Mic test fix:** voice answers no longer stop right after the microphone test.
+
+### 1.0 — December 15, 2026
 - **First release on GitHub Pages** as a Home Screen web app that works offline.
 
-### Before GitHub
+### Before 1.0
 The app was first built and tested as a Claude artifact. These pieces came first:
 - flashcards with voice answers and timed records
 - the mountain and its ten camps
