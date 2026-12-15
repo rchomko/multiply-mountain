@@ -51,6 +51,12 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 - The session ends by pointing to the next climb ("Climb to Camp N!"). After the summit, it suggests racing the slowest facts.
 - **Practice days this week:** Sunday to Saturday dots on the start screen. A day counts once a full session is done.
 
+### Dig Down (division)
+- **Climb × / Dig ÷ switch** on the start screen. Every set, practice session, record and data page works for division too, kept separate from multiplication.
+- **Geodes:** each level cracks open a geode at a real deep place, getting deeper each time: Carlsbad Caverns, Lechuguilla Cave, Lake Baikal, the Grand Canyon, Veryovkina Cave, Mponeng Gold Mine, the Java Trench, the Puerto Rico Trench, the Tonga Trench and the Mariana Trench.
+- **In Space Mode:** an asteroid dig through rare space minerals: olivine, pyroxene, chondrules, troilite, kamacite, schreibersite, osbornite, CAIs, silicon carbide stardust and nanodiamonds.
+- **Division hints** in practice: "Think: 7 × ? = 28".
+
 ### Records and progress
 - **Climbing data page** for each player:
   - a heat map of all 144 facts, colored by speed
@@ -105,9 +111,20 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 
 ## Updates
 
-**Current version: 1.51.** The version number is shown at the bottom of the app's Help screen (the **?** button). Big updates go up a whole step (1.5 → 1.6). Small fixes go up a little (1.5 → 1.51).
+**Current version: 1.6.** The version number is shown at the bottom of the app's Help screen (the **?** button). Big updates go up a whole step (1.5 → 1.6). Small fixes go up a little (1.5 → 1.51).
 
 New versions go live here as soon as they're published. On the iPad or computer, close the app and open it again to get the latest version. Records and settings are kept.
+
+### 1.6 — December 15, 2026
+- **Dig Down (division):** a new **Climb × / Dig ÷** switch on the start screen. Digging uses the same facts turned around (28 ÷ 7 = 4).
+  - You tunnel down through rock layers instead of climbing up.
+  - Each set digs to a new level and cracks open a **geode** named for a real deep place, from Carlsbad Caverns down to the Mariana Trench.
+  - Digging has its own records, levels, geodes and data page.
+  - The ÷ 1 to ÷ 12 sets each divide by one number.
+  - Practice hints turn division back into multiplication: "Think: 7 × ? = 28".
+- **Digging in Space Mode:** you dig into an asteroid. Its geodes are rare minerals from asteroids and comets, from olivine down to stardust nanodiamonds.
+- **Switch sounds:** a spacey shimmer for Space Mode, water bubbles for Earth, crumbling rock for Dig, and a wind-and-chime "summit" sound for Climb.
+- Version numbers: small fixes now go up a little (1.51), and bigger features go up a whole step (1.6).
 
 ### 1.51 — December 15, 2026
 - The tiny planet is now better hidden.
@@ -156,9 +173,6 @@ The app was first built and tested as a Claude artifact. These pieces came first
 - Practice Mode
 - focus music
 - the `.multiplymountain` data file
-
-## Planned
-- **Division mode:** the same facts in reverse (56 ÷ 8), with its own sets and records.
 
 ## How it was created
 

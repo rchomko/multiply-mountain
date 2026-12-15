@@ -162,6 +162,24 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .gear svg{width:24px;height:24px}
 #helpBtn svg{width:30px;height:30px}#gearBtn:hover svg{transform:rotate(40deg);transition:transform .3s}
 
+/* dig mode: division goes down into the ground (or into an asteroid in Space Mode) */
+.digSc,.digSp,.digOnly{display:none}
+html.dig .earthSc,html.dig.space .marsSc,html.dig .climbOnly{display:none}
+html.dig:not(.space) .digSc,html.dig.space .digSp,html.dig .digOnly{display:inline}
+html.dig:not(.space){--bg:#5a3a22;--bg2:#3f2817}
+html.dig:not(.space) body{background:#5a3a22}
+html.dig:not(.space) #splash{background:#3f2817}
+html.dig:not(.space) #splash .in>svg{filter:drop-shadow(0 10px 0 #24160c)}
+html.dig:not(.space) #splash h1{text-shadow:0 5px 0 #24160c}
+html.dig:not(.space) #splash p{color:#f3dcc0}
+html.dig .burst s{background:#8b5a33;clip-path:polygon(20% 0,85% 12%,100% 60%,62% 100%,8% 78%,0 30%)}
+html.dig .burst s:nth-child(3n){background:#c77dff}html.dig .burst s:nth-child(3n+1){background:#5e3a22}
+html.dig.space .burst s:nth-child(3n){background:#7fae3a}
+.opSw{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.14);margin-top:6px}
+.opSw button{border:0;background:transparent;color:#fff;font:500 18px/1 Fredoka,sans-serif;padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+.opSw button b{font-weight:700}
+.opSw button[aria-pressed=true]{background:#fff;color:#14213d}
+
 /* space mode */
 .marsSc{display:none}html.space .marsSc{display:inline}html.space .earthSc{display:none}
 html.space{--bg:#1b1240;--bg2:#120b2b}
@@ -335,25 +353,61 @@ td.n{font:600 17px Fredoka,sans-serif}
           <path d="M0 376 Q100 362 200 376 T400 376 L400 400 L0 400Z" fill="#9c4020"/>
           <g fill="#6f2b14"><ellipse cx="50" cy="370" rx="12" ry="5"/><ellipse cx="74" cy="374" rx="7" ry="3.5"/><ellipse cx="338" cy="370" rx="12" ry="5"/><ellipse cx="358" cy="375" rx="6" ry="3"/></g>
         </g>
-        <polyline points="200,384 110,355 275,318 140,288 258,258 160,228 240,200 176,172 228,146 188,124 212,104 200,74" fill="none" stroke="#fff4c7" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/>
-          <g id="camps"></g>
-          <line x1="200" y1="74" x2="200" y2="34" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+        <g class="climbOnly"><polyline points="200,384 110,355 275,318 140,288 258,258 160,228 240,200 176,172 228,146 188,124 212,104 200,74" fill="none" stroke="#fff4c7" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="digSc">
+          <rect width="400" height="92" fill="#8fd0ff"/><circle cx="342" cy="40" r="20" fill="#ffd44d"/>
+          <path d="M252 84 L298 38 L344 84Z" fill="#6f8fd6"/><path d="M298 38 L344 84 L298 84Z" fill="#5a78c2"/><path d="M298 38 L309 49 L303 47 L298 52 L293 47 L287 49Z" fill="#fff"/>
+          <g class="cloud" fill="#fff"><ellipse cx="70" cy="34" rx="30" ry="11"/><ellipse cx="88" cy="26" rx="18" ry="10"/></g>
+          <rect y="80" width="400" height="320" fill="#a77447"/>
+          <rect y="78" width="400" height="12" fill="#3bbf6e"/><path d="M0 90 Q100 84 200 90 T400 90 L400 96 L0 96Z" fill="#2fa45c"/>
+          <path d="M0 160 Q100 150 200 162 T400 158 L400 400 L0 400Z" fill="#8b5a33"/>
+          <path d="M0 240 Q100 230 200 244 T400 238 L400 400 L0 400Z" fill="#6e4426"/>
+          <path d="M0 310 Q100 302 200 314 T400 308 L400 400 L0 400Z" fill="#4f2f1b"/>
+          <g fill="none" stroke="#5e3a22" stroke-width="2.2" stroke-linecap="round"><path d="M40 92 q4 14 -2 26 M40 104 q8 6 10 16 M352 92 q-4 12 2 22 M352 104 q-8 6 -9 14"/></g>
+          <path d="M62 204 a6 6 0 1 1 -6 -6 a10 10 0 1 1 10 10" fill="none" stroke="#e8d3b0" stroke-width="2.2" stroke-linecap="round"/>
+          <g fill="#c49a6c"><ellipse cx="320" cy="122" rx="7" ry="4"/><ellipse cx="80" cy="140" rx="5" ry="3"/><ellipse cx="350" cy="215" rx="6" ry="4"/></g>
+          <g fill="#3a2414"><ellipse cx="40" cy="282" rx="8" ry="5"/><ellipse cx="360" cy="290" rx="6" ry="4"/><ellipse cx="90" cy="345" rx="7" ry="4"/></g>
+          <polyline points="200,86 130,118 272,146 124,174 276,202 132,230 268,256 142,282 258,306 166,328 226,346 200,366" fill="none" stroke="#2a1a10" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="200" cy="372" r="58" fill="#c77dff" opacity=".18"/>
+          <ellipse cx="200" cy="374" rx="50" ry="24" fill="#1c120b"/>
+          <path d="M154.0 385.0 L172.0 380.0 L154.0 375.0Z" fill="#9b5de5"/><path d="M154.7 378.6 L173.4 378.1 L157.8 369.1Z" fill="#c77dff"/><path d="M159.8 372.3 L177.3 376.5 L165.7 364.2Z" fill="#4cc9f0"/><path d="M168.9 366.8 L183.5 375.1 L177.0 360.9Z" fill="#e0aaff"/><path d="M181.0 362.5 L191.3 374.3 L190.5 359.4Z" fill="#9b5de5"/><path d="M195.0 360.0 L200.0 374.0 L205.0 360.0Z" fill="#c77dff"/><path d="M209.5 359.4 L208.7 374.3 L219.0 362.5Z" fill="#4cc9f0"/><path d="M223.0 360.9 L216.5 375.1 L231.1 366.8Z" fill="#e0aaff"/><path d="M234.3 364.2 L222.7 376.5 L240.2 372.3Z" fill="#9b5de5"/><path d="M242.2 369.1 L226.6 378.1 L245.3 378.6Z" fill="#c77dff"/><path d="M246.0 375.0 L228.0 380.0 L246.0 385.0Z" fill="#4cc9f0"/>
+        </g>
+        <g class="digSp">
+          <rect width="400" height="400" fill="#0d0828"/>
+          <g fill="#fff" opacity=".85"><circle cx="241" cy="51" r="1"/><circle cx="74" cy="27" r="1.3"/><circle cx="7" cy="47" r="1.3"/><circle cx="241" cy="14" r="1"/><circle cx="287" cy="9" r="1.3"/><circle cx="198" cy="25" r="1.3"/><circle cx="235" cy="58" r="0.8"/><circle cx="90" cy="34" r="0.8"/><circle cx="60" cy="20" r="1.3"/><circle cx="306" cy="12" r="1.3"/><circle cx="200" cy="17" r="1"/><circle cx="108" cy="32" r="1.3"/><circle cx="219" cy="15" r="1"/><circle cx="111" cy="54" r="1"/><circle cx="178" cy="9" r="0.8"/><circle cx="366" cy="4" r="1"/><circle cx="32" cy="52" r="1"/><circle cx="75" cy="7" r="0.8"/><circle cx="221" cy="18" r="1.3"/><circle cx="5" cy="19" r="1.3"/><circle cx="105" cy="29" r="1"/><circle cx="8" cy="14" r="0.8"/></g>
+          <path d="M40 40 L92 22" stroke="#9fd8ff" stroke-width="7" stroke-linecap="round" opacity=".35"/><path d="M52 37 L92 22" stroke="#d9f1ff" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="94" cy="21" r="5" fill="#eaf8ff"/>
+          <path d="M-20 116 Q40 66 120 84 Q170 58 232 80 Q300 62 360 88 Q420 104 430 150 L430 420 L-30 420Z" fill="#6b6875"/>
+          <g fill="#55525e"><ellipse cx="96" cy="88" rx="16" ry="4"/><ellipse cx="300" cy="80" rx="12" ry="3.5"/><ellipse cx="200" cy="76" rx="8" ry="2.5"/></g>
+          <path d="M-20 196 Q100 182 200 196 T420 192 L420 420 L-20 420Z" fill="#5a5664"/>
+          <path d="M-20 276 Q100 264 200 278 T420 272 L420 420 L-20 420Z" fill="#4a4654"/>
+          <g fill="#7fae3a" opacity=".85"><ellipse cx="60" cy="230" rx="4" ry="2.5"/><ellipse cx="340" cy="226" rx="3" ry="2"/><ellipse cx="80" cy="310" rx="5" ry="3"/><ellipse cx="330" cy="318" rx="4" ry="2.5"/><ellipse cx="370" cy="150" rx="3" ry="2"/></g>
+          <g fill="#c9ced6"><circle cx="36" cy="150" r="2"/><circle cx="360" cy="262" r="2.2"/><circle cx="52" cy="350" r="1.8"/></g>
+          <polyline points="200,86 130,118 272,146 124,174 276,202 132,230 268,256 142,282 258,306 166,328 226,346 200,366" fill="none" stroke="#1a1522" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="200" cy="372" r="58" fill="#9be15d" opacity=".16"/>
+          <ellipse cx="200" cy="374" rx="50" ry="24" fill="#120f18"/>
+          <path d="M154.0 385.0 L172.0 380.0 L154.0 375.0Z" fill="#7fae3a"/><path d="M154.7 378.6 L173.4 378.1 L157.8 369.1Z" fill="#a8d65a"/><path d="M159.8 372.3 L177.3 376.5 L165.7 364.2Z" fill="#5d8a2a"/><path d="M168.9 366.8 L183.5 375.1 L177.0 360.9Z" fill="#c9ef8a"/><path d="M181.0 362.5 L191.3 374.3 L190.5 359.4Z" fill="#7fae3a"/><path d="M195.0 360.0 L200.0 374.0 L205.0 360.0Z" fill="#a8d65a"/><path d="M209.5 359.4 L208.7 374.3 L219.0 362.5Z" fill="#5d8a2a"/><path d="M223.0 360.9 L216.5 375.1 L231.1 366.8Z" fill="#c9ef8a"/><path d="M234.3 364.2 L222.7 376.5 L240.2 372.3Z" fill="#7fae3a"/><path d="M242.2 369.1 L226.6 378.1 L245.3 378.6Z" fill="#a8d65a"/><path d="M246.0 375.0 L228.0 380.0 L246.0 385.0Z" fill="#5d8a2a"/>
+        </g>
+        <g class="digOnly"><polyline points="200,86 130,118 272,146 124,174 276,202 132,230 268,256 142,282 258,306 166,328 226,346 200,366" fill="none" stroke="#ffe9a8" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="camps"></g>
+          <g class="climbOnly"><line x1="200" y1="74" x2="200" y2="34" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
           <path class="flag" d="M202 36 L238 44 L202 54Z" fill="#ff5a4e"/>
-          <path d="M213 41l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M213 41l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
           <g id="climber"><g class="hop">
             <rect x="-11" y="-24" width="13" height="17" rx="4" fill="#ff9f1c"/>
             <path id="clTail" d="M-6 -36 Q-14 -30 -10 -20 Q-6 -26 -4 -32Z" fill="#14213d" style="display:none"/>
             <rect id="clBody" x="-6" y="-26" width="14" height="20" rx="6" fill="#ff5a4e"/>
-            <circle class="clSkin" cx="1" cy="-33" r="7.5" fill="#f2c29b"/><path id="clHair" d="M-7 -35 Q1 -45 9 -35Z" fill="#14213d"/><circle id="clHelm" cx="1" cy="-33" r="10" fill="rgba(190,225,255,.25)" stroke="#e8eef8" stroke-width="2.6" style="display:none"/><path id="clCap" d="M-7 -34.5 Q1 -44 9 -34.5Z M5 -35.5 L13 -35 L12.6 -33.2 L5 -33.6Z" fill="#2f7cf6" style="display:none"/>
+            <circle class="clSkin" cx="1" cy="-33" r="7.5" fill="#f2c29b"/><path id="clHair" d="M-7 -35 Q1 -45 9 -35Z" fill="#14213d"/><circle id="clHelm" cx="1" cy="-33" r="10" fill="rgba(190,225,255,.25)" stroke="#e8eef8" stroke-width="2.6" style="display:none"/><path id="clHard" d="M-8.5 -35 Q1 -46.5 10.5 -35 L12.5 -34.3 L-10.5 -34.3Z" fill="#ffc63a" stroke="#c98f00" stroke-width="1" style="display:none"/><circle id="clLamp" cx="1" cy="-40.5" r="2.2" fill="#fff6b0" style="display:none"/><path id="clCap" d="M-7 -34.5 Q1 -44 9 -34.5Z M5 -35.5 L13 -35 L12.6 -33.2 L5 -33.6Z" fill="#2f7cf6" style="display:none"/>
             <path d="M-3 -6 L-6 4 M5 -6 L8 4" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+            <g id="clPick" style="display:none"><path d="M14 -27 L17 -41" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><path d="M10.5 -41.5 Q17 -46 24 -39.5" stroke="#5c6b80" stroke-width="2.8" fill="none" stroke-linecap="round"/></g>
             <path class="clSkin" d="M7 -20 L14 -28" stroke="#f2c29b" stroke-width="4" stroke-linecap="round"/>
           </g></g>
         </g>
       </svg>
       <h1>Multiply Mountain</h1>
-      <p>Climb to the top, one fact at a time!</p>
+      <p id="spSub">Climb to the top, one fact at a time!</p>
       <p class="hello" id="hello"></p>
       <div class="who"><div class="tag"><span class="tagav" id="tagAv"></span><span class="tagtx"><small id="tagLine">Today’s climber</small><b id="tagName"></b></span></div><button class="swp" id="swBtn">Switch Player</button><div id="swList" hidden></div></div>
+      <div class="opSw" role="group" aria-label="Climb or dig"><button data-op="mul" aria-pressed="true"><b>Climb</b> ×</button><button data-op="div" aria-pressed="false"><b>Dig</b> ÷</button></div>
       <div class="go2"><button class="btn" id="launchBtn">Start climbing!</button><button class="btn pr" id="practiceBtn">Practice · 10 min</button></div>
       <div class="wk"><span id="wkLabel">Practice this week</span><span class="week" id="wkDots"></span></div>
     </div>
@@ -456,6 +510,13 @@ td.n{font:600 17px Fredoka,sans-serif}
         <li><b>All 144</b> is the whole 1 × 1 to 12 × 12 deck, in a new random order each run.</li>
         <li><b>× 1 to × 12</b> practice one times table, both ways round.</li>
         <li><b>Slowest 20</b> drills the facts this player is slowest on. It unlocks after a few runs.</li></ul>
+      </div></details>
+      <details><summary>Dig Down (division)</summary><div class="hb">
+        <p>Switch between <b>Climb ×</b> and <b>Dig ÷</b> on the start screen. Dig uses the same facts turned around: 7 × 4 = 28 becomes <b>28 ÷ 7 = 4</b>.</p>
+        <ul><li>Instead of climbing up, you tunnel down. Each set digs to the next level and cracks open a <b>geode</b>, at real deep places all the way down to the Mariana Trench.</li>
+        <li>The <b>÷ 1 to ÷ 12</b> sets divide by one number, such as 7 ÷ 7 to 84 ÷ 7.</li>
+        <li>In Practice Mode the hint turns it back into multiplication: <b>Think: 7 × ? = 28</b>.</li>
+        <li>Digging has its own records, levels, geodes and data page, separate from climbing.</li></ul>
       </div></details>
       <details><summary>Practice Mode (10 minutes)</summary><div class="hb">
         <p>Tap <b>Practice · 10 min</b> on the start screen. Practice works on the facts in the set for the next camp, and missed facts come back sooner.</p>
@@ -731,13 +792,29 @@ for (let n = 1; n <= 12; n++) {
   SETS.push({ id:'t'+n, name: '× ' + n, sub: n + ' × 1 to ' + n + ' × 12', facts: f, group:'tab' });
 }
 const setById = id => SETS.find(s => s.id === id) || SETS[0];
+// Climb (×) or Dig (÷): the same facts both ways. A card [a, b] is a × b when climbing, and (a × b) ÷ b = a when digging.
+let opDiv = (lsGet('ttf-prefs-v1', {}) || {}).op === 'div';
+const opOf = r => r.op === 'div' ? 'div' : 'mul';
+const inOp = r => opOf(r) === (opDiv ? 'div' : 'mul');
+const fl = f => { const [a, b] = String(f).split('×').map(Number); return opDiv ? a * b + ' ÷ ' + b : a + ' × ' + b; };   // how a fact key reads in this world
+for (const sx of SETS) if (sx.group === 'tab') sx.mulFacts = sx.facts;
+function applyOpSets(){
+  for (const sx of SETS) {
+    if (sx.group !== 'tab') continue;
+    const n = +sx.id.slice(1);
+    sx.facts = opDiv ? Array.from({ length: 12 }, (_, i) => [i + 1, n]) : sx.mulFacts;
+    sx.name = (opDiv ? '÷ ' : '× ') + n;
+    sx.sub = opDiv ? n + ' ÷ ' + n + ' to ' + n * 12 + ' ÷ ' + n : n + ' × 1 to ' + n + ' × 12';
+  }
+}
+applyOpSets();
 const pairKey = f => { const [a, b] = f.split('×').map(Number); return Math.min(a, b) + '×' + Math.max(a, b); };
 // score each fact from this player's last 3 attempts at it: time plus 2 s per miss
 function factStats(pid){
   const m = new Map();
   const add = (f, ms, miss) => { const k = pairKey(f), e = m.get(k) || []; if (e.length < 3) e.push(ms + miss * 2000); m.set(k, e); };
   for (const r of runs) {
-    if (!r.complete || r.player !== pid) continue;
+    if (!r.complete || r.player !== pid || !inOp(r)) continue;
     if (r.facts) for (const [f, v] of Object.entries(r.facts)) add(f, v[0], v[1]);
     else if (r.slow) for (const x of r.slow) add(x.f, x.ms, 0);
   }
@@ -745,7 +822,7 @@ function factStats(pid){
 }
 const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
 
-const APP_VER = '1.51';   // bump with every published change; listed under Updates in README.md
+const APP_VER = '1.6';   // bump with every published change; listed under Updates in README.md
 /* ---------- spoken-number parsing ---------- */
 const ONES = {zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -782,11 +859,11 @@ let mode = prefs.mode === 'vs' ? 'vs' : 'solo';
 let vsPick = (prefs.vsPick || []).filter(id => players.some(p => p.id === id)).slice(0, 2);
 let setId = setById(prefs.set).id;
 let histAll = false, histShow = 15;
-const savePrefsLocal = () => lsSet(PREF_KEY, { cur, mode, vsPick, set: setId, method: prefs.method, space: spaceOn });
+const savePrefsLocal = () => lsSet(PREF_KEY, { cur, mode, vsPick, set: setId, method: prefs.method, space: spaceOn, op: opDiv ? 'div' : 'mul' });
 // every setting change is stamped and copied to the Claude account and the data file, so it survives
 // a new session, a cleared browser or a move to another device; the newest copy wins
 const SYNC_KEY = 'ttf-sync-v1';
-const settingsNow = () => ({ kind: 'prefs', cur, mode, vsPick, set: setId, method: prefs.method, space: spaceOn,
+const settingsNow = () => ({ kind: 'prefs', cur, mode, vsPick, set: setId, method: prefs.method, space: spaceOn, op: opDiv ? 'div' : 'mul',
   music: { on: musPref.on, style: musPref.style, vol: musPref.vol }, mic: micState, kb: kbState, upd: lsGet(SYNC_KEY, 0) || 0 });
 function syncSettings(){ setTimeout(() => { lsSet(SYNC_KEY, Date.now()); cloudSet('prefs', settingsNow()); fileChanged(); }, 0); }
 const savePrefs = () => { savePrefsLocal(); syncSettings(); };
@@ -798,6 +875,7 @@ function applySettings(st){
   if (st.set && SETS.some(x => x.id === st.set)) setId = st.set;
   if (['voice','kb','tap'].includes(st.method)) prefs.method = st.method;
   if (typeof st.space === 'boolean' && st.space !== spaceOn) { spaceOn = st.space; applySpace(); }
+  if ((st.op === 'div') !== opDiv && (st.op === 'div' || st.op === 'mul')) { opDiv = st.op === 'div'; applyOpSets(); applyOp(); }
   if (st.music) {
     if (typeof st.music.on === 'boolean') musPref.on = st.music.on;
     if (['beat','calm','brown'].includes(st.music.style)) musPref.style = st.music.style;
@@ -842,8 +920,57 @@ const PEAKS = {
     ['Olympus Mons', 'Mars', 'about 72,000 ft (22 km), 85,000 ft (26 km) from its base', 'The biggest volcano in the solar system!']]
 };
 let spaceOn = !!(lsGet(PREF_KEY, {}) || {}).space;
-const peaks = () => PEAKS[spaceOn ? 'space' : 'earth'];
+const peaks = () => PEAKS[(opDiv ? 'dig' : '') + (spaceOn ? 'space' : 'earth')];
+// Dig Down: geodes at real deep places, down to the Mariana Trench; in Space Mode, rare minerals from asteroids and comets
+PEAKS.digearth = [
+  ['Carlsbad Caverns', 'New Mexico, USA', '1,027 ft deep (313 m)', 'Giant underground rooms full of rock formations', '#9b5de5'],
+  ['Lechuguilla Cave', 'New Mexico, USA', '1,604 ft deep (489 m)', 'Famous for its rare, sparkly crystals', '#4cc9f0'],
+  ['Lake Baikal', 'Russia', '5,387 ft deep (1,642 m)', 'The deepest lake on Earth', '#00bbf9'],
+  ['Grand Canyon', 'Arizona, USA', 'about 6,000 ft deep (1,800 m)', 'Carved over millions of years by the Colorado River', '#ff9e00'],
+  ['Veryovkina Cave', 'Georgia (the country)', 'about 7,260 ft deep (2,212 m)', 'The deepest known cave on Earth', '#f15bb5'],
+  ['Mponeng Gold Mine', 'South Africa', 'about 13,000 ft deep (4 km)', 'The deepest mine on Earth', '#fee440'],
+  ['Java Trench', 'Indian Ocean', 'about 23,900 ft deep (7,290 m)', 'The deepest spot in the Indian Ocean', '#00f5d4'],
+  ['Puerto Rico Trench', 'Atlantic Ocean', 'about 27,600 ft deep (8,400 m)', 'The deepest spot in the Atlantic Ocean', '#80ed99'],
+  ['Tonga Trench', 'Pacific Ocean', 'about 35,700 ft deep (10,880 m)', 'The second-deepest spot in the ocean', '#e0aaff'],
+  ['Mariana Trench', 'Pacific Ocean', 'about 36,000 ft deep (11 km)', 'The deepest place on Earth!', '#c77dff']];
+PEAKS.digspace = [
+  ['Olivine', 'comet dust and meteorites', 'green crystals', 'On Earth’s surface it soon weathers away, but comet dust is full of it', '#7fae3a'],
+  ['Pyroxene', 'chondrite meteorites', 'dark crystals', 'Tough crystals that formed in the young solar system', '#5d6b3a'],
+  ['Chondrules', 'chondrite meteorites', 'tiny rock beads', 'Melted droplets older than Earth itself', '#b0a08a'],
+  ['Troilite', 'iron meteorites', 'bronze iron sulfide', 'Common in meteorites, very rare on Earth', '#b08d57'],
+  ['Kamacite', 'iron meteorites', 'iron-nickel space metal', 'Cut and polished, it shows a crisscross pattern', '#a7b0b8'],
+  ['Schreibersite', 'iron meteorites', 'iron-nickel phosphide', 'Almost never found naturally on Earth; it may have helped life begin', '#c2ad6a'],
+  ['Osbornite', 'meteorites and Comet Wild 2', 'golden titanium nitride', 'NASA’s Stardust mission brought some home from a comet', '#d4b24c'],
+  ['CAIs', 'the oldest meteorites', 'white and pink grains', 'The oldest solids in the solar system, about 4.57 billion years old', '#f2c6d4'],
+  ['Silicon carbide stardust', 'primitive meteorites', 'grains from other stars', 'Made around other stars before our Sun was born', '#5fc7c2'],
+  ['Nanodiamonds', 'primitive meteorites', 'tiny space diamonds', 'Diamonds smaller than a virus, some maybe older than the Sun!', '#e8f6ff']];
+const CW = () => opDiv ? 'Level' : 'Camp';
+function geodeSVG(i, earned){
+  const sp = spaceOn, k = peaks()[i], col = k[4];
+  const bg = sp ? '#1b1240' : '#3f2817', ring = sp ? '#8e5cf7' : '#c08a4a', rock = sp ? '#6b6875' : '#8d7b6a', edge = sp ? '#4a4654' : '#5e5145';
+  let s = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="${bg}" stroke="${ring}" stroke-width="4"/>`;
+  if (earned) {
+    s += `<circle cx="32" cy="33" r="21" fill="${col}" opacity=".22"/><ellipse cx="32" cy="34" rx="19" ry="16" fill="${rock}" stroke="${edge}" stroke-width="1.6"/><ellipse cx="32" cy="34" rx="14" ry="11.5" fill="#1a1020"/>`;
+    for (let j = 0; j < 12; j++) {
+      const t = j / 12 * Math.PI * 2, x = 32 + Math.cos(t) * 14, y = 34 + Math.sin(t) * 11.5, ix = 32 + Math.cos(t) * 5, iy = 34 + Math.sin(t) * 4, nx = -Math.sin(t) * 3, ny = Math.cos(t) * 3;
+      s += `<path d="M${(x + nx).toFixed(1)} ${(y + ny).toFixed(1)} L${ix.toFixed(1)} ${iy.toFixed(1)} L${(x - nx).toFixed(1)} ${(y - ny).toFixed(1)}Z" fill="${col}" opacity="${j % 2 ? .75 : 1}"/>`;
+    }
+    s += `<path d="M27 29 l2 -3 l2 3 l-2 3z M38 36 l1.5 -2 l1.5 2 l-1.5 2z" fill="#fff" opacity=".9"/>`;
+  } else {
+    s += `<path d="M14 36 Q12 22 26 18 Q36 14 46 20 Q54 26 50 38 Q48 50 34 51 Q18 51 14 36Z" fill="${rock}" stroke="${edge}" stroke-width="1.6"/><path d="M30 19 L33 28 L29 34 L34 42" fill="none" stroke="${edge}" stroke-width="1.6" stroke-linecap="round"/>`;
+  }
+  return s + `<circle cx="15" cy="48" r="7" fill="#fff" stroke="#14213d" stroke-width="1.6"/><text x="15" y="51.5" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${i === 9 ? 8 : 9.5}" fill="#14213d">${i + 1}</text></svg>`;
+}
+const DCAMPS = [[130,118],[272,146],[124,174],[276,202],[132,230],[268,256],[142,282],[258,306],[166,328],[226,346]];
+function applyOp(){
+  document.documentElement.classList.toggle('dig', opDiv);
+  for (const b of document.querySelectorAll('.opSw [data-op]')) b.setAttribute('aria-pressed', String((b.dataset.op === 'div') === opDiv));
+  const lb = $('launchBtn'); if (lb) lb.textContent = opDiv ? 'Start digging!' : 'Start climbing!';
+  const sub = $('spSub'); if (sub) sub.textContent = opDiv ? (spaceOn ? 'Dig into an asteroid, one fact at a time!' : 'Dig down deep, one fact at a time!') : 'Climb to the top, one fact at a time!';
+}
+
 function badgeSVG(i, earned){
+  if (opDiv) return geodeSVG(i, earned);
   const sp = spaceOn, bg = sp ? '#2a1a55' : '#ffe9a8', ring = sp ? '#8e5cf7' : '#e6a700';
   const m1 = sp ? '#c8572c' : '#6f8fd6', m2 = sp ? '#a8441f' : '#5a78c2', top = sp ? '#8a3418' : '#fff';
   const h = 14 + i * 1.4;   // each badge's mountain a little taller
@@ -975,6 +1102,10 @@ function dressClimber(id){
   for (const el of document.querySelectorAll('.clSkin')) el.setAttribute(el.tagName === 'path' ? 'stroke' : 'fill', a.skin);
   if (spaceOn) { $('clBody').setAttribute('fill', '#eef2f9'); $('clCap').style.display = 'none'; $('clHair').style.display = ''; $('clTail').style.display = 'none'; }
   $('clHelm').style.display = spaceOn ? '' : 'none';
+  const hard = opDiv && !spaceOn;
+  $('clHard').style.display = $('clLamp').style.display = hard ? '' : 'none';
+  if (hard) { $('clCap').style.display = 'none'; $('clHair').style.display = 'none'; }
+  $('clPick').style.display = opDiv ? '' : 'none';
 }
 function applySpace(){
   document.documentElement.classList.toggle('space', spaceOn);
@@ -1246,7 +1377,8 @@ fileStatus();
 
 /* ---------- home ---------- */
 const live = () => players.filter(p => !p.gone);
-const doneRuns = () => runs.filter(r => r.complete);
+const doneRuns = () => runs.filter(r => r.complete && inOp(r));
+const allDone = () => runs.filter(r => r.complete);
 const bestOf = (pid, sid) => { const t = doneRuns().filter(r => r.player === pid && r.set === sid).map(r => r.ms); return t.length ? Math.min(...t) : null; };
 
 function renderPlayers(){
@@ -1283,10 +1415,10 @@ function renderRecords(){
   const s = setById(setId), done = doneRuns();
   const pid = mode === 'solo' ? cur : vsPick[0] || cur;
   const mine = done.filter(r => r.player === pid && r.set === s.id);
-  $('recTitle').textContent = nameOf(pid) + "'s records · " + s.name;
+  $('recTitle').textContent = nameOf(pid) + "'s " + (opDiv ? 'digging' : 'climbing') + " records · " + s.name;
   const sl = slowest(pid, 12);
   $('slowNow').hidden = sl.length < 5;
-  $('slowChips').innerHTML = sl.map(x => `<span>${esc(x.k.replace('×', ' × '))}</span>`).join('');
+  $('slowChips').innerHTML = sl.map(x => `<span>${esc(fl(x.k))}</span>`).join('');
   $('sCount').textContent = mine.length;
   if (mine.length) {
     const d = new Date(mine[0].at);
@@ -1460,18 +1592,20 @@ function openSplash(){
   dressClimber(cur);
   $('swList').hidden = true;
   const p = playerOf(cur), mine = doneRuns().filter(r => r.player === cur), st = mine.length ? streakOf(cur) : 0;
-  const done = CAMPS.map((_, i) => mine.some(r => r.set === 's' + (i + 1)));
+  const CP = opDiv ? DCAMPS : CAMPS;
+  const done = CP.map((_, i) => mine.some(r => r.set === 's' + (i + 1)));
   const next = done.indexOf(false);
   const pk = peaks();
-  $('camps').innerHTML = CAMPS.map(([x, y], i) => `<g class="camp"><title>Camp ${i + 1}: ${esc(pk[i][0])}, ${esc(pk[i][2])}${done[i] ? ' (badge earned!)' : ''}</title><circle cx="${x}" cy="${y}" r="10" fill="${done[i] ? '#ffc63a' : '#fff'}" stroke="#14213d" stroke-width="2.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#14213d">${i + 1}</text></g>`).join('');
-  const [cx, cy] = next < 0 ? [200, 74] : next === 0 ? [200, 384] : CAMPS[next - 1];
+  $('camps').innerHTML = CP.map(([x, y], i) => `<g class="camp"><title>${CW()} ${i + 1}: ${esc(pk[i][0])}, ${esc(pk[i][2])}${done[i] ? (opDiv ? ' (geode cracked!)' : ' (badge earned!)') : ''}</title><circle cx="${x}" cy="${y}" r="10" fill="${done[i] ? '#ffc63a' : '#fff'}" stroke="#14213d" stroke-width="2.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#14213d">${i + 1}</text></g>`).join('');
+  const [cx, cy] = next < 0 ? (opDiv ? [200, 366] : [200, 74]) : next === 0 ? (opDiv ? [200, 88] : [200, 384]) : CP[next - 1];
   $('climber').setAttribute('transform', `translate(${cx + (next < 0 ? -16 : 14)} ${cy})`);
-  const where = next < 0 ? 'you reached the top of ' + pk[9][0] + '!' : next === 0 ? 'Camp 1, ' + pk[0][0] + ', is waiting.' : 'next stop: Camp ' + (next + 1) + ', ' + pk[next][0] + ' (Set ' + (next + 1) + ').';
-  const LINES = spaceOn ? ['Today’s astronaut', 'Ready, set, launch!', 'Space explorer', 'Mission commander', 'Star climber', 'Moonwalker', 'Rocket captain'] : ['Today’s climber', 'Ready, set, climb!', 'Mountain explorer', 'Fact finder', 'Summit seeker', 'Trail boss', 'Brave climber'];
+  const where = opDiv ? (next < 0 ? 'you dug all the way down to ' + pk[9][0] + '!' : next === 0 ? 'Level 1, ' + pk[0][0] + ', is waiting below.' : 'next stop: Level ' + (next + 1) + ', ' + pk[next][0] + ' (Set ' + (next + 1) + ').')
+    : next < 0 ? 'you reached the top of ' + pk[9][0] + '!' : next === 0 ? 'Camp 1, ' + pk[0][0] + ', is waiting.' : 'next stop: Camp ' + (next + 1) + ', ' + pk[next][0] + ' (Set ' + (next + 1) + ').';
+  const LINES = opDiv ? (spaceOn ? ['Asteroid miner', 'Ready, set, drill!', 'Space geologist', 'Stardust hunter', 'Comet digger', 'Crystal seeker', 'Rock captain'] : ['Today’s digger', 'Ready, set, dig!', 'Tunnel explorer', 'Geode hunter', 'Rock breaker', 'Deep digger', 'Crystal finder']) : spaceOn ? ['Today’s astronaut', 'Ready, set, launch!', 'Space explorer', 'Mission commander', 'Star climber', 'Moonwalker', 'Rocket captain'] : ['Today’s climber', 'Ready, set, climb!', 'Mountain explorer', 'Fact finder', 'Summit seeker', 'Trail boss', 'Brave climber'];
   $('tagAv').innerHTML = avatarSVG(cur); $('tagName').textContent = p.name || 'Player';
   $('tagLine').textContent = LINES[new Date().getDate() % LINES.length];
   $('hello').textContent = !mine.length ? '' : 'Welcome back! ' + where.charAt(0).toUpperCase() + where.slice(1) + (st > 1 ? ' ' + st + ' days in a row.' : '');
-  $('splash').classList.remove('go'); show('splash');
+  applyOp(); $('splash').classList.remove('go'); show('splash');
 }
 $('launchBtn').addEventListener('click', () => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show('home','records'); renderHome(); return; }
@@ -1500,7 +1634,8 @@ function begin(){
   if (!setupOpen && (needVoice || needKb)) { openMic(begin, needVoice ? 'voice' : 'kb'); return; }
   runSet = setById(setId);
   if (runSet.dynamic) { const f = slowest(cur).map(x => x.k.split('×').map(Number)); if (f.length < 5) return; runSet = { ...runSet, facts: f, group: 'tab' }; }
-  order = shuffle(runSet.facts).map(([a, b]) => Math.random() < .5 || runSet.group !== 'tab' ? [a, b] : [b, a]);
+  const keep = runSet.group !== 'tab' || (opDiv && !runSet.dynamic);   // a ÷ table always divides by its own number
+  order = shuffle(runSet.facts).map(([a, b]) => keep || Math.random() < .5 ? [a, b] : [b, a]);
   lineup = mode === 'vs' ? vsPick.slice() : [cur];
   matchId = mode === 'vs' ? 'vs' + Date.now() : null;
   results = [];
@@ -1567,7 +1702,7 @@ function showCard(){
   const [a, b] = deck[idx], card = $('card');
   $('burst').innerHTML = '';
   card.className = 'panel fc'; void card.offsetWidth; card.classList.add('enter');
-  $('q').textContent = a + ' × ' + b;
+  $('q').textContent = opDiv ? a * b + ' ÷ ' + b : a + ' × ' + b;
   $('ans').innerHTML = '&nbsp;'; $('hint').innerHTML = '&nbsp;';
   if (pr) $('count').textContent = pr.phase === 'sprint' ? 'Sprint · ' + pr.sp.score + (pr.sp.score === 1 ? ' card' : ' cards') : pr.cur.warm ? 'Warm-up · ' + pr.cur.warm + ' of 3' : pr.tgt.name + ' · ' + pr.facts.filter(f => f.streak >= 2).length + ' / ' + pr.facts.length + ' learned';
   else { $('count').textContent = (idx + 1) + ' / ' + deck.length; $('progBar').style.width = (idx / deck.length * 100) + '%'; }
@@ -1575,7 +1710,7 @@ function showCard(){
   if (pr && pr.phase !== 'sprint') prTimers();
   $('card').classList.toggle('sprint', !!(pr && pr.phase === 'sprint'));
 }
-const answerOf = () => deck[idx][0] * deck[idx][1];
+const answerOf = () => opDiv ? deck[idx][0] : deck[idx][0] * deck[idx][1];
 // lenient match: the answer may come as one number or in pieces said in a row:
 // "one twenty" (1 20), "one two zero" (1 2 0), "one oh eight" (1 0 8), "1:20"
 function isAnswer(nums){
@@ -1636,7 +1771,7 @@ function stars(){
   }
 }
 const slowList = ts => ts.slice().sort((x, y) => y.ms - x.ms).slice(0, 8).map(t => ({ f: t.f, ms: Math.round(t.ms) }));
-const slowHTML = (list, who) => { const top = list[0] ? list[0].ms : 1; return list.map(s => `<li><b>${esc(s.f.replace('×',' × '))}${who ? '<small>' + esc(who(s)) + '</small>' : ''}</b><div class="bar"><i style="width:${Math.round(s.ms / top * 100)}%"></i></div><span>${esc((s.ms/1000).toFixed(1))} s</span></li>`).join(''); };
+const slowHTML = (list, who) => { const top = list[0] ? list[0].ms : 1; return list.map(s => `<li><b>${esc(fl(s.f))}${who ? '<small>' + esc(who(s)) + '</small>' : ''}</b><div class="bar"><i style="width:${Math.round(s.ms / top * 100)}%"></i></div><span>${esc((s.ms/1000).toFixed(1))} s</span></li>`).join(''); };
 
 async function finish(){
   playing = false; clearInterval(tick); stopMic();
@@ -1644,6 +1779,7 @@ async function finish(){
   const ms = Math.round(performance.now() - t0), pid = lineup[results.length];
   const prevBest = bestOf(pid, runSet.id);
   const rec = { id: 'run' + Date.now(), at: Date.now(), player: pid, set: runSet.id, ms, count: deck.length, misses, slow: slowList(times), facts: Object.fromEntries(times.map(t => [t.f, [Math.round(t.ms), t.miss]])), complete: true };
+  if (opDiv) rec.op = 'div';
   if (matchId) rec.vs = matchId;
   results.push({ rec, prevBest, times: times.slice() });
   await saveRun(rec);
@@ -1665,7 +1801,7 @@ async function finish(){
     $('dLine').textContent = line;
     const cn = /^s\d+$/.test(runSet.id) ? +runSet.id.slice(1) : 0, nb = $('dBadge');
     nb.hidden = !(cn && prevBest === null);
-    if (!nb.hidden) { const k = peaks()[cn - 1]; nb.innerHTML = badgeSVG(cn - 1, true) + `<div><small>New badge! Camp ${cn}</small><b>${esc(k[0])}</b><span>${esc(k[2])} · ${esc(k[3])}</span></div>`; }
+    if (!nb.hidden) { const k = peaks()[cn - 1]; nb.innerHTML = badgeSVG(cn - 1, true) + `<div><small>${opDiv ? 'New geode! Level' : 'New badge! Camp'} ${cn}</small><b>${esc(k[0])}</b><span>${esc(k[2])} · ${esc(k[3])}</span></div>`; }
     $('slowList').innerHTML = slowHTML(rec.slow);
     show('done');
   } else {
@@ -1724,6 +1860,10 @@ function showTip(withAnswer){
   if (!pr || !deck[idx]) return;
   const [a, b] = deck[idx];
   pr.cur.hinted = true;
+  if (opDiv) {   // division hints turn it back into multiplication: 28 ÷ 7 → 7 × _ = 28
+    $('hint').innerHTML = `<span class="tip">${withAnswer ? esc(b + ' × ' + a + ' = ' + a * b + ', so ' + a * b + ' ÷ ' + b + ' = ' + a + '.') + (answerBy === 'tap' ? ' Now tap it!' : ' Now say it!') : 'Think: ' + esc(b) + ' × <u>&nbsp;?&nbsp;</u> = ' + esc(a * b)}</span>`;
+    return;
+  }
   $('hint').innerHTML = `<span class="tip">${esc((withAnswer ? a + ' × ' + b + ' = ' + a * b + '. ' : '') + tipFor(a, b))}${withAnswer ? (answerBy === 'tap' ? ' Now tap it!' : ' Now say it!') : ''}</span>`;
 }
 function prTimers(){
@@ -1802,6 +1942,7 @@ async function finishPractice(full){
   const learned = s.facts.filter(f => f.streak >= 2).length;
   pr = null;
   const rec = { id: 'pr' + Date.now(), at: Date.now(), player: cur, kind: 'practice', set: s.tgt.id, ms, cards: s.cards, learned, of: s.facts.length, done };
+  if (opDiv) rec.op = 'div';
   if (spDone) rec.sprint = s.sp.score;
   if (s.cards) await saveRun(rec);
   $('prTitle').textContent = done ? 'Practice complete, ' + nameOf(cur) + '!' : 'Nice practice!';
@@ -1812,10 +1953,10 @@ async function finishPractice(full){
   $('prWeekL').textContent = 'Practice this week: ' + wn + (wn === 1 ? ' day' : ' days');
   $('prWeek').innerHTML = weekHTML(cur);
   const cn = /^s\d+$/.test(s.tgt.id) ? +s.tgt.id.slice(1) : 0;
-  $('prChalL').textContent = cn ? 'Ready to climb?' : 'You reached the summit! Keep it strong:';
-  $('prSetName').textContent = cn ? 'Camp ' + cn : s.tgt.name;
+  $('prChalL').textContent = cn ? (opDiv ? 'Ready to dig?' : 'Ready to climb?') : (opDiv ? 'You dug all the way down! Keep it strong:' : 'You reached the summit! Keep it strong:');
+  $('prSetName').textContent = cn ? CW() + ' ' + cn : s.tgt.name;
   $('prChalS').textContent = cn ? 'Finish ' + s.tgt.name + ' to reach it' : 'Race your slowest facts';
-  $('prGo').textContent = cn ? 'Climb to Camp ' + cn + '!' : 'Start the run';
+  $('prGo').textContent = cn ? (opDiv ? 'Dig to Level ' : 'Climb to Camp ') + cn + '!' : 'Start the run';
   $('prGo').dataset.set = s.tgt.id;
   show('prdone'); renderHome();
 }
@@ -2073,7 +2214,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && setupOpen)
 let profId = null, delArmed = false;
 const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 function streakOf(pid){
-  const days = new Set(doneRuns().filter(r => r.player === pid).map(r => dayKey(r.at)));
+  const days = new Set(allDone().filter(r => r.player === pid).map(r => dayKey(r.at)));
   const d = new Date(); if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
   let n = 0; while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
@@ -2113,7 +2254,7 @@ function renderAvatar(){
   $('pColors').innerHTML = PALETTE.map(c => `<button class="sw${colorOf(profId) === c ? ' on' : ''}" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('');
 }
 function renderStats(){
-  const p = playerOf(profId), mine = doneRuns().filter(r => r.player === profId);
+  const p = playerOf(profId), mine = allDone().filter(r => r.player === profId);
   $('pRuns').textContent = mine.length;
   $('pWeek').innerHTML = weekHTML(profId); var wn = practiceWeek(profId).filter(Boolean).length; $('pWeekN').textContent = wn + (wn === 1 ? ' day' : ' days') + ' of 10-minute practice since Sunday';
   // all time spent on cards: timed runs plus practice sessions (finished or stopped early)
@@ -2131,6 +2272,53 @@ function renderStats(){
   $('pDel').hidden = live().length < 2; $('pDel').textContent = delArmed ? 'Tap again to remove' : 'Remove player';
 }
 
+/* ---------- switch sounds, made in the browser ---------- */
+const Sfx = (() => {
+  let ctx = null;
+  const ac = () => { if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+  const out = (c, vol) => { const g = c.createGain(); g.gain.value = vol; g.connect(c.destination); return g; };
+  const noiseBuf = (c, sec) => { const b = c.createBuffer(1, Math.ceil(c.sampleRate * sec), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
+  function tone(c, dest, type, f0, f1, t, dur, peak){
+    const o = c.createOscillator(), g = c.createGain(); o.type = type;
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + Math.min(.03, dur / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + .02);
+  }
+  function noise(c, dest, t, dur, peak, type, f0, f1, q){
+    const n = c.createBufferSource(); n.buffer = noiseBuf(c, dur + .05);
+    const f = c.createBiquadFilter(); f.type = type; f.Q.value = q || 1; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + Math.min(.05, dur / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    n.connect(f); f.connect(g); g.connect(dest); n.start(t); n.stop(t + dur + .05);
+  }
+  const play = {
+    // spacey: a wobbling rising sweep with twinkles on top
+    space(c, d, t){
+      const o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(880, t + 1.1);
+      lfo.frequency.value = 7; lg.gain.value = 18; lfo.connect(lg); lg.connect(o.frequency);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .15); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      o.connect(g); g.connect(d); o.start(t); lfo.start(t); o.stop(t + 1.35); lfo.stop(t + 1.35);
+      [1318, 1760, 2093, 2637].forEach((f, i) => tone(c, d, 'triangle', f, f * 1.01, t + .35 + i * .16, .35, .12));
+    },
+    // water: bubbles (quick upward blips) and a soft splash
+    earth(c, d, t){
+      noise(c, d, t, .45, .25, 'lowpass', 1800, 300, .7);
+      for (let i = 0; i < 7; i++) { const f = 300 + Math.random() * 500; tone(c, d, 'sine', f, f * 2.6, t + .08 + i * .09 + Math.random() * .04, .09, .42); }
+    },
+    // crumbling rock: a low thud, then a scatter of gritty little crunches
+    dig(c, d, t){
+      tone(c, d, 'sine', 120, 45, t, .35, .6);
+      noise(c, d, t, .5, .35, 'lowpass', 900, 150, .8);
+      for (let i = 0; i < 14; i++) { const tt = t + .05 + i * .055 + Math.random() * .03; noise(c, d, tt, .06 + Math.random() * .05, .22 * (1 - i / 16), 'bandpass', 600 + Math.random() * 1600, 300 + Math.random() * 500, 2.5); }
+    },
+    // back up the mountain: a wind whoosh and a bright rising summit chime
+    climb(c, d, t){
+      noise(c, d, t, .7, .18, 'bandpass', 300, 2400, 1.4);
+      [523, 659, 784, 1047].forEach((f, i) => tone(c, d, 'triangle', f, f, t + .2 + i * .1, .5, .3));
+    }
+  };
+  return { go(kind){ try { const c = ac(); if (!c) return; play[kind](c, out(c, .55), c.currentTime + .02); } catch (e) {} } };
+})();
 /* ---------- climbing data page ---------- */
 const BANDS = [[2000,'b1','Under 2 s'],[3000,'b2','2 to 3 s'],[5000,'b3','3 to 5 s'],[8000,'b4','5 to 8 s'],[Infinity,'b5','Over 8 s']];
 const bandOf = ms => BANDS.find(b => ms < b[0]);
@@ -2140,20 +2328,20 @@ function factInfo(pid){
   const m = new Map();
   const add = (f, ms, miss) => { const k = pairKey(f), e = m.get(k) || { t: [], miss: 0, n: 0 }; e.n++; if (e.t.length < 3) { e.t.push(ms + miss * 2000); e.miss += miss ? 1 : 0; } m.set(k, e); };
   for (const r of runs) {
-    if (!r.complete || r.player !== pid) continue;
+    if (!r.complete || r.player !== pid || !inOp(r)) continue;
     if (r.facts) for (const [f, v] of Object.entries(r.facts)) add(f, v[0], v[1]);
     else if (r.slow) for (const x of r.slow) add(x.f, x.ms, 0);
   }
   for (const e of m.values()) e.s = e.t.reduce((x, y) => x + y, 0) / e.t.length;
   return m;
 }
-const bestSprint = pid => runs.filter(r => r.kind === 'practice' && r.player === pid && r.sprint >= 0).reduce((b, r) => Math.max(b, r.sprint), -1);
+const bestSprint = pid => runs.filter(r => r.kind === 'practice' && r.player === pid && r.sprint >= 0 && inOp(r)).reduce((b, r) => Math.max(b, r.sprint), -1);
 let dataFrom = 'profile', dSel = null;
 function openData(pid, from){ profId = pid; dataFrom = from || 'profile'; dSel = null; renderData(); show('data'); }
 function renderData(){
   const pid = profId, p = playerOf(pid), mine = doneRuns().filter(r => r.player === pid), info = factInfo(pid);
   $('dAv').innerHTML = avatarSVG(pid, 'big'); $('dAv').style.background = 'none';
-  $('dName').textContent = p.name + '’s climbing data';
+  $('dName').textContent = p.name + (opDiv ? '’s digging data' : '’s climbing data');
   $('dSince').textContent = mine.length ? mine.length + (mine.length === 1 ? ' timed run' : ' timed runs') + ' so far' : 'No timed runs yet. Climb a set to fill this in!';
   const vals = [...info.values()].map(e => e.s), avg = vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : 0;
   const ranked = [...info].sort((x, y) => x[1].s - y[1].s), fast = ranked[0];
@@ -2163,12 +2351,12 @@ function renderData(){
     tile(vals.length ? secs(avg) : '—', 'average per fact', { band: vals.length && bandOf(avg)[1], sub: vals.length ? bandOf(avg)[2] : '' }) +
     tile(vals.filter(v => v < 3000).length + ' / 78', 'facts under 3 s') +
     tile(info.size + ' / 78', 'facts tried') +
-    tile(fast ? esc(fast[0].replace('×', ' × ')) : '—', 'fastest fact', { ico: fast && 'axe', sub: fast ? secs(fast[1].s) : '' }) +
+    tile(fast ? esc(fl(fast[0])) : '—', 'fastest fact', { ico: fast && 'axe', sub: fast ? secs(fast[1].s) : '' }) +
     tile(b144 ? esc(fmt(b144)) : '—', 'best time, all 144', { ico: b144 && 'flag', sub: b144 ? secs(b144 / 144) + ' per card' : 'not tried yet' }) +
     tile(sp >= 0 ? sp : '—', 'best 1-minute sprint', { ico: sp >= 0 && 'flag', sub: sp >= 0 ? 'cards in 1 minute' : 'finish a practice to try' });
   const cd = campsDone(pid), pk = peaks(), got = cd.filter(Boolean).length;
-  $('dBadgeH').textContent = spaceOn ? 'Space badges' : 'Mountain badges';
-  $('dBadgeN').textContent = got + ' of 10 earned. Finish a set to reach its camp and earn its badge' + (spaceOn ? ', all the way to Olympus Mons on Mars.' : ', all the way to the top of Mount Everest.');
+  $('dBadgeH').textContent = opDiv ? (spaceOn ? 'Space geodes' : 'Geodes') : spaceOn ? 'Space badges' : 'Mountain badges';
+  $('dBadgeN').textContent = got + ' of 10 ' + (opDiv ? 'cracked open. Finish a set to dig down to its level and crack its geode, ' + (spaceOn ? 'deeper and deeper into the asteroid, down to stardust diamonds.' : 'all the way down to the Mariana Trench.') : 'earned. Finish a set to reach its camp and earn its badge' + (spaceOn ? ', all the way to Olympus Mons on Mars.' : ', all the way to the top of Mount Everest.'));
   $('dBadges').innerHTML = pk.map((k, i) => `<div class="badge${cd[i] ? '' : ' lock'}" title="${esc(k[3])}">${badgeSVG(i, cd[i])}<b>${esc(k[0])}</b><span>${esc(k[2])}</span><span>${cd[i] ? esc(k[1]) : 'Finish Set ' + (i + 1)}</span></div>`).join('');
   const top = new Set(ranked.slice(0, 5).map(x => x[0]));
   let g = '<i></i>' + Array.from({ length: 12 }, (_, i) => `<i>${i + 1}</i>`).join('');
@@ -2176,7 +2364,7 @@ function renderData(){
     g += `<i>${a}</i>`;
     for (let b = 1; b <= 12; b++) {
       const k = Math.min(a, b) + '×' + Math.max(a, b), e = info.get(k);
-      g += `<b class="${e ? bandOf(e.s)[1] : ''}${top.has(k) ? ' top' : ''}${dSel === a + 'x' + b ? ' sel' : ''}" data-a="${a}" data-b="${b}" tabindex="0" title="${a} × ${b} = ${a * b}${e ? ', about ' + secs(e.s) : ', not tried yet'}">${a * b}</b>`;
+      g += `<b class="${e ? bandOf(e.s)[1] : ''}${top.has(k) ? ' top' : ''}${dSel === a + 'x' + b ? ' sel' : ''}" data-a="${a}" data-b="${b}" tabindex="0" title="${opDiv ? a * b + ' ÷ ' + b + ' = ' + a : a + ' × ' + b + ' = ' + a * b}${e ? ', about ' + secs(e.s) : ', not tried yet'}">${a * b}</b>`;
     }
   }
   $('pGrid').innerHTML = g;
@@ -2184,7 +2372,7 @@ function renderData(){
   // speed by times table
   const tabs = Array.from({ length: 12 }, (_, i) => { const n = i + 1, v = [...info].filter(([k]) => k.split('×').map(Number).includes(n)).map(x => x[1].s); return { n, v: v.length ? v.reduce((x, y) => x + y, 0) / v.length : null, c: v.length }; });
   const tried = tabs.filter(t => t.v !== null), mx = Math.max(1, ...tried.map(t => t.v)), best = tried.length ? tried.reduce((x, y) => y.v < x.v ? y : x) : null;
-  $('dTables').innerHTML = tabs.map(t => `<div class="tbar" title="× ${t.n}: ${t.v === null ? 'not tried yet' : 'about ' + secs(t.v) + ' per fact, ' + t.c + ' of 12 facts tried'}"><b>× ${t.n}</b><div class="tr">${t.v === null ? '' : `<i style="width:${Math.max(4, t.v / mx * 100)}%;background:var(--${bandOf(t.v)[1]})"></i>`}</div>${t.v === null ? '<span class="nt">not yet</span>' : `<span>${best === t ? '<i class="axeI"></i> ' : ''}${secs(t.v)}</span>`}</div>`).join('');
+  $('dTables').innerHTML = tabs.map(t => `<div class="tbar" title="${opDiv ? '÷' : '×'} ${t.n}: ${t.v === null ? 'not tried yet' : 'about ' + secs(t.v) + ' per fact, ' + t.c + ' of 12 facts tried'}"><b>${opDiv ? '÷' : '×'} ${t.n}</b><div class="tr">${t.v === null ? '' : `<i style="width:${Math.max(4, t.v / mx * 100)}%;background:var(--${bandOf(t.v)[1]})"></i>`}</div>${t.v === null ? '<span class="nt">not yet</span>' : `<span>${best === t ? '<i class="axeI"></i> ' : ''}${secs(t.v)}</span>`}</div>`).join('');
   // sets
   const rows = SETS.map(sx => ({ sx, rs: mine.filter(r => r.set === sx.id) })).filter(x => x.rs.length);
   const dot = (r) => { const pc = r.ms / (r.count || 1); return `<i class="sdot" style="background:var(--${bandOf(pc)[1]})" title="${secs(pc)} per card"></i>`; };
@@ -2202,7 +2390,7 @@ function renderData(){
 function showDet(){
   if (!dSel) { $('dDet').textContent = 'Tap a square to see how that fact is going.'; return; }
   const [a, b] = dSel.split('x').map(Number), e = factInfo(profId).get(Math.min(a, b) + '×' + Math.max(a, b));
-  $('dDet').innerHTML = `${a} × ${b} = ${a * b} · ` + (e ? `about <b>${secs(e.s)}</b> (${bandOf(e.s)[2].toLowerCase()}) over the last ${e.t.length} ${e.t.length === 1 ? 'try' : 'tries'}${e.miss ? ', ' + e.miss + (e.miss === 1 ? ' miss' : ' misses') : ''} · answered ${e.n} ${e.n === 1 ? 'time' : 'times'} in all` : 'not tried yet');
+  $('dDet').innerHTML = (opDiv ? `${a * b} ÷ ${b} = ${a} and ${a * b} ÷ ${a} = ${b} · ` : `${a} × ${b} = ${a * b} · `) + (e ? `about <b>${secs(e.s)}</b> (${bandOf(e.s)[2].toLowerCase()}) over the last ${e.t.length} ${e.t.length === 1 ? 'try' : 'tries'}${e.miss ? ', ' + e.miss + (e.miss === 1 ? ' miss' : ' misses') : ''} · answered ${e.n} ${e.n === 1 ? 'time' : 'times'} in all` : 'not tried yet');
 }
 $('pGrid').addEventListener('click', e => { const c = e.target.closest('b[data-a]'); if (!c) return; dSel = c.dataset.a + 'x' + c.dataset.b; for (const x of $('pGrid').querySelectorAll('b.sel')) x.classList.remove('sel'); c.classList.add('sel'); showDet(); });
 $('pGrid').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('b[data-a]')) { e.preventDefault(); e.target.click(); } });
@@ -2230,11 +2418,15 @@ $('helpBtn').addEventListener('click', () => { show('help'); for (const d of doc
 $('hDone').addEventListener('click', openSplash);
 $('appVer').textContent = APP_VER;
 $('marsEgg').addEventListener('click', () => {
-  spaceOn = !spaceOn; savePrefs(); applySpace(); renderAvatar(); dressClimber(profId);
+  spaceOn = !spaceOn; Sfx.go(spaceOn ? 'space' : 'earth'); savePrefs(); applySpace(); applyOp(); renderAvatar(); dressClimber(profId);
   const t = $('aWho'); t.textContent = spaceOn ? '🚀 Space Mode on! Next stop: Olympus Mons.' : '🌍 Welcome back to Earth!';
   setTimeout(() => { if (!$('avatar').hidden) t.textContent = nameOf(profId) + (spaceOn ? '’s astronaut' : '’s climber on the mountain'); }, 3000);
 });
-applySpace();
+applySpace(); applyOp();
+document.querySelector('.opSw').addEventListener('click', e => {
+  const b = e.target.closest('[data-op]'); if (!b || (b.dataset.op === 'div') === opDiv) return;
+  opDiv = b.dataset.op === 'div'; Sfx.go(opDiv ? 'dig' : 'climb'); applyOpSets(); savePrefs(); openSplash(); dressClimber(cur);
+});
 $('aDone').addEventListener('click', () => { saveAName(); if (avFrom === 'profile') openProfile(profId); else openSplash(); });
 $('pMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { updatePlayer(profId, { method: b.dataset.m }); prefs.method = b.dataset.m; savePrefs(); renderProfile(); } });
 $('pGoal').addEventListener('change', () => { updatePlayer(profId, { goal: +$('pGoal').value || null }); });
