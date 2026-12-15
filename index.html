@@ -1135,6 +1135,8 @@ function mlog(m){
 }
 if (MICDBG) setTimeout(async () => {
   let perm = '?'; try { perm = (await navigator.permissions.query({ name: 'microphone' })).state; } catch (e) {}
+  let mics = '?'; try { mics = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput').map(d => d.label || '(unnamed)').join(' / '); } catch (e) {}
+  mlog('microphones: ' + mics);
   mlog('debug on | saved mic: ' + JSON.stringify(lsGet('ttf-mic-v1', '')) + ' | permission: ' + perm + ' | speech API: ' + (!!(window.SpeechRecognition || window.webkitSpeechRecognition)) + ' | claude dictation: ' + !!dict);
 }, 1500);
 let dict = null, nativeRec = null, listening = false, wantMic = true, dictStop = null, dictRetry = 0, dictFails = 0, micTry = 0, blockedOnce = false;
@@ -1173,6 +1175,7 @@ function startMic(){
     used.clear();
     nativeRec = new NativeSR(); nativeRec.lang = 'en-US'; nativeRec.continuous = true; nativeRec.interimResults = true;
     nativeRec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) { mlog('heard #' + i + (e.results[i].isFinal ? ' final' : '') + ': "' + e.results[i][0].transcript + '"'); heard(e.results[i][0].transcript, e.results[i].isFinal, i); } };
+    if (MICDBG) for (const ev of ['audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch']) nativeRec.addEventListener(ev, () => mlog('  ' + ev + (ev === 'audiostart' ? ' (microphone is sending sound)' : ev === 'soundstart' ? ' (some sound detected)' : ev === 'speechstart' ? ' (speech detected)' : ev === 'nomatch' ? ' (speech heard, no words recognised)' : '')));
     nativeRec.onstart = () => { mlog('onstart: listening'); listening = true; blockedOnce = false; micUI(); if (setupOpen && micStep === 'ask') setStep('listen'); };
     // a fresh recogniser on every restart is the most reliable
     nativeRec.onend = () => { mlog('onend'); listening = false; micUI(); if (wantMic && (playing || setupOpen) && micState !== 'denied') setTimeout(() => { if (!listening && (playing || setupOpen)) startMic(); }, 250); };
@@ -1378,7 +1381,7 @@ async function finish(){
   }
   renderHome();
 }
-function quit(){ if (pr && playing) return finishPractice(false); playing = false; clearInterval(tick); stopMic(); show('home','records'); renderHome(); }
+function quit(){ mlog('run stopped (Stop button)'); if (pr && playing) return finishPractice(false); playing = false; clearInterval(tick); stopMic(); show('home','records'); renderHome(); }
 
 /* ---------- practice mode: 10 minutes, no pressure, cards come back until they stick ---------- */
 const PR_MS = 10 * 60 * 1000;
