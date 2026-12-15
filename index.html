@@ -170,8 +170,8 @@ html.space #splash .in>svg{filter:drop-shadow(0 10px 0 #05030f)}
 html.space #splash h1{text-shadow:0 5px 0 #3b1a5a}
 html.space #splash p{color:#d9ccff}
 html.space body{background:#1b1240 radial-gradient(1px 1px at 10% 20%,#fff8,transparent),radial-gradient(1px 1px at 70% 40%,#fff8,transparent)}
-.marsEgg{position:absolute;top:14px;right:14px;width:26px;height:26px;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#f4a07a,#c8572c 55%,#7d2a18);box-shadow:0 0 0 2px rgba(0,0,0,.06);opacity:.85}
-.marsEgg::after{content:"";position:absolute;width:5px;height:3px;border-radius:50%;background:#8a3418;top:15px;left:7px;box-shadow:8px -6px 0 -0.5px #8a3418}
+.marsEgg{position:absolute;bottom:16px;right:16px;width:20px;height:20px;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#f4a07a,#c8572c 55%,#7d2a18);box-shadow:0 0 0 2px rgba(0,0,0,.06);opacity:.85}
+.marsEgg::after{content:"";position:absolute;width:4px;height:2.5px;border-radius:50%;background:#8a3418;top:11px;left:5px;box-shadow:6px -5px 0 -0.5px #8a3418}
 .marsEgg:hover{transform:scale(1.15)}
 html.space .marsEgg{box-shadow:0 0 0 3px #8e5cf7,0 0 14px #b28cff}
 #avatar .panel{position:relative}
@@ -745,7 +745,7 @@ function factStats(pid){
 }
 const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
 
-const APP_VER = '1.5';   // bump with every published change; listed under Updates in README.md
+const APP_VER = '1.6';   // bump with every published change; listed under Updates in README.md
 /* ---------- spoken-number parsing ---------- */
 const ONES = {zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};

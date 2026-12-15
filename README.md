@@ -105,9 +105,12 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 
 ## Updates
 
-**Current version: 1.5.** The version number is shown at the bottom of the app's Help screen (the **?** button).
+**Current version: 1.6.** The version number is shown at the bottom of the app's Help screen (the **?** button).
 
 New versions go live here as soon as they're published. On the iPad or computer, close the app and open it again to get the latest version. Records and settings are kept.
+
+### 1.6 — December 15, 2026
+- The tiny planet is now better hidden.
 
 ### 1.5 — December 15, 2026
 - **Climbing data page:** a page for each player with:
