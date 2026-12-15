@@ -1,5 +1,5 @@
 // Multiply Mountain offline cache. The version changes whenever any file changes.
-const CACHE = 'mm-1f1b60780f';
+const CACHE = 'mm-62cc052ddb';
 const FILES = ["./", "index.html", "manifest.webmanifest", "fonts/fonts.css", "fonts/fredoka-0.woff2", "fonts/nunito-1.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
