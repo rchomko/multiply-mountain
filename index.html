@@ -352,6 +352,7 @@ td.n{font:600 17px Fredoka,sans-serif}
       <p class="note" id="fHow" style="margin-top:12px"></p>
       <p class="note" id="fNote" style="margin-top:6px"></p>
     </details>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="danger" id="resetBtn">Reset all history…</button></div>
   </section>
 
   <!-- AVATAR -->
@@ -499,6 +500,20 @@ td.n{font:600 17px Fredoka,sans-serif}
   </form>
 </div>
 
+<div class="veil" id="resetVeil" hidden>
+  <div class="panel modal" role="dialog" aria-labelledby="resetH" style="display:grid;gap:14px">
+    <h2 id="resetH" style="margin:0">Reset history?</h2>
+    <p style="margin:0"><b>This can’t be undone.</b> It deletes every timed run, best time, practice session, practice day and camp on the mountain for the players you choose, on this device and in the data file. Player names, avatars and settings stay.</p>
+    <div class="seg" role="group" aria-label="Whose history" id="resetWho"><button data-rw="all" class="on">Everyone</button><button data-rw="cur" id="resetCur">Just one player</button></div>
+    <p class="note" style="margin:0">Want to keep a copy first? A backup file can be opened later with “Open data file” to bring everything back.</p>
+    <p class="note" id="resetNote" style="margin:0" hidden></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn ghost" id="resetCancel" style="font-size:18px;padding:12px 20px;min-height:48px">Cancel</button>
+      <button class="btn ghost" id="resetSave" style="font-size:18px;padding:12px 20px;min-height:48px">Save a copy first</button>
+      <button class="btn" id="resetGo" style="font-size:18px;padding:12px 20px;min-height:48px;background:var(--bad);color:#fff;box-shadow:0 6px 0 #9b2a22">Reset now</button>
+    </div>
+  </div>
+</div>
 <div class="veil" id="micVeil" hidden>
   <div class="panel modal" role="dialog" aria-labelledby="micH">
     <h2 id="micH" style="margin:0">Turn on the microphone</h2>
@@ -753,6 +768,7 @@ async function saveRun(r){ runs.unshift(r); saveLocal(); fileChanged(); await cl
       const m = new Map(cloudPl.map(p => [p.id, p]));
       for (const p of players) { const o = m.get(p.id); if (!o || (p.upd || 0) > (o.upd || 0)) m.set(p.id, p); }   // the newest edit of each player wins
       players = [...m.values()];
+      pruneReset();
     }
     const gotSt = applySettings(cloudSt);
     if (!players.some(p => p.id === cur && !p.gone)) cur = players.find(p => !p.gone).id;
@@ -794,9 +810,16 @@ const idb = (op, val) => new Promise(res => {
 const saveInfo = () => lsSet(FILE_KEY, fileInfo);
 const fileData = () => JSON.stringify({ app: 'multiply-mountain', version: 1, saved: Date.now(), settings: settingsNow(), players, runs }, null, 1);
 // merge another copy into this device: runs are added, never removed; the newest version of each player wins
-function mergeData(d){
+function mergeData(d, restore){
   if (!d || typeof d !== 'object' || (d.app && d.app !== 'multiply-mountain')) throw new Error('not ours');
   let changed = false;
+  // opening a backup on purpose brings back history that a reset removed
+  if (restore) for (const p of Array.isArray(d.players) ? d.players : []) {
+    const o = p && players.find(x => x.id === p.id);
+    if (o && o.resetAt && !((p.resetAt || 0) >= o.resetAt) && (Array.isArray(d.runs) ? d.runs : []).some(r => r && r.player === p.id && r.at <= o.resetAt)) {
+      players = players.map(x => x.id === p.id ? { ...x, resetAt: p.resetAt || 0, upd: Date.now() } : x); changed = true;
+    }
+  }
   const have = new Set(runs.map(r => r.id));
   for (const r of Array.isArray(d.runs) ? d.runs : []) if (r && r.id && r.at && !have.has(r.id)) { runs.push(norm(r)); have.add(r.id); changed = true; }
   runs.sort((a, b) => b.at - a.at);
@@ -810,6 +833,7 @@ function mergeData(d){
   const blank = players.find(p => p.id === 'p1' && p.name === 'Player 1' && !p.upd && !runs.some(r => r.player === 'p1'));
   if (blank && m.size > 1) m.delete('p1');
   players = [...m.values()];
+  if (pruneReset()) changed = true;
   if (!players.some(p => !p.gone)) players.push({ id: 'p1', name: 'Player 1' });
   if (!players.some(p => p.id === cur && !p.gone)) cur = players.find(p => !p.gone).id;
   vsPick = vsPick.filter(id => players.some(p => p.id === id && !p.gone));
@@ -838,7 +862,7 @@ function fileStatus(){
     : 'All players, their settings and every run live in one file ending in ' + EXT + '. This browser can open the file but can’t save to it by itself, so press Save data file when you’re done and keep the new copy (it replaces the old one). On an iPad, save it to Files.';
   for (const b of document.querySelectorAll('.fsave')) b.hidden = !(name && fileInfo.dirty && !fileOk && !IN_CLAUDE);
 }
-async function readFrom(h){ const d = JSON.parse(await (await h.getFile()).text() || '{}'); return mergeData(d); }
+async function readFrom(h, restore){ const d = JSON.parse(await (await h.getFile()).text() || '{}'); return mergeData(d, restore); }
 async function writeFile(){
   if (!handle || !fileOk) return;
   if (writing) { writeAgain = true; return; }
@@ -860,7 +884,7 @@ function fileChanged(){
 async function link(h, isNew){
   handle = h; fileOk = true; fileInfo = { name: h.name, saved: 0, dirty: true }; saveInfo(); await idb('put', h);
   let changed = false;
-  if (!isNew) { try { changed = await readFrom(h); } catch (e) { $('fNote').textContent = 'That file isn’t a Multiply Mountain data file.'; handle = null; fileOk = false; fileInfo = {}; saveInfo(); idb('del'); fileStatus(); return; } }
+  if (!isNew) { try { changed = await readFrom(h, true); } catch (e) { $('fNote').textContent = 'That file isn’t a Multiply Mountain data file.'; handle = null; fileOk = false; fileInfo = {}; saveInfo(); idb('del'); fileStatus(); return; } }
   await writeFile();
   $('fNote').textContent = isNew ? 'Created ' + h.name + '. Everything on this device is now in it.' : 'Opened ' + h.name + (changed ? '; its records were added here.' : '.');
   renderHome(); if (!$('splash').hidden) openSplash();
@@ -876,7 +900,7 @@ $('fNew').addEventListener('click', async () => {
 $('fIn').addEventListener('change', async () => {
   const f = $('fIn').files[0]; if (!f) return;
   try {
-    const changed = mergeData(JSON.parse(await f.text()));
+    const changed = mergeData(JSON.parse(await f.text()), true);
     if (!IN_CLAUDE) { fileInfo = { name: f.name, saved: Date.now(), dirty: false }; saveInfo(); }
     $('fNote').textContent = 'Opened ' + f.name + (changed ? '; its records were added here.' : '; nothing new in it.');
     renderHome(); if (!$('splash').hidden) openSplash();
@@ -909,6 +933,58 @@ function download(){
   fileInfo = { name, saved: Date.now(), dirty: false }; saveInfo(); fileStatus();
   $('fNote').textContent = 'Saved ' + name + '. Keep this newest copy; it replaces the old one. On an iPad, choose Save to Files.';
 }
+/* ---------- reset history (with an optional backup first) ---------- */
+// a reset stamps the player with resetAt, so older runs from a data file or the cloud never come back
+function pruneReset(){
+  const n = runs.length;
+  runs = runs.filter(r => { const p = players.find(x => x.id === r.player); return !(p && p.resetAt && r.at <= p.resetAt); });
+  return runs.length !== n;
+}
+async function saveBackup(){
+  const name = 'Multiply Mountain backup ' + new Date().toISOString().slice(0, 10) + EXT, data = fileData();
+  if (IN_CLAUDE) { if (!dlCap) throw new Error('Saving isn’t available here'); await dlCap.save({ filename: name, data }); return name; }
+  if (window.showSaveFilePicker) {
+    const h = await window.showSaveFilePicker({ suggestedName: name, types: FTYPES });
+    const w = await h.createWritable(); await w.write(data); await w.close(); return h.name;
+  }
+  if (IOS && navigator.canShare) {
+    const file = new File([data], name, { type: 'application/octet-stream' });
+    if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return name; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return name;
+}
+let resetWho = 'all', resetArmed = false;
+function resetUI(){
+  for (const b of document.querySelectorAll('#resetWho [data-rw]')) b.classList.toggle('on', b.dataset.rw === resetWho);
+  $('resetCur').textContent = 'Just ' + nameOf(cur);
+  $('resetGo').textContent = resetArmed ? 'Tap again to reset' : (resetWho === 'all' ? 'Reset everyone' : 'Reset ' + nameOf(cur));
+}
+function openReset(){ resetWho = 'all'; resetArmed = false; $('resetNote').hidden = true; $('resetSave').disabled = false; $('resetSave').textContent = 'Save a copy first'; resetUI(); $('resetVeil').hidden = false; }
+const closeReset = () => { $('resetVeil').hidden = true; resetArmed = false; };
+$('resetBtn').addEventListener('click', openReset);
+$('resetCancel').addEventListener('click', closeReset);
+$('resetVeil').addEventListener('click', e => { if (e.target === $('resetVeil')) closeReset(); });
+$('resetWho').addEventListener('click', e => { const b = e.target.closest('[data-rw]'); if (b) { resetWho = b.dataset.rw; resetArmed = false; resetUI(); } });
+$('resetSave').addEventListener('click', async () => {
+  const note = $('resetNote'); note.hidden = false; note.textContent = 'Saving…';
+  try { const n = await saveBackup(); note.textContent = 'Backup saved as ' + n + '. Keep it somewhere safe.'; $('resetSave').textContent = 'Saved ✓'; }
+  catch (e) { note.textContent = e && e.name === 'AbortError' ? 'Backup not saved.' : 'Backup not saved (' + ((e && e.message) || e) + ').'; }
+});
+$('resetGo').addEventListener('click', () => {
+  if (!resetArmed) { resetArmed = true; resetUI(); return; }
+  const ids = resetWho === 'all' ? players.map(p => p.id) : [cur], now = Date.now();
+  const gone = runs.filter(r => ids.includes(r.player));
+  players = players.map(p => ids.includes(p.id) ? { ...p, resetAt: now, upd: now } : p);
+  pruneReset(); savePlayers();
+  if (db && uid) for (const r of gone) { try { const d = db.doc(base() + r.id); if (d && typeof d.delete === 'function') d.delete().catch(() => {}); } catch (e) {} }
+  closeReset(); renderHome();
+  $('saveNote').textContent = (resetWho === 'all' ? 'Everyone’s' : nameOf(cur) + '’s') + ' history was reset.';
+});
+
 $('fSave').addEventListener('click', () => { if (CAN_LINK) { handle && fileOk ? writeFile() : $('fNew').click(); } else download(); });
 $('fCopy').addEventListener('click', () => navigator.clipboard.writeText(fileData()).then(() => { $('fNote').textContent = 'Copied. Paste it into a text file named Family' + EXT + ' to keep it.'; }, () => { $('fNote').textContent = 'Copy didn’t work here.'; }));
 $('fForget').addEventListener('click', () => { handle = null; fileOk = false; fileInfo = {}; saveInfo(); idb('del'); $('fNote').textContent = 'This device stopped using the file. Your records are still saved in this browser.'; fileStatus(); });
