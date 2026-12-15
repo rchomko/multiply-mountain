@@ -86,6 +86,7 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 - **Data file:** records, players and settings can live in a `.multiplymountain` file in a folder you choose, such as iCloud Drive, so several devices share one history. The newest change wins.
 - **All settings are remembered** between visits: player, set, mode, answer method, music and volume.
 - **Backup and reset:** save a backup file, then reset everyone's history or one player's. It asks twice before deleting, and a backup file can restore it.
+- **Help screen:** the ? button on the start screen explains installing, answering, practice, records, saving and troubleshooting.
 - **Home Screen app:** installs on an iPad like an app, opens full screen and works offline.
 
 ## Install it on an iPad

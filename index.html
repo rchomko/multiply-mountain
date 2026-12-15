@@ -160,7 +160,13 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 #splash .corner{position:absolute;top:16px;right:16px;display:flex;flex-direction:column-reverse;gap:8px;align-items:flex-end}
 .gear{width:44px;height:44px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:50%;cursor:pointer;padding:0}
 .gear svg{width:24px;height:24px}
-.gear:hover svg{transform:rotate(40deg);transition:transform .3s}
+#helpBtn svg{width:30px;height:30px}#gearBtn:hover svg{transform:rotate(40deg);transition:transform .3s}
+#help .panel{display:grid;gap:4px}#help h2{margin:0 0 6px;font-size:clamp(26px,5vw,36px)}
+#help details{border-top:1px solid var(--line)}#help details:first-of-type{border-top:0}
+#help summary{cursor:pointer;font:600 20px Fredoka,sans-serif;min-height:52px;display:flex;align-items:center;gap:10px;list-style:none}
+#help summary::-webkit-details-marker{display:none}#help summary::before{content:"";width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none;margin:0 4px}
+#help details[open] summary::before{transform:rotate(45deg)}
+#help .hb{padding:0 4px 14px 30px;line-height:1.5}#help .hb p{margin:0 0 8px}#help .hb ul,#help .hb ol{margin:0 0 8px;padding-left:22px}#help .hb li{margin:3px 0}#help .hDone{margin-top:12px}
 #avatar .prev{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 #avatar .avbig{width:140px;height:140px}
 /* switch player on start screen */
@@ -249,7 +255,7 @@ td.n{font:600 17px Fredoka,sans-serif}
 <main>
   <!-- START SCREEN -->
   <section id="splash">
-    <div class="corner"><button class="gear" id="gearBtn" title="Customize your climber" aria-label="Customize your climber"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button><button class="mus" data-music aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="wave" d="M2 4l4 4" stroke="currentColor" stroke-width="0"/></svg><span>Music off</span></button></div>
+    <div class="corner"><button class="gear" id="helpBtn" title="Help" aria-label="Help and directions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 9.2a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17.6" r="1.4" fill="currentColor"/></svg></button><button class="gear" id="gearBtn" title="Customize your climber" aria-label="Customize your climber"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button><button class="mus" data-music aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="wave" d="M2 4l4 4" stroke="currentColor" stroke-width="0"/></svg><span>Music off</span></button></div>
     <div class="in">
       <svg viewBox="0 0 400 400" role="img" aria-label="A mountain with a trail of ten numbered camps up to a flag at the summit, and a climber on the trail">
         <defs><clipPath id="win"><rect width="400" height="400" rx="36"/></clipPath></defs>
@@ -359,6 +365,70 @@ td.n{font:600 17px Fredoka,sans-serif}
   </section>
 
   <!-- AVATAR -->
+  <section id="help" hidden>
+    <div class="panel">
+      <h2>Help</h2>
+      <details open><summary>Getting started</summary><div class="hb">
+        <ol><li>Check the name tag on the start screen. Tap <b>Switch Player</b> to pick someone else or add a new player.</li>
+        <li>Tap <b>Start climbing!</b>, pick a problem set and choose how to answer.</li>
+        <li>Tap <b>Start</b>. After <b>Ready… Set… Go!</b> the clock starts and the cards come one at a time.</li>
+        <li>Answer each card. A right answer shows stars and the next card comes straight away. A wrong answer shakes the card, so try again.</li></ol>
+        <p>Use the <b>Home</b> button at the top to go back to the start screen. During a run, <b>Stop</b> ends it.</p>
+      </div></details>
+      <details><summary>Install it on an iPad or computer</summary><div class="hb">
+        <p><b>iPad or iPhone:</b> open the page in Chrome, tap the share icon, choose <b>Add to Home Screen</b> and then <b>Add</b>. It then opens full screen like an app and works without internet.</p>
+        <p><b>Computer:</b> open the page in Chrome. To install it, click the install icon at the right end of the address bar, or use the ⋮ menu → <b>Cast, save and share</b> → <b>Install page as app</b>.</p>
+        <p>Updates arrive on their own. If a change doesn't show, close the app and open it again.</p>
+      </div></details>
+      <details><summary>Answering out loud</summary><div class="hb">
+        <p>Choose how to answer on the <b>Start climbing!</b> screen. Each player's choice is saved.</p>
+        <ul><li><b>Talk (computer):</b> just say the answer in Chrome. The first time, allow the microphone and say a number to test it. Setup is needed only once per browser.</li>
+        <li><b>iPad keyboard mic:</b> iPad browsers can't listen to a web page directly, so tap the 🎤 key on the iPad keyboard and say the answer.</li>
+        <li><b>Tap only:</b> use the on-screen number pad, then tap <b>OK</b>.</li></ul>
+        <p>Big numbers can be said any normal way: "one hundred twenty", "one-twenty" or "one two zero" all count for 120.</p>
+        <p>Say the words with the app during <b>Ready, Set, Go</b>. That gives the microphone time to wake up.</p>
+      </div></details>
+      <details><summary>Climbing the mountain</summary><div class="hb">
+        <ul><li><b>Sets 1–10</b> are mixed sets of 30 cards, from easier to harder. Finishing a set reaches its camp on the mountain.</li>
+        <li><b>All 144</b> is the whole 1 × 1 to 12 × 12 deck, in a new random order each run.</li>
+        <li><b>× 1 to × 12</b> practice one times table, both ways round.</li>
+        <li><b>Slowest 20</b> drills the facts this player is slowest on. It unlocks after a few runs.</li></ul>
+      </div></details>
+      <details><summary>Practice Mode (10 minutes)</summary><div class="hb">
+        <p>Tap <b>Practice · 10 min</b> on the start screen. Practice works on the facts in the set for the next camp, and missed facts come back sooner.</p>
+        <ul><li>A fact is <b>learned</b> after 2 correct answers in a row.</li>
+        <li>Stuck? A tip appears after 6 seconds and the answer after 14.</li>
+        <li>Finish the full 10 minutes to fill in today's dot on the start screen.</li>
+        <li>At the end, try the climb to reach the next camp.</li></ul>
+      </div></details>
+      <details><summary>Records and profiles</summary><div class="hb">
+        <p>Tap <b>Start climbing!</b> and scroll down to <b>Records</b> to see the best and last times for each set, plus every past run with its date, time and seconds per card. The slowest facts are listed too.</p>
+        <p>Tap the <b>[name]'s profile</b> button under Who's playing. A player's profile shows timed runs, practice minutes (all time and this week), practice days, day streak and how many facts take under 3 seconds.</p>
+      </div></details>
+      <details><summary>Players, versus and your climber</summary><div class="hb">
+        <ul><li>Add players with <b>+ Add player</b>. Each one keeps their own records and settings.</li>
+        <li><b>Versus:</b> pick two players. They take turns on the same cards, and the faster climber wins.</li>
+        <li>Tap the <b>gear</b> to change the name, hairstyle, cap, clothes and colors. The climber on the mountain matches.</li></ul>
+      </div></details>
+      <details><summary>Music</summary><div class="hb">
+        <ul><li>Tap the <b>♪</b> button to turn music on or off. A line across it means it's off.</li>
+        <li><b>Press and hold</b> it for a volume slider.</li>
+        <li>Choose Bouncy beat, Calm space, Brown noise or No music on the <b>Start climbing!</b> screen.</li></ul>
+      </div></details>
+      <details><summary>Saving, backup and reset</summary><div class="hb">
+        <p>Records are saved on this device automatically. No account is needed.</p>
+        <p>To share records between devices or keep a safe copy, scroll down to <b>Records</b> and open <b>Your data file</b> and create or open a <b>.multiplymountain</b> file. Keep it in iCloud Drive or another folder both devices can reach.</p>
+        <p><b>Reset all history…</b> is at the bottom of Records. It lets you save a backup file first, and asks twice before anything is deleted. To undo a reset, open the backup file.</p>
+      </div></details>
+      <details><summary>Troubleshooting</summary><div class="hb">
+        <ul><li><b>Voice isn't hearing answers:</b> use Chrome. Check that the microphone is allowed (the icon in the address bar) and that no other tab or app is using it. Then try the microphone test again.</li>
+        <li><b>Voice stops partway:</b> it restarts on its own within a few seconds. Speak clearly after the card appears.</li>
+        <li><b>On iPad, talking does nothing:</b> choose <b>iPad keyboard mic</b> and use the 🎤 key on the keyboard.</li>
+        <li><b>Records are missing on another device:</b> records stay on each device unless both use the same data file.</li></ul>
+      </div></details>
+      <div class="row hDone"><button class="btn" id="hDone">Done</button></div>
+    </div>
+  </section>
   <section id="avatar" hidden>
     <div class="panel" style="display:grid;gap:16px">
       <div class="prev"><div class="avatar avbig" id="aAv"></div><div><h2 style="margin:0;font-size:clamp(26px,5vw,36px)">Customize your climber</h2><p class="note" id="aWho"></p></div></div>
@@ -1217,7 +1287,7 @@ function micWatch(){
 $('micBtn').addEventListener('click', () => { if (listening) { wantMic = false; stopMic(); } else { wantMic = true; startMic(); } });
 
 /* ---------- runs ---------- */
-const SCREENS = ['avatar','splash','home','records','profile','turn','play','done','vsdone','prdone'];
+const SCREENS = ['help','avatar','splash','home','records','profile','turn','play','done','vsdone','prdone'];
 const show = (...ids) => { for (const s of SCREENS) $(s).hidden = !ids.includes(s); document.querySelector('.top').hidden = ids.includes('splash'); $('toSplash').hidden = ids.includes('play'); scrollTo(0, 0); };
 const CAMPS = [[110,355],[275,318],[140,288],[258,258],[160,228],[240,200],[176,172],[228,146],[188,124],[212,104]];
 function openSplash(){
@@ -1874,6 +1944,8 @@ const saveAName = () => { const n = $('aNameIn').value.trim().slice(0, 20); if (
 $('aNameIn').addEventListener('change', saveAName);
 $('aNameIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('aNameIn').blur(); } });
 $('pAvBtn').addEventListener('click', () => openAvatar(profId, 'profile'));
+$('helpBtn').addEventListener('click', () => { show('help'); for (const d of document.querySelectorAll('#help details')) d.open = d === document.querySelector('#help details'); });
+$('hDone').addEventListener('click', openSplash);
 $('aDone').addEventListener('click', () => { saveAName(); if (avFrom === 'profile') openProfile(profId); else openSplash(); });
 $('pMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { updatePlayer(profId, { method: b.dataset.m }); prefs.method = b.dataset.m; savePrefs(); renderProfile(); } });
 $('pGoal').addEventListener('change', () => { updatePlayer(profId, { goal: +$('pGoal').value || null }); });
