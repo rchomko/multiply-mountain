@@ -405,7 +405,7 @@ td.n{font:600 17px Fredoka,sans-serif}
         </g>
       </svg>
       <h1>Multiply Mountain</h1>
-      <p id="spSub">Climb to the top, one fact at a time!</p>
+      <p id="spSub">Climb to the top, one multiplication fact at a time!</p>
       <p class="hello" id="hello"></p>
       <div class="who"><div class="tag"><span class="tagav" id="tagAv"></span><span class="tagtx"><small id="tagLine">Today’s climber</small><b id="tagName"></b></span></div><button class="swp" id="swBtn">Switch Player</button><div id="swList" hidden></div></div>
       <div class="opSw" role="group" aria-label="Climb or dig"><button data-op="mul" aria-pressed="true"><b>Climb</b> ×</button><button data-op="div" aria-pressed="false"><b>Dig</b> ÷</button></div>
@@ -837,7 +837,7 @@ function factStats(pid){
 }
 const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
 
-const APP_VER = '1.63';   // bump with every published change; listed under Updates in README.md
+const APP_VER = '1.64';   // bump with every published change; listed under Updates in README.md
 /* ---------- spoken-number parsing ---------- */
 const ONES = {zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -981,7 +981,7 @@ function applyOp(){
   document.documentElement.classList.toggle('dig', opDiv);
   for (const b of document.querySelectorAll('.opSw [data-op]')) b.setAttribute('aria-pressed', String((b.dataset.op === 'div') === opDiv));
   const lb = $('launchBtn'); if (lb) lb.textContent = opDiv ? 'Start digging!' : 'Start climbing!';
-  const sub = $('spSub'); if (sub) sub.textContent = opDiv ? (spaceOn ? 'Dig into an asteroid, one fact at a time!' : 'Dig down deep, one fact at a time!') : 'Climb to the top, one fact at a time!';
+  const sub = $('spSub'); if (sub) sub.textContent = opDiv ? (spaceOn ? 'Dig into an asteroid, one division fact at a time!' : 'Dig down deep, one division fact at a time!') : 'Climb to the top, one multiplication fact at a time!';
 }
 
 function badgeSVG(i, earned){

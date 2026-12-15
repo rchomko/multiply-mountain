@@ -1,6 +1,6 @@
 # Multiply Mountain
 
-**Climb to the top, one fact at a time!**
+**Climb to the top, one multiplication fact at a time!**
 
 Multiply Mountain is a times-tables flashcard app for kids. It covers the 144 facts from 1 × 1 to 12 × 12. Kids can answer out loud, by tapping, or with the iPad keyboard's dictation mic. The app times every card, so you can see which facts are already automatic and which still need work.
 
@@ -111,9 +111,12 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 
 ## Updates
 
-**Current version: 1.63.** The version number is shown at the bottom of the app's Help screen (the **?** button). Big updates go up a whole step (1.5 → 1.6). Small fixes go up a little (1.5 → 1.51).
+**Current version: 1.64.** The version number is shown at the bottom of the app's Help screen (the **?** button). Big updates go up a whole step (1.5 → 1.6). Small fixes go up a little (1.5 → 1.51).
 
 New versions go live here as soon as they're published. On the iPad or computer, close the app and open it again to get the latest version. Records and settings are kept.
+
+### 1.64 — December 15, 2026
+- The start screen now says "one multiplication fact at a time" or "one division fact at a time", so it's clear which one you're practicing.
 
 ### 1.63 — December 15, 2026
 - **Delete a player** from the bottom of their Profile. A warning explains what will be deleted (all their records in Climb and Dig), offers to save a backup first, and needs a second tap. Opening that backup later brings the player back.
