@@ -97,7 +97,7 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 
 ## Updates
 
-**Current version: 1.4.** The version number is shown at the bottom of the app's Help screen (the **?** button). Each release is also tagged in this repo (`v1.0`, `v1.1` and so on).
+**Current version: 1.4.** The version number is shown at the bottom of the app's Help screen (the **?** button).
 
 New versions go live here as soon as they're published. On the iPad or computer, close the app and open it again to get the latest version. Records and settings are kept.
 
