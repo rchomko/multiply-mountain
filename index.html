@@ -88,6 +88,8 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .prog i{display:block;height:100%;width:0;background:var(--sun);border-radius:8px;transition:width .2s}
 .fc{position:relative;text-align:center;padding:36px 16px 28px;display:grid;gap:10px}
 .q{font:700 clamp(72px,19vw,150px)/1 Fredoka,sans-serif;white-space:nowrap}
+.fc.cd .q{color:var(--hi)}
+.fc.cd.go .q{color:#22b35e}
 .ans{font:600 clamp(40px,10vw,64px)/1.1 Fredoka,sans-serif;min-height:1.2em;color:var(--hi)}
 .hint{min-height:1.5em;color:var(--soft);font-size:17px}
 .fc.good{animation:pop .32s ease-out;box-shadow:0 10px 0 #15853f,0 0 0 6px var(--good)}
@@ -571,7 +573,7 @@ function factStats(pid){
 const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
 
 /* ---------- spoken-number parsing ---------- */
-const ONES = {zero:0,oh:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+const ONES = {zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
 function numbersIn(text){
   const toks = text.toLowerCase().replace(/[-–]/g,' ').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
@@ -1269,10 +1271,9 @@ function begin(){
 function startTurn(){
   pr = null;
   deck = order; idx = 0; misses = 0; times = []; playing = true;
-  enterPlay(lineup[results.length]);
-  showCard();
+  enterPlay(lineup[results.length], showCard);
 }
-function enterPlay(pid){
+function enterPlay(pid, then){
   $('who').textContent = nameOf(pid);
   show('play');
   answerBy = methodOf(pid);
@@ -1281,7 +1282,32 @@ function enterPlay(pid){
   if (answerBy === 'kb') { $('say').value = ''; consumed = 0; $('say').focus(); }
   else if (answerBy === 'voice') { wantMic = true; startMic(); } else micUI();
   t0 = performance.now(); $('clock').textContent = pr ? '10:00 left' : '0:00';
-  clearInterval(tick); tick = setInterval(() => {
+  clearInterval(tick);
+  // Ready… Set… Go! gives the microphone time to wake up; the clock starts on Go
+  countdown(() => { t0 = performance.now(); startClock(); then && then(); });
+}
+let cdN = 0;
+function countdown(done){
+  const id = ++cdN, card = $('card');
+  locked = true; $('burst').innerHTML = ''; $('ans').innerHTML = '&nbsp;';
+  $('count').textContent = pr ? pr.tgt.name : (deck.length + ' cards');
+  if (!pr) $('progBar').style.width = '0%';
+  const word = (w, go) => { $('q').textContent = w; card.className = 'panel fc cd' + (go ? ' go' : ''); void card.offsetWidth; card.classList.add('enter'); };
+  const alive = () => id === cdN && playing;
+  $('hint').textContent = answerBy === 'voice' ? 'Say it with me!' : 'Get ready…';
+  word('Ready…');
+  setTimeout(() => {
+    if (!alive()) return; word('Set…');
+    setTimeout(function wait(t = performance.now()){
+      if (!alive()) return;
+      if (answerBy === 'voice' && !listening && performance.now() - t < 3000) { $('hint').textContent = 'Getting the microphone ready…'; setTimeout(() => wait(t), 150); return; }
+      word('Go!', true); $('hint').innerHTML = '&nbsp;';
+      setTimeout(() => { if (alive()) done(); }, 650);
+    }, 900);
+  }, 900);
+}
+function startClock(){
+  tick = setInterval(() => {
     micWatch();
     const el = performance.now() - t0;
     if (!pr) { $('clock').textContent = fmtC(el); return; }
@@ -1304,6 +1330,13 @@ function showCard(){
   if (pr) prTimers();
 }
 const answerOf = () => deck[idx][0] * deck[idx][1];
+// lenient match: the answer may come as one number or in pieces said in a row:
+// "one twenty" (1 20), "one two zero" (1 2 0), "one oh eight" (1 0 8), "1:20"
+function isAnswer(nums){
+  const a = answerOf();
+  for (let k = 1; k <= Math.min(3, nums.length); k++) if (+nums.slice(-k).join('') === a) return true;
+  return false;
+}
 
 function heard(text, final, key = 'd'){
   if (setupOpen) { used.set(key, numbersIn(text).length); if (final && key === 'd') used.delete('d'); return setupHeard(text, final); }
@@ -1314,7 +1347,7 @@ function heard(text, final, key = 'd'){
   if (!nums.length) { done(); return; }
   const n = nums[nums.length - 1];
   $('ans').textContent = n; mlog('  -> number ' + n + ', answer is ' + answerOf());
-  if (n === answerOf()) { used.set(key, all.length); done(); correct(text, final); }
+  if (isAnswer(nums)) { used.set(key, all.length); done(); correct(text, final); }
   else if (final) { used.set(key, all.length); done(); wrong(); }
 }
 function correct(text, final){
@@ -1471,8 +1504,8 @@ function startPractice(){
   }
   pr = { tgt, facts, n: 0, cards: 0, right: 0, cur: null, endSoon: false, t1: 0, t2: 0 };
   lineup = [cur]; results = []; matchId = null; playing = true;
-  enterPlay(cur); $('progBar').style.width = '0%';
-  showCard();
+  $('progBar').style.width = '0%';
+  enterPlay(cur, showCard);
 }
 async function finishPractice(full){
   const s = pr; if (!s) return;
@@ -1862,10 +1895,10 @@ $('say').addEventListener('input', () => {
   if (!nums.length) return;
   const n = nums[nums.length - 1];
   $('ans').textContent = n;
-  if (n === answerOf()) { consumed = v.length; correct('', true); }
+  if (isAnswer(nums)) { consumed = v.length; correct('', true); }
   else kbTimer = setTimeout(() => { if (!locked && $('say').value === v) { consumed = v.length; wrong(); } }, 1100);
 });
-$('say').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(kbTimer); const v = $('say').value, nums = numbersIn(v.slice(consumed)); consumed = v.length; if (nums.length && !locked) { if (nums[nums.length-1] === answerOf()) correct('', true); else wrong(); } } });
+$('say').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(kbTimer); const v = $('say').value, nums = numbersIn(v.slice(consumed)); consumed = v.length; if (nums.length && !locked) { if (isAnswer(nums)) correct('', true); else wrong(); } } });
 $('card').addEventListener('click', () => { if (playing && answerBy === 'kb') $('say').focus(); });
 $('slowBtn').addEventListener('click', () => { mode = 'solo'; setId = 'slow'; savePrefs(); if (slowest(cur).length >= 5) begin(); else { show('home','records'); renderHome(); } });
 
