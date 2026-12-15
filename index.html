@@ -353,6 +353,7 @@ td.n{font:600 17px Fredoka,sans-serif}
   <section id="avatar" hidden>
     <div class="panel" style="display:grid;gap:16px">
       <div class="prev"><div class="avatar avbig" id="aAv"></div><div><h2 style="margin:0;font-size:clamp(26px,5vw,36px)">Customize your climber</h2><p class="note" id="aWho"></p></div></div>
+          <label class="field">Name<input id="aNameIn" maxlength="20" autocomplete="off" enterkeyhint="done"></label>
           <div class="field">Climber
             <div class="opts" id="avG"><button class="opt" data-g="b">Boy</button><button class="opt" data-g="g">Girl</button></div>
           </div>
@@ -1570,6 +1571,7 @@ function openAvatar(pid, from){ profId = pid; avFrom = from; openMore = null; re
 function renderAvatar(){
   $('aAv').innerHTML = avatarSVG(profId, 'big'); $('aAv').style.background = 'none';
   $('aWho').textContent = nameOf(profId) + '’s climber on the mountain';
+  if (document.activeElement !== $('aNameIn')) $('aNameIn').value = nameOf(profId);
   const a = avOf(profId);
   for (const b of document.querySelectorAll('#avG [data-g]')) b.classList.toggle('on', b.dataset.g === a.g);
   const sw = (key, c, cur, extra) => `<button class="sw sm${cur === c ? ' on' : ''}" data-av="${key}" data-v="${c}" style="background:${c}" aria-label="${key} ${c}"></button>`;
@@ -1632,8 +1634,11 @@ document.querySelector('#avatar').addEventListener('click', e => {
 });
 $('pColors').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { updatePlayer(profId, { color: b.dataset.c }); renderAvatar(); } });
 $('gearBtn').addEventListener('click', () => openAvatar(cur, 'splash'));
+const saveAName = () => { const n = $('aNameIn').value.trim().slice(0, 20); if (n && n !== nameOf(profId)) updatePlayer(profId, { name: n }); renderAvatar(); };
+$('aNameIn').addEventListener('change', saveAName);
+$('aNameIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('aNameIn').blur(); } });
 $('pAvBtn').addEventListener('click', () => openAvatar(profId, 'profile'));
-$('aDone').addEventListener('click', () => { if (avFrom === 'profile') openProfile(profId); else openSplash(); });
+$('aDone').addEventListener('click', () => { saveAName(); if (avFrom === 'profile') openProfile(profId); else openSplash(); });
 $('pMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { updatePlayer(profId, { method: b.dataset.m }); renderProfile(); } });
 $('pGoal').addEventListener('change', () => { updatePlayer(profId, { goal: +$('pGoal').value || null }); });
 $('pBack').addEventListener('click', () => { show('home','records'); renderHome(); });
