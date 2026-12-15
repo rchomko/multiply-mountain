@@ -731,7 +731,7 @@ td.n{font:600 17px Fredoka,sans-serif}
     <h2 id="mTitle" style="margin:0">Add a player</h2>
     <input id="nameIn" maxlength="20" autocomplete="off" placeholder="Name" aria-label="Player name">
     <div class="row" style="justify-content:space-between">
-      <button type="button" class="danger" id="delBtn">Remove player</button>
+      <button type="button" class="danger" id="delBtn">Delete player…</button>
       <div class="row"><button type="button" class="btn ghost" id="cancelBtn">Cancel</button><button class="btn" id="saveBtn" style="padding:12px 22px;min-height:48px;font-size:18px">Save</button></div>
     </div>
   </form>
@@ -748,6 +748,19 @@ td.n{font:600 17px Fredoka,sans-serif}
       <button class="btn ghost" id="resetCancel" style="font-size:18px;padding:12px 20px;min-height:48px">Cancel</button>
       <button class="btn ghost" id="resetSave" style="font-size:18px;padding:12px 20px;min-height:48px">Save a copy first</button>
       <button class="btn" id="resetGo" style="font-size:18px;padding:12px 20px;min-height:48px;background:var(--bad);color:#fff;box-shadow:0 6px 0 #9b2a22">Reset now</button>
+    </div>
+  </div>
+</div>
+<div class="veil" id="delVeil" hidden>
+  <div class="panel modal" role="dialog" aria-labelledby="delH" style="display:grid;gap:14px">
+    <h2 id="delH" style="margin:0">Delete this player?</h2>
+    <p style="margin:0" id="delTxt"></p>
+    <p class="note" style="margin:0">Want to keep a copy first? Opening the backup file later with “Open data file” brings the player and their records back.</p>
+    <p class="note" id="delNote" style="margin:0" hidden></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn ghost" id="delCancel" style="font-size:18px;padding:12px 20px;min-height:48px">Cancel</button>
+      <button class="btn ghost" id="delSave" style="font-size:18px;padding:12px 20px;min-height:48px">Save a copy first</button>
+      <button class="btn" id="delGo" style="font-size:18px;padding:12px 20px;min-height:48px;background:var(--bad);color:#fff;box-shadow:0 6px 0 #9b2a22">Delete</button>
     </div>
   </div>
 </div>
@@ -823,7 +836,7 @@ function factStats(pid){
 }
 const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
 
-const APP_VER = '1.62';   // bump with every published change; listed under Updates in README.md
+const APP_VER = '1.63';   // bump with every published change; listed under Updates in README.md
 /* ---------- spoken-number parsing ---------- */
 const ONES = {zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -1185,6 +1198,7 @@ function mergeData(d, restore){
   // opening a backup on purpose brings back history that a reset removed
   if (restore) for (const p of Array.isArray(d.players) ? d.players : []) {
     const o = p && players.find(x => x.id === p.id);
+    if (o && o.gone && !p.gone) { players = players.map(x => x.id === p.id ? { ...x, gone: false, upd: Date.now() } : x); changed = true; }
     if (o && o.resetAt && !((p.resetAt || 0) >= o.resetAt) && (Array.isArray(d.runs) ? d.runs : []).some(r => r && r.player === p.id && r.at <= o.resetAt)) {
       players = players.map(x => x.id === p.id ? { ...x, resetAt: p.resetAt || 0, upd: Date.now() } : x); changed = true;
     }
@@ -1487,11 +1501,7 @@ $('nameForm').addEventListener('submit', e => {
 });
 $('cancelBtn').addEventListener('click', closeName);
 $('veil').addEventListener('click', e => { if (e.target === $('veil')) closeName(); });
-$('delBtn').addEventListener('click', () => {
-  players = players.map(p => p.id === editing ? { ...p, gone: true } : p);   // runs are kept; the name stays in history
-  cur = live()[0].id; vsPick = vsPick.filter(x => x !== editing);
-  savePlayers(); savePrefs(); closeName(); renderHome();
-});
+$('delBtn').addEventListener('click', () => openDel(editing));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('veil').hidden) closeName(); });
 
 /* ---------- voice ---------- */
@@ -2271,7 +2281,7 @@ function renderStats(){
   $('pMast').textContent = [...st.values()].filter(v => v < 3000).length + ' / 78';
   $('pDataH').textContent = opDiv ? 'Digging data (÷)' : 'Climbing data (×)';
   $('pSlow').disabled = slowest(profId).length < 5; $('pSlow').style.opacity = $('pSlow').disabled ? .5 : 1;
-  $('pDel').hidden = live().length < 2; $('pDel').textContent = delArmed ? 'Tap again to remove' : 'Remove player';
+  $('pDel').hidden = live().length < 2; $('pDel').textContent = 'Delete ' + nameOf(profId) + '…';
 }
 
 /* ---------- switch sounds, made in the browser ---------- */
@@ -2434,12 +2444,37 @@ $('pMethod').addEventListener('click', e => { const b = e.target.closest('[data-
 $('pGoal').addEventListener('change', () => { updatePlayer(profId, { goal: +$('pGoal').value || null }); });
 $('pBack').addEventListener('click', () => { show('home','records'); renderHome(); });
 $('pSlow').addEventListener('click', () => { cur = profId; mode = 'solo'; setId = 'slow'; savePrefs(); begin(); });
-$('pDel').addEventListener('click', () => {
-  if (!delArmed) { delArmed = true; renderProfile(); return; }
-  updatePlayer(profId, { gone: true });   // runs are kept; the name stays in history
-  cur = live()[0].id; vsPick = vsPick.filter(x => x !== profId);
-  savePrefs(); show('home','records'); renderHome();
+// deleting a player: a warning, an optional backup, and a second tap to confirm
+let delPid = null, delArm = false;
+function openDel(pid){
+  if (live().length < 2) return;
+  delPid = pid; delArm = false; const n = nameOf(pid);
+  $('delH').textContent = 'Delete ' + n + '?';
+  $('delTxt').innerHTML = '<b>This can’t be undone.</b> It removes ' + esc(n) + ' from the players and deletes all of their timed runs, best times, practice sessions, camps, badges and geodes, for both Climb and Dig, on this device and in the data file. Other players are not affected.';
+  $('delNote').hidden = true; $('delSave').disabled = false; $('delSave').textContent = 'Save a copy first';
+  delUI(); $('delVeil').hidden = false;
+}
+const delUI = () => { $('delGo').textContent = delArm ? 'Tap again to delete ' + nameOf(delPid) : 'Delete ' + nameOf(delPid); };
+const closeDel = () => { $('delVeil').hidden = true; delArm = false; };
+$('delCancel').addEventListener('click', closeDel);
+$('delVeil').addEventListener('click', e => { if (e.target === $('delVeil')) closeDel(); });
+$('delSave').addEventListener('click', async () => {
+  let ok = false; try { ok = !!(await saveBackup()); } catch (e) { ok = false; }
+  $('delNote').hidden = false; $('delNote').textContent = ok ? 'Backup saved. You can delete now.' : 'The backup was not saved. You can try again or cancel.';
+  if (ok) { $('delSave').disabled = true; $('delSave').textContent = 'Copy saved'; }
 });
+$('delGo').addEventListener('click', () => {
+  if (!delArm) { delArm = true; delUI(); return; }
+  const pid = delPid, n = nameOf(pid), now = Date.now(), gone = runs.filter(r => r.player === pid);
+  players = players.map(p => p.id === pid ? { ...p, gone: true, resetAt: now, upd: now } : p);
+  pruneReset(); savePlayers();
+  if (db && uid) for (const r of gone) { try { const d = db.doc(base() + r.id); if (d && typeof d.delete === 'function') d.delete().catch(() => {}); } catch (e) {} }
+  if (cur === pid) cur = live()[0].id;
+  vsPick = vsPick.filter(x => x !== pid);
+  savePrefs(); closeDel(); closeName(); show('home','records'); renderHome();
+  $('saveNote').textContent = n + ' was deleted.';
+});
+$('pDel').addEventListener('click', () => openDel(profId));
 
 let consumed = 0, kbTimer = null;
 $('say').addEventListener('input', () => {
