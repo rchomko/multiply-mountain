@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiply Mountain</title>
+<meta name="claude:search" content="Multiply Mountain is a times tables flashcard game for one player or two racing on the same cards. It opens on a cartoon mountain whose ten trail camps show how far the player has climbed. Players say, dictate or tap answers on mixed sets, single tables or their slowest facts, with stars for right answers, quiet background music, and saved best times, history and profiles.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="theme-color" content="#1f63d6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Multiply Mountain">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#2f7cf6,#0c1a33);--bg2:light-dark(#1f63d6,#08132a);
+--card:light-dark(#ffffff,#16284a);--ink:light-dark(#14213d,#eef3ff);--soft:light-dark(#5b6b8a,#a9b7d6);
+--hi:light-dark(#2f7cf6,#ffc63a);--chip:light-dark(#e8eefa,#21365c);
+--sun:#ffc63a;--good:#22b35e;--bad:#ff5a4e;--line:light-dark(#e3e9f5,#26395f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.btn,.key,.tile b{font-family:Fredoka,Nunito,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff}
+.top h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.05;font-weight:700}
+.panel{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 10px 0 var(--bg2)}
+h2{margin:0 0 12px;font-size:24px;font-weight:600;line-height:1.15}
+h3{margin:18px 0 8px;font-size:18px;font-weight:600;color:var(--soft)}
+h3:first-child{margin-top:0}
+button{font:inherit;color:inherit}
+.btn{font:600 22px/1 Fredoka,sans-serif;border:0;border-radius:18px;padding:18px 28px;min-height:56px;cursor:pointer;background:var(--sun);color:#3a2800;box-shadow:0 6px 0 #d99a00;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #d99a00}
+.btn.ghost{background:transparent;color:inherit;box-shadow:none;border:2px solid currentColor;font-size:17px;padding:10px 16px;min-height:44px}
+.btn.wide{width:100%}
+button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{justify-content:center;text-align:center}
+.chip{border:2px solid transparent;background:var(--chip);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--hi);color:light-dark(#fff,#2a1d00);border-color:var(--hi)}
+.chip.add{background:transparent;border:2px dashed var(--soft);color:var(--soft)}
+.chip .vs{font-size:12px;opacity:.85;margin-inline-start:6px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:16px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:12px;min-height:44px;padding:0 20px;font:600 18px Fredoka,sans-serif;cursor:pointer}
+.seg button.on{background:var(--card);box-shadow:0 2px 0 var(--line)}
+.seg.three{grid-template-columns:repeat(3,auto)}.ios .seg.three{grid-template-columns:repeat(2,auto)}.ios [data-m=voice]{display:none}.seg.three button{padding:0 14px;font-size:16px}
+#say{font:600 22px Nunito,sans-serif;padding:14px 16px;border-radius:16px;border:0;min-height:56px;width:100%;background:rgba(255,255,255,.95);color:#14213d;box-shadow:0 5px 0 var(--bg2)}
+.kb .fc{padding:18px 16px 14px}.kb .q{font-size:clamp(56px,13vw,96px)}
+.tile.slowt{background:light-dark(#fff1cc,#3a3010)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.chips span{background:var(--chip);border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.tile{border:2px solid transparent;background:var(--chip);border-radius:18px;padding:10px 8px;min-height:72px;cursor:pointer;display:grid;align-content:center;gap:2px;text-align:center}
+.tile b{font-size:20px;font-weight:600;line-height:1.1}
+.tile span{font-size:13px;color:var(--soft)}
+.tile.on{border-color:var(--hi);background:var(--card);box-shadow:0 0 0 2px var(--hi)}
+.tile.full{grid-column:1/-1;grid-template-columns:auto 1fr;text-align:start;gap:2px 14px}
+.tile.full span{grid-column:2}
+.go{margin-top:18px;display:grid;gap:8px}
+.note{color:var(--soft);font-size:14px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--chip);border-radius:18px;padding:12px;text-align:center}
+.stat b{display:block;font:700 clamp(22px,5vw,30px)/1.1 Fredoka,sans-serif}
+.stat span{color:var(--soft);font-size:14px}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.board li{display:grid;grid-template-columns:7em minmax(0,1fr) 4.4em;gap:10px;align-items:center}
+.board .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .t{font:600 18px Fredoka,sans-serif;text-align:end}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hi);border-radius:6px}
+.board li.first .bar i{background:var(--sun)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist li:last-child{border:0}
+.hist .who{font-weight:700}
+.hist .meta{color:var(--soft);font-size:14px;grid-column:1/-1}
+.hist .time{font:600 20px Fredoka,sans-serif}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-inline-start:6px;background:var(--sun);color:#3a2800;vertical-align:2px}
+.tag.vs{background:var(--chip);color:var(--ink)}
+.more{border:0;background:none;color:var(--hi);font-weight:700;cursor:pointer;min-height:44px;padding:0}
+/* play */
+.hud{display:flex;justify-content:space-between;align-items:center;color:#fff;font:600 20px Fredoka,sans-serif;gap:12px}
+.prog{height:14px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--sun);border-radius:8px;transition:width .2s}
+.fc{position:relative;text-align:center;padding:36px 16px 28px;display:grid;gap:10px}
+.q{font:700 clamp(72px,19vw,150px)/1 Fredoka,sans-serif;white-space:nowrap}
+.ans{font:600 clamp(40px,10vw,64px)/1.1 Fredoka,sans-serif;min-height:1.2em;color:var(--hi)}
+.hint{min-height:1.5em;color:var(--soft);font-size:17px}
+.fc.good{animation:pop .32s ease-out;box-shadow:0 10px 0 #15853f,0 0 0 6px var(--good)}
+.fc.good .ans{color:var(--good)}
+.fc.bad{animation:shake .35s;box-shadow:0 10px 0 var(--bg2),0 0 0 6px var(--bad)}
+.fc.bad .ans{color:var(--bad)}
+.fc.enter{animation:slide .18s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-1.5deg)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.burst{position:absolute;left:50%;top:45%;width:0;height:0;pointer-events:none}
+.burst s{position:absolute;width:18px;height:18px;margin:-9px;background:var(--sun);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:fly .5s ease-out forwards}
+.burst s:nth-child(3n){background:var(--good)}.burst s:nth-child(3n+1){background:#ff7ab6}
+@keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.1) rotate(160deg);opacity:0}}
+.mic{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff!important;border-color:rgba(255,255,255,.5)!important;font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.4)}
+.mic.on .dot{background:#ff4d6d;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.6}}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:420px;width:100%;margin:0 auto}
+.key{font:600 28px/1 Fredoka,sans-serif;min-height:60px;border:0;border-radius:16px;background:rgba(255,255,255,.95);color:#14213d;box-shadow:0 5px 0 var(--bg2);cursor:pointer}
+.key:active{transform:translateY(3px);box-shadow:0 2px 0 var(--bg2)}
+.key.ok{background:var(--sun);color:#3a2800}
+/* results */
+.hero{display:grid;gap:14px;text-align:center;padding:30px 22px}
+.hero .big{font-size:clamp(60px,15vw,110px);line-height:1;font-weight:700;color:var(--hi)}
+.hero p{margin:0;color:var(--soft);font-size:17px}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.side{background:var(--chip);border-radius:22px;padding:18px 10px;text-align:center;display:grid;gap:4px}
+.side.win{background:var(--sun);color:#3a2800}
+.side .nm{font:600 22px Fredoka,sans-serif;overflow-wrap:anywhere}
+.side .tm{font:700 clamp(36px,9vw,56px)/1 Fredoka,sans-serif}
+.side .sm{font-size:14px;opacity:.8}
+.slow{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.slow li{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center}
+.slow b{font:600 20px/1.1 Fredoka,sans-serif}.slow small{display:block;font:500 13px Nunito,sans-serif;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slow .bar i{background:var(--bad)}
+.slow span{text-align:end;color:var(--soft)}
+/* start screen */
+#splash{position:fixed;inset:0;z-index:5;background:#1f63d6;color:#fff;overflow:hidden auto;display:grid;place-items:center;padding:64px 16px 72px}
+#splash .in{width:min(560px,100%);display:grid;justify-items:center;text-align:center;gap:10px}
+#splash .in>svg{width:min(100%,46vh,440px);height:auto;filter:drop-shadow(0 10px 0 #174ea8)}
+#splash h1{margin:6px 0 0;font:700 clamp(44px,10vw,78px)/1 Fredoka,sans-serif;color:#fff;text-shadow:0 5px 0 #14408f}
+#splash p{margin:0;font-size:clamp(17px,3.6vw,22px);font-weight:700;color:#cfe0ff}
+#splash .btn{font-size:clamp(24px,5vw,30px);padding:20px 48px;margin-top:10px}
+#splash .hello:empty{display:none}
+#splash .hello{font-size:16px;color:#ffe9a8}
+.top h1 button{all:unset;cursor:pointer}
+.cloud{animation:drift 9s ease-in-out infinite alternate}.cloud.b{animation-duration:12s}
+@keyframes drift{to{transform:translateX(26px)}}
+.flag{transform-origin:202px 45px;animation:wave 1.2s ease-in-out infinite alternate}
+@keyframes wave{to{transform:scaleX(.8) skewY(4deg)}}
+.hop{animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:none}75%{transform:translateY(-7px)}}
+#splash.go .hop{animation:bigHop .6s ease-out forwards}
+@keyframes bigHop{40%{transform:translateY(-26px) rotate(-8deg)}100%{transform:translateY(-6px)}}
+.camp text{font:700 11px Fredoka,sans-serif}
+/* music toggle */
+.mus{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;min-height:44px;font:600 16px Fredoka,sans-serif;cursor:pointer}
+.mus svg{width:20px;height:20px}
+.mus[aria-pressed=false] .wave{display:none}
+.mus[aria-pressed=true]{background:rgba(255,255,255,.16)}
+#splash .corner{position:absolute;top:16px;right:16px;display:flex;flex-direction:column-reverse;gap:8px;align-items:flex-end}
+.gear{width:44px;height:44px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:50%;cursor:pointer;padding:0}
+.gear svg{width:24px;height:24px}
+.gear:hover svg{transform:rotate(40deg);transition:transform .3s}
+#avatar .prev{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#avatar .avbig{width:140px;height:140px}
+/* switch player on start screen */
+#splash .who{position:relative;display:grid;justify-items:center;gap:0}
+#splash .tag{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:inherit;vertical-align:0;color:inherit;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 16px 4px 4px}
+#splash .tagav{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px #fff}
+#splash .tagav svg{width:100%;height:100%;display:block}
+#splash .tagtx{display:grid;line-height:1.15}
+#splash .tagtx small{font:600 12px Nunito,sans-serif;color:#ffe9a8}
+#splash .tagtx b{font:600 20px Fredoka,sans-serif;color:#fff;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#splash .swp{border:0;background:none;color:#cfe0ff;font:600 15px Nunito,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;cursor:pointer}
+#swList{position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:6;background:var(--card);color:var(--ink);border-radius:20px;padding:12px;display:grid;gap:6px;min-width:200px;box-shadow:0 8px 0 #174ea8;text-align:start}
+#swList button{justify-content:center;display:flex;align-items:center;width:100%}
+/* save + sync */
+details.sync{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
+details.sync summary{cursor:pointer;font:600 20px Fredoka,sans-serif;min-height:44px;display:flex;align-items:center}
+details.sync pre{background:var(--chip);border-radius:14px;padding:12px;font-size:12px;max-height:220px;overflow:auto;white-space:pre}
+.sstat{font-weight:700;margin:6px 0 12px}.sstat.err{color:var(--bad)}
+label.btn input{display:none}
+/* practice */
+#splash .go2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+#splash .go2 .btn{margin:0}
+#splash .btn.pr{background:transparent;color:#fff;border:3px solid #fff;box-shadow:none}
+.week{display:inline-flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.week i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px Fredoka,sans-serif;font-style:normal;background:rgba(255,255,255,.18);color:#fff}
+.week i.on{background:#ffc63a;color:#3a2800}
+.week i.today{box-shadow:0 0 0 2px #fff}
+.panel .week i{background:var(--chip);color:var(--ink)}.panel .week i.on{background:#ffc63a;color:#3a2800}.panel .week i.today{box-shadow:0 0 0 2px var(--hi)}
+#splash .wk{font-size:15px;color:#cfe0ff;display:grid;gap:6px;justify-items:center;margin-top:6px}
+.fc.soft{animation:wobble .4s;box-shadow:0 10px 0 var(--bg2),0 0 0 6px #ffc63a}
+@keyframes wobble{30%{transform:rotate(-1.2deg)}60%{transform:rotate(1.2deg)}}
+.tip{font-size:clamp(16px,2.6vw,20px);color:var(--ink);background:light-dark(#fff6d6,#3a3010);border-radius:14px;padding:8px 14px;line-height:1.35}
+.challenge{background:var(--sun);color:#3a2800;border-radius:22px;padding:18px;display:grid;gap:10px;justify-items:center}
+.challenge b{font:700 clamp(24px,5vw,32px)/1.1 Fredoka,sans-serif}
+/* profile */
+.phead{display:flex;gap:16px;align-items:center;margin:6px 0 10px}
+.avatar{width:72px;height:72px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 34px Fredoka,sans-serif;color:#fff}
+.pdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:0}
+.chip.on .pdot{box-shadow:0 0 0 2px #fff}
+.mini{width:28px;height:28px;margin:-4px 8px -4px -8px;vertical-align:middle;flex:none}
+.chip{display:inline-flex;align-items:center}
+.avatar svg{width:100%;height:100%}
+.avbig{width:120px;height:120px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:var(--chip);border-radius:14px;min-height:44px;padding:6px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.opt.on{border-color:var(--hi);background:var(--card);box-shadow:0 0 0 2px var(--hi)}
+.opt svg{width:44px;height:44px}
+.sw.sm{width:40px;height:40px}
+.sw:not(.on){box-shadow:inset 0 0 0 2px rgba(20,33,61,.15)}
+.morec{border:2px dashed var(--soft);background:none;color:var(--soft);border-radius:999px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer}
+.grid16{display:grid;grid-template-columns:repeat(8,40px);gap:6px;margin-top:8px}
+@media(max-width:420px){.grid16{grid-template-columns:repeat(4,40px)}}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw.on{border-color:var(--ink)}
+.field{display:grid;gap:6px;font-weight:700}
+.field input,.field select{font:600 18px Nunito,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--chip);color:var(--ink);min-height:48px;width:100%;max-width:360px}
+.stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.stats.four,.stats.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#splash{padding:60px 16px 16px}#splash .in>svg{width:min(100%,31vh)}}
+.grid{display:grid;grid-template-columns:1.6em repeat(12,minmax(0,1fr));gap:3px;font:600 12px Fredoka,sans-serif;text-align:center}
+.grid i{font-style:normal;color:var(--soft);display:grid;place-items:center}
+.grid b{aspect-ratio:1;border-radius:5px;background:var(--line);display:grid;place-items:center;font-weight:600;font-size:11px;color:#14213d}
+.grid b.f{background:#22b35e;color:#fff}.grid b.o{background:#ffc63a}.grid b.s{background:#ff5a4e;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin:10px 0 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 6px;text-align:start;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:700}
+td.n{font:600 17px Fredoka,sans-serif}
+.steps{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.heard{min-height:64px;border-radius:16px;background:var(--chip);display:grid;place-items:center;font:600 28px Fredoka,sans-serif;padding:8px;text-align:center}
+.heard.ok{background:#22b35e;color:#fff}
+/* modal */
+.veil{position:fixed;inset:0;background:rgba(5,12,30,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.modal{width:min(460px,100%);display:grid;gap:14px;max-height:calc(100vh - 32px);overflow:auto}
+.modal p{margin:0}
+#micVeil{place-items:start center;padding-top:max(16px,4vh)}
+.modal input{font:600 20px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--chip);color:var(--ink);min-height:52px;width:100%}
+.danger{border:0;background:none;color:var(--bad);font-weight:700;cursor:pointer;min-height:44px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--soft);font:700 14px Nunito,sans-serif}}
+@media(max-width:480px){.panel{padding:18px;border-radius:22px}.tiles{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.board li{grid-template-columns:5.5em minmax(0,1fr) 4.2em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <!-- START SCREEN -->
+  <section id="splash">
+    <div class="corner"><button class="gear" id="gearBtn" title="Customize your climber" aria-label="Customize your climber"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button><button class="mus" data-music aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="wave" d="M2 4l4 4" stroke="currentColor" stroke-width="0"/></svg><span>Music off</span></button></div>
+    <div class="in">
+      <svg viewBox="0 0 400 400" role="img" aria-label="A mountain with a trail of ten numbered camps up to a flag at the summit, and a climber on the trail">
+        <defs><clipPath id="win"><rect width="400" height="400" rx="36"/></clipPath></defs>
+        <g clip-path="url(#win)">
+          <rect width="400" height="400" fill="#8fd0ff"/>
+          <circle cx="322" cy="74" r="34" fill="#ffd44d"/><circle cx="322" cy="74" r="48" fill="#ffd44d" opacity=".25"/>
+          <g class="cloud" fill="#fff"><ellipse cx="70" cy="70" rx="38" ry="14"/><ellipse cx="92" cy="60" rx="24" ry="14"/></g>
+          <g class="cloud b" fill="#fff"><ellipse cx="300" cy="150" rx="30" ry="11"/><ellipse cx="318" cy="142" rx="18" ry="11"/></g>
+          <path d="M110 112q6-6 12 0q6-6 12 0M250 52q5-5 10 0q5-5 10 0" fill="none" stroke="#2a4d8f" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M-10 330 L80 210 L140 270 L220 170 L300 250 L410 180 L410 400 L-10 400Z" fill="#b9dcff"/>
+          <path d="M200 70 L385 392 L15 392Z" fill="#6f8fd6"/>
+          <path d="M200 70 L385 392 L200 392Z" fill="#5a78c2"/>
+          <path d="M200 70 L240 139 L224 131 L210 146 L196 131 L178 143 L161 137Z" fill="#fff"/>
+          <rect y="372" width="400" height="40" fill="#3bbf6e"/>
+          <path d="M0 376 Q100 362 200 376 T400 376 L400 400 L0 400Z" fill="#2fa45c"/>
+          <g fill="#2f8a4f"><path d="M40 372l12-30 12 30z"/><path d="M62 374l9-22 9 22z"/><path d="M330 372l12-30 12 30z"/><path d="M352 374l9-22 9 22z"/></g>
+          <polyline points="200,384 110,355 275,318 140,288 258,258 160,228 240,200 176,172 228,146 188,124 212,104 200,74" fill="none" stroke="#fff4c7" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="camps"></g>
+          <line x1="200" y1="74" x2="200" y2="34" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+          <path class="flag" d="M202 36 L238 44 L202 54Z" fill="#ff5a4e"/>
+          <path d="M213 41l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <g id="climber"><g class="hop">
+            <rect x="-11" y="-24" width="13" height="17" rx="4" fill="#ff9f1c"/>
+            <path id="clTail" d="M-6 -36 Q-14 -30 -10 -20 Q-6 -26 -4 -32Z" fill="#14213d" style="display:none"/>
+            <rect id="clBody" x="-6" y="-26" width="14" height="20" rx="6" fill="#ff5a4e"/>
+            <circle class="clSkin" cx="1" cy="-33" r="7.5" fill="#f2c29b"/><path id="clHair" d="M-7 -35 Q1 -45 9 -35Z" fill="#14213d"/><path id="clCap" d="M-7 -34.5 Q1 -44 9 -34.5Z M5 -35.5 L13 -35 L12.6 -33.2 L5 -33.6Z" fill="#2f7cf6" style="display:none"/>
+            <path d="M-3 -6 L-6 4 M5 -6 L8 4" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+            <path class="clSkin" d="M7 -20 L14 -28" stroke="#f2c29b" stroke-width="4" stroke-linecap="round"/>
+          </g></g>
+        </g>
+      </svg>
+      <h1>Multiply Mountain</h1>
+      <p>Climb to the top, one fact at a time!</p>
+      <p class="hello" id="hello"></p>
+      <div class="who"><div class="tag"><span class="tagav" id="tagAv"></span><span class="tagtx"><small id="tagLine">Today’s climber</small><b id="tagName"></b></span></div><button class="swp" id="swBtn">Switch Player</button><div id="swList" hidden></div></div>
+      <div class="go2"><button class="btn" id="launchBtn">Start climbing!</button><button class="btn pr" id="practiceBtn">Practice · 10 min</button></div>
+      <div class="wk"><span id="wkLabel">Practice this week</span><span class="week" id="wkDots"></span></div>
+    </div>
+  </section>
+
+  <header class="top">
+    <h1><button id="logoBtn" title="Back to the start screen">Multiply Mountain</button></h1>
+    <div class="row"><button class="mus" data-music aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="wave" d="M2 4l4 4" stroke="currentColor" stroke-width="0"/></svg><span>Music off</span></button></div>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="panel">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Who's playing?</h2>
+      <div class="seg" role="group" aria-label="Mode"><button id="mSolo" class="on">Solo</button><button id="mVs">Versus</button></div>
+    </div>
+    <div class="row" id="players" style="margin-top:12px"></div>
+    <p class="note" id="pickNote" style="margin-top:8px"></p>
+
+    <h3>Pick a problem set</h3>
+    <div class="tiles" id="tilesMain"></div>
+    <h3>The climb: mixed sets of 30, from Camp 1 (easiest) to Camp 10 at the summit</h3>
+    <div class="tiles" id="tilesMix"></div>
+    <h3>One times table: × 1 through × 12 (23 facts each, both ways round, like 9 × 3 and 3 × 9)</h3>
+    <div class="tiles" id="tilesTab"></div>
+    <h3>How to answer</h3>
+    <div class="seg three" id="homeMethod" role="group" aria-label="How to answer"><button data-m="voice">Talk (computer)</button><button data-m="kb">iPad keyboard mic</button><button data-m="tap">Tap only</button></div>
+    <p class="note" id="mNote" style="margin-top:8px"></p>
+    <button class="more" id="micSetupBtn">Set up and test the microphone</button>
+    <h3>Background music</h3>
+    <div class="seg three" id="musicStyle" role="group" aria-label="Music style"><button data-ms="beat">Bouncy beat</button><button data-ms="calm">Calm space</button><button data-ms="brown">Brown noise</button></div>
+    <p class="note" id="musicNote" style="margin-top:8px"></p>
+
+    <div class="go">
+      <button class="btn wide" id="startBtn">Start</button>
+      <p class="note center" id="micNote">Checking for the microphone…</p>
+    </div>
+  </section>
+
+  <section id="records" class="panel">
+    <h2 id="recTitle">Records</h2>
+    <div id="slowNow" hidden><p class="note" style="margin:0 0 6px">Slowest facts right now, slowest first:</p><div class="chips" id="slowChips"></div></div>
+    <div class="stats">
+      <div class="stat"><b id="sLast">–</b><span id="sLastL">last time</span></div>
+      <div class="stat"><b id="sBest">–</b><span>best time</span></div>
+      <div class="stat"><b id="sCount">0</b><span>runs done</span></div>
+    </div>
+    <h3>Best times on this set</h3>
+    <ul class="board" id="board"></ul>
+    <div class="row" style="justify-content:space-between;margin-top:18px">
+      <h3 style="margin:0">History</h3>
+      <div class="seg" role="group" aria-label="History filter"><button id="hSet" class="on">This set</button><button id="hAll">All sets</button></div>
+    </div>
+    <ul class="hist" id="hist"></ul>
+    <button class="more" id="moreBtn" hidden>Show more</button>
+    <p class="note" id="saveNote"></p>
+    <details class="sync" id="fileBox">
+      <summary>Your data file (.multiplymountain)</summary>
+      <p class="sstat" id="fileStat">Not using a data file yet.</p>
+      <div class="row">
+        <label class="btn" id="fOpenL" style="font-size:18px;padding:12px 20px;min-height:48px">Open data file<input type="file" id="fIn"></label>
+        <button class="btn" id="fOpen" style="font-size:18px;padding:12px 20px;min-height:48px" hidden>Open data file</button>
+        <button class="btn ghost" id="fNew" hidden>Create data file</button>
+        <button class="btn ghost" id="fSave">Save data file</button>
+        <button class="btn ghost" id="fCopy" hidden>Copy data</button>
+        <button class="danger" id="fForget" hidden>Stop using this file</button>
+      </div>
+      <p class="note" id="fHow" style="margin-top:12px"></p>
+      <p class="note" id="fNote" style="margin-top:6px"></p>
+    </details>
+  </section>
+
+  <!-- AVATAR -->
+  <section id="avatar" hidden>
+    <div class="panel" style="display:grid;gap:16px">
+      <div class="prev"><div class="avatar avbig" id="aAv"></div><div><h2 style="margin:0;font-size:clamp(26px,5vw,36px)">Customize your climber</h2><p class="note" id="aWho"></p></div></div>
+          <div class="field">Climber
+            <div class="opts" id="avG"><button class="opt" data-g="b">Boy</button><button class="opt" data-g="g">Girl</button></div>
+          </div>
+          <div class="field">Skin<div class="opts" id="avSkin"></div></div>
+          <div class="field">Hairstyle<div class="opts" id="avHs"></div></div>
+          <div class="field">Hair color<div id="avHair"></div></div>
+          <div class="field">Hat<div class="opts" id="avCap"></div></div>
+          <div class="field" id="avCapCF">Cap color<div id="avCapC"></div></div>
+          <div class="field">Clothes<div class="opts" id="avTop"></div></div>
+          <div class="field">Clothes color<div id="avTopC"></div></div>
+          <div class="field">Background<div class="row" id="pColors"></div></div>
+      <div class="row"><button class="btn" id="aDone">Done</button></div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" hidden>
+    <div style="display:grid;gap:18px">
+      <div class="panel">
+        <button class="btn ghost" id="pBack">Back</button>
+        <div class="phead"><div class="avatar avbig" id="pAv"></div><div><h2 id="pName" style="margin:0;font-size:clamp(28px,6vw,40px)">Player</h2><p class="note" id="pSince"></p></div></div>
+        <div style="display:grid;gap:16px">
+          <label class="field">Name<input id="pNameIn" maxlength="20" autocomplete="off"></label>
+          <div class="field">Avatar<div><button class="btn ghost" id="pAvBtn" style="display:inline-flex;gap:8px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>Customize avatar</button></div></div>
+          <div class="field">How they answer<div class="seg three" id="pMethod" role="group" aria-label="How they answer"><button data-m="voice">Talk (computer)</button><button data-m="kb">iPad keyboard mic</button><button data-m="tap">Tap only</button></div></div>
+          <label class="field">Speed goal<select id="pGoal"><option value="">No goal</option><option value="5000">5 seconds per fact</option><option value="4000">4 seconds per fact</option><option value="3000">3 seconds per fact</option><option value="2000">2 seconds per fact</option><option value="1500">1.5 seconds per fact</option></select></label>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>So far</h2>
+        <div class="stats six">
+          <div class="stat"><b id="pRuns">0</b><span>timed runs done</span></div>
+          <div class="stat"><b id="pTime">0 min</b><span>practice time, all time</span></div>
+          <div class="stat"><b id="pWkMin">0 min</b><span>practice time this week</span></div>
+          <div class="stat"><b id="pWkDays">0</b><span>practice days this week</span></div>
+          <div class="stat"><b id="pStreak">0</b><span>day streak</span></div>
+          <div class="stat"><b id="pMast">0 / 78</b><span>facts under 3 s</span></div>
+        </div>
+        <h3>Practice this week</h3>
+        <div class="row"><span class="week" id="pWeek"></span><span class="note" id="pWeekN"></span></div>
+      </div>
+      <div class="panel">
+        <h2>Every fact at a glance</h2>
+        <p class="note" style="margin-bottom:10px">Each square is one fact, scored from the last 3 times this player answered it (a miss adds 2 seconds). 3 × 8 and 8 × 3 count as the same fact.</p>
+        <div class="grid" id="pGrid"></div>
+        <div class="legend"><span style="--c:#22b35e">under 2.5 s</span><span style="--c:#ffc63a">2.5 to 5 s</span><span style="--c:#ff5a4e">over 5 s</span><span style="--c:var(--line)">not tried yet</span></div>
+      </div>
+      <div class="panel">
+        <h2>Best and last time on every set</h2>
+        <table class="stack"><thead><tr><th>Set</th><th>Best</th><th>Last</th><th>Runs</th></tr></thead><tbody id="pSets"></tbody></table>
+        <p class="note" id="pUntried" style="margin-top:10px"></p>
+      </div>
+      <div class="panel row" style="justify-content:space-between">
+        <button class="btn" id="pSlow">Practice slowest 20</button>
+        <button class="danger" id="pDel">Remove player</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TURN (versus hand-over) -->
+  <section id="turn" class="panel hero" hidden>
+    <p id="turnSub">Next up</p>
+    <div class="big" id="turnName">Player</div>
+    <p id="turnLine"></p>
+    <div class="row center"><button class="btn" id="readyBtn">I'm ready!</button><button class="btn ghost" id="turnQuit">Cancel</button></div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" hidden>
+    <div style="display:grid;gap:14px">
+      <div class="hud"><span id="who">Player</span><span id="count">1 / 30</span><span id="clock">0:00</span><button class="btn ghost" id="quitBtn" style="color:#fff">Stop</button></div>
+      <div class="prog"><i id="progBar"></i></div>
+      <div class="panel fc" id="card">
+        <div class="q" id="q">7 × 8</div>
+        <div class="ans" id="ans">&nbsp;</div>
+        <div class="hint" id="hint">&nbsp;</div>
+        <div class="burst" id="burst"></div>
+      </div>
+      <button class="mic btn ghost" id="micBtn"><span class="dot"></span><span id="micText">Microphone off — tap to talk</span></button>
+      <input id="say" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Tap the keyboard's microphone key, then say the answer" aria-label="Answer" hidden>
+      <div class="pad" id="pad"></div>
+    </div>
+  </section>
+
+  <!-- DONE (solo) -->
+  <section id="done" hidden>
+    <div class="panel hero">
+      <h2 style="margin:0;font-size:clamp(28px,6vw,42px)" id="dTitle">Done!</h2>
+      <div class="big" id="dTime">0:00</div>
+      <p id="dLine"></p>
+      <div class="row center"><button class="btn" id="againBtn">Go again</button><button class="btn ghost" id="slowBtn">Practice slowest</button><button class="btn ghost" id="homeBtn">Records</button></div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h2>Slowest facts this run</h2>
+      <ul class="slow" id="slowList"></ul>
+    </div>
+  </section>
+
+  <!-- PRACTICE RESULT -->
+  <section id="prdone" hidden>
+    <div class="panel hero">
+      <h2 style="margin:0;font-size:clamp(28px,6vw,42px)" id="prTitle">Practice complete!</h2>
+      <p id="prLine"></p>
+      <div><p style="margin:0 0 8px" id="prWeekL">Practice this week</p><span class="week" id="prWeek"></span></div>
+      <div class="challenge" id="prChal">
+        <span id="prChalL">Ready to climb?</span>
+        <b id="prSetName">Camp 1</b>
+        <span id="prChalS" style="font-size:15px">Finish Set 1 to reach it</span>
+        <button class="btn" id="prGo" style="background:#fff;box-shadow:0 6px 0 #d99a00">Climb to Camp 1!</button>
+      </div>
+      <div class="row center"><button class="btn ghost" id="prHome">Not now</button></div>
+    </div>
+  </section>
+
+  <!-- VERSUS RESULT -->
+  <section id="vsdone" hidden>
+    <div class="panel hero">
+      <h2 style="margin:0;font-size:clamp(28px,6vw,42px)" id="vTitle">Winner!</h2>
+      <p id="vLine"></p>
+      <div class="duel" id="duel"></div>
+      <div class="row center"><button class="btn" id="rematchBtn">Rematch</button><button class="btn ghost" id="vHomeBtn">Records</button></div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h2>Slowest facts this match</h2>
+      <ul class="slow" id="vSlow"></ul>
+    </div>
+  </section>
+</main>
+
+<div class="veil" id="veil" hidden>
+  <form class="panel modal" id="nameForm">
+    <h2 id="mTitle" style="margin:0">Add a player</h2>
+    <input id="nameIn" maxlength="20" autocomplete="off" placeholder="Name" aria-label="Player name">
+    <div class="row" style="justify-content:space-between">
+      <button type="button" class="danger" id="delBtn">Remove player</button>
+      <div class="row"><button type="button" class="btn ghost" id="cancelBtn">Cancel</button><button class="btn" id="saveBtn" style="padding:12px 22px;min-height:48px;font-size:18px">Save</button></div>
+    </div>
+  </form>
+</div>
+
+<div class="veil" id="micVeil" hidden>
+  <div class="panel modal" role="dialog" aria-labelledby="micH">
+    <h2 id="micH" style="margin:0">Turn on the microphone</h2>
+    <div id="micBody" style="display:grid;gap:12px"></div>
+    <div class="heard" id="micHeard" hidden>…</div>
+    <div class="row" id="micBtns" style="justify-content:flex-end"></div>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtC = ms => { const s = Math.floor(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+const fmt = ms => { const t = Math.round(ms/100), m = Math.floor(t/600), r = t - m*600; return m + ':' + String(Math.floor(r/10)).padStart(2,'0') + '.' + (r%10); };
+const RUNS_KEY = 'ttf-runs-v1', PL_KEY = 'ttf-players-v1', PREF_KEY = 'ttf-prefs-v1';
+const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+/* ---------- problem sets (fixed: the same facts every time) ---------- */
+function seeded(seed){ return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const shuffle = (arr, rnd = Math.random) => { const r = arr.slice(); for (let i = r.length-1; i > 0; i--) { const j = Math.floor(rnd()*(i+1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const ALL = []; for (let a = 1; a <= 12; a++) for (let b = 1; b <= 12; b++) ALL.push([a, b]);
+// how hard each table usually is for kids, easiest first
+const RANK = {1:0,10:1,2:2,11:3,5:4,3:5,4:6,9:7,6:8,12:9,8:10,7:11};
+const tie = seeded(7), byHard = ALL.map(f => ({ f, s: Math.max(RANK[f[0]],RANK[f[1]])*3 + Math.min(RANK[f[0]],RANK[f[1]]) + tie() }))
+  .sort((x, y) => x.s - y.s).map(x => x.f);
+const SETS = [{ id:'all', name:'All 144', sub:'every fact, 1 × 1 to 12 × 12', facts: ALL, group:'main' },
+  { id:'slow', name:'Slowest 20', sub:'the 20 facts this player is slowest on, from past runs', facts: [], group:'main', dynamic: true }];
+// Every one of the 144 facts gets a home set (14–15 per set, easiest to hardest);
+// each set is topped up to 30 with review facts from the few sets before it.
+const CH = Array.from({ length: 10 }, (_, k) => byHard.slice(Math.round(k * 14.4), Math.round((k + 1) * 14.4)));
+for (let k = 0; k < 10; k++) {
+  const pool = k === 0 ? CH[1].concat(CH[2]) : k === 1 ? CH[0].concat(CH[2]) : CH.slice(Math.max(0, k - 3), k).flat();
+  const facts = CH[k].concat(shuffle(pool, seeded(100 + k)).slice(0, 30 - CH[k].length));
+  SETS.push({ id:'s'+(k+1), name:'Set '+(k+1), sub: k < 3 ? 'easier' : k < 7 ? 'medium' : 'harder', facts, group:'mix' });
+}
+for (let n = 1; n <= 12; n++) {
+  const f = []; for (let m = 1; m <= 12; m++) { f.push([n, m]); if (m !== n) f.push([m, n]); }
+  SETS.push({ id:'t'+n, name: '× ' + n, sub: n + ' × 1 to ' + n + ' × 12', facts: f, group:'tab' });
+}
+const setById = id => SETS.find(s => s.id === id) || SETS[0];
+const pairKey = f => { const [a, b] = f.split('×').map(Number); return Math.min(a, b) + '×' + Math.max(a, b); };
+// score each fact from this player's last 3 attempts at it: time plus 2 s per miss
+function factStats(pid){
+  const m = new Map();
+  const add = (f, ms, miss) => { const k = pairKey(f), e = m.get(k) || []; if (e.length < 3) e.push(ms + miss * 2000); m.set(k, e); };
+  for (const r of runs) {
+    if (!r.complete || r.player !== pid) continue;
+    if (r.facts) for (const [f, v] of Object.entries(r.facts)) add(f, v[0], v[1]);
+    else if (r.slow) for (const x of r.slow) add(x.f, x.ms, 0);
+  }
+  return [...m].map(([k, e]) => ({ k, s: e.reduce((x, y) => x + y, 0) / e.length })).sort((x, y) => y.s - x.s);
+}
+const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
+
+/* ---------- spoken-number parsing ---------- */
+const ONES = {zero:0,oh:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function numbersIn(text){
+  const toks = text.toLowerCase().replace(/[-–]/g,' ').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
+  const out = []; let cur = null;
+  const flush = () => { if (cur !== null) { out.push(cur); cur = null; } };
+  for (const t of toks) {
+    if (/^\d+$/.test(t)) { flush(); out.push(+t); continue; }
+    if (t === 'hundred') { cur = (cur ?? 1) * 100; continue; }
+    if (t === 'and' && cur !== null && cur >= 100) continue;
+    if (t in TENS) { if (cur !== null && (cur % 100 !== 0 || cur === 0)) flush(); cur = (cur ?? 0) + TENS[t]; continue; }
+    if (t in ONES) {
+      const v = ONES[t];
+      if (cur !== null && ((cur % 100 === 0 && cur > 0) || (cur % 10 === 0 && cur % 100 !== 0 && v < 10))) { cur += v; continue; }
+      flush(); cur = v; continue;
+    }
+    flush();
+  }
+  flush();
+  return out;
+}
+
+/* ---------- data ---------- */
+let players = lsGet(PL_KEY, null);
+if (!Array.isArray(players) || !players.length) players = [{ id:'p1', name:'Player 1' }];
+let runs = lsGet(RUNS_KEY, []);
+if (!Array.isArray(runs)) runs = [];
+const norm = r => ({ ...r, player: r.player || 'p1', set: r.set || 'all' });   // runs from the first version
+runs = runs.map(norm);
+const prefs = lsGet(PREF_KEY, {});
+let cur = players.some(p => p.id === prefs.cur) ? prefs.cur : players[0].id;
+let mode = prefs.mode === 'vs' ? 'vs' : 'solo';
+let vsPick = (prefs.vsPick || []).filter(id => players.some(p => p.id === id)).slice(0, 2);
+let setId = setById(prefs.set).id;
+let histAll = false, histShow = 15;
+const savePrefs = () => lsSet(PREF_KEY, { cur, mode, vsPick, set: setId, method: prefs.method });
+const saveLocal = () => { lsSet(RUNS_KEY, runs.slice(0, 1000)); lsSet(PL_KEY, players); };
+const nameOf = id => (players.find(p => p.id === id) || {}).name || 'Removed player';
+const PALETTE = ['#2f7cf6','#ff5a4e','#22b35e','#ff9f1c','#8e5cf7','#ff6fb1','#00a6a6','#8a6a4a'];
+const playerOf = id => players.find(p => p.id === id) || {};
+const colorOf = id => { const p = playerOf(id); if (p.color) return p.color; const i = Math.max(0, players.indexOf(p)); return PALETTE[i % PALETTE.length]; };
+/* ---------- avatars ---------- */
+const SKINS = ['#f8d8c0','#f2c29b','#d9a273','#b9784a','#8d5a36','#5e3a22'];
+const HAIRS = ['#1f1a17','#4a2f1d','#8b5a2b','#e8c26a','#c8552b'];
+const TOPCS = ['#ff5a4e','#2f7cf6','#22b35e','#ffc63a','#8e5cf7'];
+const C16 = ['#14213d','#5b6b8a','#ffffff','#f2d0a9','#ff5a4e','#b0413e','#ff9f1c','#ffc63a','#22b35e','#1b7f4b','#00a6a6','#2f7cf6','#0b4f9c','#8e5cf7','#ff6fb1','#8a6a4a'];
+const TOPS = [['tee','T-shirt'],['hoodie','Hoodie'],['stripe','Striped sweater'],['plaid','Plaid shirt']];
+const HS = { b: [['short','Short'],['classic','Classic'],['spiky','Spiky'],['curly','Curly'],['buzz','Buzz cut'],['soccer','Soccer']], g: [['long','Long'],['pony','Ponytail'],['bob','Bob'],['buns','Space buns'],['braids','Braids'],['ballet','Ballet bun']] };
+const hex = (c, d) => /^#[0-9a-f]{6}$/i.test(c || '') ? c : d;
+function avOf(id){
+  const a = playerOf(id).av || {}, i = Math.max(0, players.findIndex(p => p.id === id));
+  return { g: a.g === 'g' ? 'g' : 'b', skin: hex(a.skin, SKINS[1]), hair: hex(a.hair, HAIRS[i % 2 ? 3 : 1]),
+    top: TOPS.some(t => t[0] === a.top) ? a.top : 'tee', topc: hex(a.topc, TOPCS[i % TOPCS.length]),
+    hs: HS[a.g === 'g' ? 'g' : 'b'].some(h => h[0] === a.hs) ? a.hs : HS[a.g === 'g' ? 'g' : 'b'][0][0],
+    cap: a.cap === true || a.cap === 'f' ? 'f' : a.cap === 'b' ? 'b' : '', capc: hex(a.capc, '#2f7cf6') };
+}
+let plN = 0;
+function avatarArt(a, bg){
+  const h = a.hs || (a.g === 'g' ? 'long' : 'short'), H = a.hair;
+  let s = bg ? `<circle cx="50" cy="50" r="50" fill="${bg}"/>` : '';
+  const back0 = s.length;
+  if (h === 'long') s += `<path d="M29 40 Q27 20 50 19 Q73 20 71 40 L73 66 Q66 70 63 62 L63 40 L37 40 L37 62 Q34 70 27 66Z" fill="${H}"/>`;
+  if (h === 'bob') s += `<path d="M27 44 Q25 19 50 18 Q75 19 73 44 L73 58 Q64 63 61 53 L39 53 Q36 63 27 58Z" fill="${H}"/>`;
+  if (h === 'pony') s += `<path d="M64 26 Q86 28 83 56 Q80 66 76 60 Q79 46 66 38Z" fill="${H}"/>`;
+  const TX = d => `<path d="${d}" fill="none" stroke="rgba(0,0,0,.32)" stroke-width="1.1" stroke-linecap="round"/>`;
+  if (h === 'long') s += TX('M31 46 Q30 55 31 63 M69 46 Q70 55 69 63 M34 44 L34 60 M66 44 L66 60');
+  if (h === 'bob') s += TX('M30 46 Q30 52 31 57 M70 46 Q70 52 69 57 M34 46 L35 55 M66 46 L65 55');
+  if (h === 'pony') s += TX('M70 33 Q80 40 79 55 M68 37 Q76 44 76 54');
+  if (h === 'ballet' && !a.cap) s += `<circle cx="50" cy="14" r="9.5" fill="${H}"/>` + TX('M45 10 Q50 6 55 10 Q57 15 51 17 Q46 17 46 13 Q48 10 52 12') + `<path d="M43 21 Q50 24 57 21" fill="none" stroke="${a.topc}" stroke-width="3" stroke-linecap="round"/>`;
+  if (h === 'buns' && !a.cap) s += TX('M25 22 Q31 15 37 22 M27 27 Q31 23 35 27 M63 22 Q69 15 75 22 M65 27 Q69 23 73 27');
+  if (h === 'buns' && !a.cap) s += `<circle cx="31" cy="24" r="10" fill="${H}"/><circle cx="69" cy="24" r="10" fill="${H}"/>`;
+  if (h === 'braids') s += [[29, 54, 5.5], [28, 63, 5], [28, 71, 4.5], [71, 54, 5.5], [72, 63, 5], [72, 71, 4.5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${H}" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>`).join('') + `<circle cx="28" cy="77" r="2.5" fill="${a.topc}"/><circle cx="72" cy="77" r="2.5" fill="${a.topc}"/>`;
+  // under a cap, hair can only come out below its rim, never around its edge
+  if (a.cap) { const k = 'hb' + (++plN); s = s.slice(0, back0) + `<clipPath id="${k}"><rect x="0" y="${a.cap === 'b' ? 32 : 35}" width="100" height="70"/></clipPath><g clip-path="url(#${k})">${s.slice(back0)}</g>`; }
+  const BODY = 'M16 102 C16 78 32 67 50 67 C68 67 84 78 84 102Z', SEAM = 'M30.5 74 Q34 88 32.5 102 M69.5 74 Q66 88 67.5 102';
+  s += `<path d="${BODY}" fill="${a.topc}"/>`;
+  if (a.top === 'plaid') {
+    // checked flannel: dark bands both ways plus thin light lines, clipped to the shirt
+    const k = 'pl' + (++plN), band = 'rgba(0,0,0,.2)', thin = 'rgba(255,255,255,.4)';
+    s += `<clipPath id="${k}"><path d="${BODY}"/></clipPath><g clip-path="url(#${k})">`
+      + [20, 34, 48, 62, 76].map(x => `<rect x="${x}" y="60" width="6" height="45" fill="${band}"/>`).join('')
+      + [71, 85, 99].map(y => `<rect x="10" y="${y}" width="80" height="6" fill="${band}"/>`).join('')
+      + [29, 43, 57, 71].map(x => `<rect x="${x}" y="60" width="1.2" height="45" fill="${thin}"/>`).join('')
+      + [80, 94].map(y => `<rect x="10" y="${y}" width="80" height="1.2" fill="${thin}"/>`).join('') + `</g>`;
+  }
+  if (a.top === 'tee' || a.top === 'plaid') s += `<path d="${SEAM}" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.6" stroke-linecap="round"/>`;
+  if (a.top === 'hoodie') s += `<path d="M30 74 Q50 92 70 74 Q66 66 50 66 Q34 66 30 74Z" fill="${a.topc}" stroke="rgba(0,0,0,.22)" stroke-width="2.5"/><path d="M45 80 L44 92 M55 80 L56 92" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+  if (a.top === 'stripe') s += `<path d="M20 84 Q50 79 80 84 L81 91 Q50 86 19 91Z" fill="rgba(255,255,255,.8)"/>`;
+  s += `<rect x="44" y="56" width="12" height="14" rx="4" fill="${a.skin}"/>`;
+  if (a.top === 'tee') s += `<path d="M41 67 Q50 77 59 67Z" fill="${a.skin}"/><path d="M41 67 Q50 77 59 67" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.4"/>`;
+  if (a.top === 'plaid') s += `<path d="M43 67 L50 76 L57 67Z" fill="${a.skin}"/><path d="M50 76 L50 102" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/><circle cx="50" cy="85" r="1.4" fill="#fff"/><circle cx="50" cy="94" r="1.4" fill="#fff"/>`
+    + `<path d="M41 66 L50 76 L43.5 80 L38.5 69Z M59 66 L50 76 L56.5 80 L61.5 69Z" fill="${a.topc}" stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-linejoin="round"/>`;
+  s += `<circle cx="30" cy="44" r="4.5" fill="${a.skin}"/><circle cx="70" cy="44" r="4.5" fill="${a.skin}"/><circle cx="50" cy="42" r="20" fill="${a.skin}"/>`;
+  const FRONT = {
+    // shaggy fringe falling onto the forehead
+    short: `<path d="M30 40 Q29 19 50 19 Q71 19 70 40 Q67 30 58 29 Q50 33 42 29 Q33 31 30 40Z" fill="${H}"/>` + TX('M38 23 Q40 27 39 31 M45 21 Q47 26 46 30 M52 21 Q54 26 54 31 M59 22 Q61 26 60 29 M65 26 Q67 30 67 34'),
+    // 1950s leading man: side part, swept up into a quiff, neat tapered sides
+    classic: `<path d="M30 41 Q28 22 42 19 Q56 15 66 20 Q72 26 70 41 Q67 32 60 30 Q48 28 38 32 Q33 34 30 41Z" fill="${H}"/><path d="M38 27 Q39 12 56 10 Q69 11 70 23 Q62 17 52 19 Q44 21 38 27Z" fill="${H}"/>`
+      + `<path d="M38.5 20 Q37.5 26 37.5 32" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="1.4" stroke-linecap="round"/>` + TX('M41 24 Q50 14 64 14 M42 29 Q52 20 67 21 M47 31 Q57 26 68 29 M33 34 Q33 28 36 24'),
+    spiky: `<path d="M30 40 Q29 26 33 23 L35 13 L42 20 L47 10 L52 19 L59 11 L61 21 L68 16 L68 27 Q71 32 70 40 Q66 30 50 30 Q37 30 30 40Z" fill="${H}"/>` + TX('M37 28 L35 17 M44 27 L47 13 M51 27 L52 15 M58 27 L59 14 M64 29 L67 20'),
+    curly: `<path d="M30 39 Q30 26 50 26 Q70 26 70 39 Q60 31 50 32 Q40 31 30 39Z" fill="${H}"/>` + [[32, 33, 7], [38, 25, 8], [50, 21, 9], [62, 25, 8], [68, 33, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join('')
+      + TX('M29 33 q3 -3 6 0 M35 24 q3 -3 6 0 M47 19 q3 -3 6 0 M59 24 q3 -3 6 0 M65 33 q3 -3 6 0 M42 30 q3 -2 6 0 M53 29 q3 -2 6 0'),
+    // close-cropped: thin, flat hairline, stubble dots instead of strands
+    buzz: `<path d="M31 37 Q30 22 50 22 Q70 22 69 37 Q67 30 62 29 L38 29 Q33 30 31 37Z" fill="${H}" opacity=".72"/>`
+      + [[38, 25], [44, 24], [50, 24], [56, 24], [62, 25], [35, 29], [41, 27], [47, 27], [53, 27], [59, 27], [65, 29], [33, 33], [67, 33]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".8" fill="rgba(0,0,0,.35)"/>`).join(''),
+    // footballer cut: longer textured top swept forward into a side fringe
+    soccer: `<path d="M31 37 Q28 18 49 16 Q69 15 71 31 Q71 35 69 38 Q65 31 59 31 Q50 31 44 36 Q38 40 34 39 Q36 35 38 33 Q34 34 31 37Z" fill="${H}"/>`
+      + TX('M64 19 Q54 22 43 34 M68 25 Q59 26 49 33 M56 17 Q45 20 37 32 M48 17 Q40 20 34 30'),
+    // sleek, pulled back tight to a bun on top
+    ballet: `<path d="M30 40 Q29 20 50 19 Q71 20 70 40 Q66 30 50 28 Q34 30 30 40Z" fill="${H}"/>` + TX('M35 33 Q41 23 49 20 M65 33 Q59 23 51 20 M42 29 Q45 23 49 20 M58 29 Q55 23 51 20'),
+    long: `<path d="M30 40 Q30 19 50 19 Q70 19 70 40 Q64 30 54 28 Q46 34 30 40Z" fill="${H}"/>` + TX('M34 34 Q40 25 52 23 M40 33 Q48 27 58 26 M60 24 Q66 27 68 34'),
+    bob: `<path d="M30 40 Q30 19 50 19 Q70 19 70 40 Q68 32 50 32 Q32 32 30 40Z" fill="${H}"/>` + TX('M34 35 Q38 25 48 22 M42 30 Q45 25 50 23 M58 30 Q55 25 50 23 M66 35 Q62 25 52 22'),
+    buns: `<path d="M30 40 Q30 21 50 21 Q70 21 70 40 Q62 31 50 31 Q38 31 30 40Z" fill="${H}"/>` + TX('M36 31 Q42 24 50 24 Q58 24 64 31 M50 22 L50 30')
+  };
+  FRONT.pony = FRONT.long + `<circle cx="66" cy="29" r="3.2" fill="${a.topc}"/>`; FRONT.braids = FRONT.bob;
+  const CC = a.capc, SH = 'rgba(0,0,0,.18)';
+  if (a.cap === 'f') {
+    // forward cap: snug on the head, short brim; a little hair shows at the sides
+    s += `<path d="M30.4 42 Q30 38.5 31 35.5 L34.5 35.5 L34 41Z M69.6 42 Q70 38.5 69 35.5 L65.5 35.5 L66 41Z" fill="${H}"/>`;
+    s += `<path d="M31 36 Q30 18 50 18 Q70 18 69 36Z" fill="${CC}"/><path d="M31 36 Q30 18 50 18 Q70 18 69 36" fill="none" stroke="${SH}" stroke-width="1.6"/><path d="M50 18.5 L50 35 M40 20.5 Q38 28 39 35.5 M60 20.5 Q62 28 61 35.5" fill="none" stroke="${SH}" stroke-width="1.2"/><circle cx="50" cy="18.6" r="2.1" fill="${CC}" stroke="${SH}" stroke-width="1"/>`;
+    s += `<path d="M30 35 Q50 30 70 35 Q75 36 77 39 Q60 36.5 30 38Z" fill="${CC}"/><path d="M30 35 Q50 30 70 35 Q75 36 77 39 Q60 36.5 30 38Z" fill="${SH}"/>`;
+  } else if (a.cap === 'b') {
+    // backward cap: brim hidden behind the head, fringe shows below,
+    // and hair fills the opening at the back with a few tufts poking out under the strap
+    // the cap covers the top of the head, so the fringe may only show below it and at the sides
+    const ck = 'cb' + (++plN);
+    s += `<clipPath id="${ck}"><rect x="0" y="31" width="100" height="70"/></clipPath><g clip-path="url(#${ck})">${FRONT[h] || FRONT.short}</g>`;
+    s += `<path d="M32 33 Q31 18 50 18 Q69 18 68 33 Q50 28.5 32 33Z" fill="${CC}"/><path d="M32 33 Q31 18 50 18 Q69 18 68 33" fill="none" stroke="${SH}" stroke-width="1.6"/><path d="M40 20.5 Q38.5 26 39 31 M60 20.5 Q61.5 26 61 31" fill="none" stroke="${SH}" stroke-width="1.2"/><circle cx="50" cy="18.6" r="2.1" fill="${CC}" stroke="${SH}" stroke-width="1"/>`;
+    s += `<path d="M42.5 31 Q42.5 22 50 22 Q57.5 22 57.5 31 Q50 29.8 42.5 31Z" fill="${H}"/><path d="M42.5 31 Q42.5 22 50 22 Q57.5 22 57.5 31" fill="none" stroke="${SH}" stroke-width="1.2"/>` + TX('M46 30 Q45.5 26 47.5 23.5 M50 29.6 Q49.5 25.5 51 22.8 M54 30 Q54.5 26 52.5 23.5')
+      + `<path d="M46 31 Q45 33 44.5 35 M50 30.6 Q50 33 49.5 35.5 M54 31 Q55 33 55.5 35" fill="none" stroke="${H}" stroke-width="2.6" stroke-linecap="round"/>`
+      + `<path d="M42 31.2 Q50 29.8 58 31.2" fill="none" stroke="${CC}" stroke-width="2.6" stroke-linecap="round"/><path d="M42 31.2 Q50 29.8 58 31.2" fill="none" stroke="${SH}" stroke-width="2.6" stroke-linecap="round"/><rect x="47.8" y="29.3" width="4.4" height="2.8" rx="1" fill="#cfd6e4"/>`;
+  } else s += FRONT[h] || FRONT.short;
+  s += `<circle cx="43" cy="44" r="2.6" fill="#14213d"/><circle cx="57" cy="44" r="2.6" fill="#14213d"/><circle cx="39" cy="51" r="3" fill="#ff7a8a" opacity=".35"/><circle cx="61" cy="51" r="3" fill="#ff7a8a" opacity=".35"/><path d="M44 51 Q50 57 56 51" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round"/>`;
+  return s;
+}
+let avN = 0;
+const avatarSVG = (id, cls) => { const k = 'av' + (++avN); return `<svg class="${cls || ''}" viewBox="0 0 100 100" aria-hidden="true"><clipPath id="${k}"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#${k})">${avatarArt(avOf(id), colorOf(id))}</g></svg>`; };
+function dressClimber(id){
+  const a = avOf(id);
+  $('clBody').setAttribute('fill', a.topc); $('clHair').setAttribute('fill', a.hair); $('clTail').setAttribute('fill', a.hair);
+  $('clTail').style.display = ['long', 'pony', 'braids'].includes(a.hs) ? '' : 'none';
+  $('clCap').setAttribute('fill', a.capc); $('clCap').style.display = a.cap ? '' : 'none'; $('clHair').style.display = a.cap === 'f' ? 'none' : '';
+  $('clCap').setAttribute('d', a.cap === 'b' ? 'M-6.5 -35.5 Q1 -44 8.5 -35.5Z M-3 -36.5 L-11 -36 L-10.6 -34.2 L-3 -34.6Z' : 'M-7 -34.5 Q1 -44 9 -34.5Z M5 -35.5 L13 -35 L12.6 -33.2 L5 -33.6Z');
+  for (const el of document.querySelectorAll('.clSkin')) el.setAttribute(el.tagName === 'path' ? 'stroke' : 'fill', a.skin);
+}
+const updatePlayer = (id, ch) => { players = players.map(p => p.id === id ? { ...p, ...ch, upd: Date.now() } : p); savePlayers(); };
+
+let db = null, uid = null;
+const base = () => 'data/users/' + uid + '/';
+async function cloudSet(id, v){ if (!db || !uid) return; try { await db.doc(base() + id).set(v); } catch (e) { $('saveNote').textContent = 'Saved in this browser only (cloud save failed).'; } }
+const savePlayers = () => { saveLocal(); cloudSet('players', { list: players }); fileChanged(); };
+async function saveRun(r){ runs.unshift(r); saveLocal(); fileChanged(); await cloudSet(r.id, r); }
+
+(async () => {
+  try {
+    const user = await claude.use('user');
+    db = await claude.use('db');
+    if (!user || !db) { $('saveNote').textContent = 'Records are saved in this browser.'; return; }
+    uid = await user.id();
+    const snap = await db.collection('data/users/' + uid).get();
+    const cloudRuns = [], have = new Set(runs.map(r => r.id)); let cloudPl = null;
+    for (const d of snap.docs) { const v = d.data(); if (v && Array.isArray(v.list)) cloudPl = v.list; else if (v && v.id && v.at) cloudRuns.push(norm(v)); }
+    const cloudIds = new Set(cloudRuns.map(r => r.id));
+    const localOnly = runs.filter(r => !cloudIds.has(r.id));
+    for (const r of cloudRuns) if (!have.has(r.id)) runs.push(r);
+    runs.sort((a, b) => b.at - a.at);
+    if (Array.isArray(cloudPl) && cloudPl.length) {
+      const m = new Map(cloudPl.map(p => [p.id, p]));
+      for (const p of players) if (!m.has(p.id)) m.set(p.id, p);
+      players = [...m.values()];
+    }
+    if (!players.some(p => p.id === cur && !p.gone)) cur = players.find(p => !p.gone).id;
+    saveLocal();
+    if (!snap.metadata || !snap.metadata.fromCache) {
+      if (JSON.stringify(cloudPl) !== JSON.stringify(players)) cloudSet('players', { list: players });
+      for (const r of localOnly) await cloudSet(r.id, r);
+    }
+    $('saveNote').textContent = 'Records are saved to your Claude account, so they follow you between devices.';
+    fileStatus();
+    renderHome();
+  } catch (e) { $('saveNote').textContent = 'Records are saved in this browser.'; }
+})();
+
+/* ---------- data file: everything in one .multiplymountain file that can move between devices ---------- */
+// Chrome and Edge on a computer can keep writing to the file the person picked (File System Access).
+// Other browsers, iPad included, can only open a file and download a new copy, so saving is a button there.
+const IN_CLAUDE = typeof window.claude === 'object' && window.claude !== null;
+const CAN_LINK = !IN_CLAUDE && 'showOpenFilePicker' in window && 'showSaveFilePicker' in window;
+let dlCap = null;   // inside Claude, files are handed over through the downloads capability
+const EXT = '.multiplymountain', FILE_KEY = 'ttf-file-v1';
+const FTYPES = [{ description: 'Multiply Mountain data', accept: { 'application/json': [EXT] } }];
+let fileInfo = lsGet(FILE_KEY, {});      // { name, saved, dirty }
+let handle = null, fileOk = false, fileTimer = null, writing = false, writeAgain = false;
+const idb = (op, val) => new Promise(res => {
+  try {
+    const rq = indexedDB.open('multiply-mountain', 1);
+    rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+    rq.onsuccess = () => { try {
+      const st = rq.result.transaction('kv', op === 'get' ? 'readonly' : 'readwrite').objectStore('kv');
+      const r = op === 'get' ? st.get('file') : op === 'del' ? st.delete('file') : st.put(val, 'file');
+      r.onsuccess = () => res(r.result ?? null); r.onerror = () => res(null);
+    } catch (e) { res(null); } };
+    rq.onerror = () => res(null);
+  } catch (e) { res(null); }
+});
+const saveInfo = () => lsSet(FILE_KEY, fileInfo);
+const fileData = () => JSON.stringify({ app: 'multiply-mountain', version: 1, saved: Date.now(), settings: { music: { on: musPref.on, style: musPref.style } }, players, runs }, null, 1);
+// merge another copy into this device: runs are added, never removed; the newest version of each player wins
+function mergeData(d){
+  if (!d || typeof d !== 'object' || (d.app && d.app !== 'multiply-mountain')) throw new Error('not ours');
+  let changed = false;
+  const have = new Set(runs.map(r => r.id));
+  for (const r of Array.isArray(d.runs) ? d.runs : []) if (r && r.id && r.at && !have.has(r.id)) { runs.push(norm(r)); have.add(r.id); changed = true; }
+  runs.sort((a, b) => b.at - a.at);
+  const m = new Map(players.map(p => [p.id, p]));
+  for (const p of Array.isArray(d.players) ? d.players : []) {
+    if (!p || !p.id || typeof p.name !== 'string') continue;
+    const o = m.get(p.id);
+    if (!o || (p.upd || 0) > (o.upd || 0)) { m.set(p.id, p); changed = true; }
+  }
+  // a fresh device only has the default "Player 1" with no runs: drop it once real players arrive
+  const blank = players.find(p => p.id === 'p1' && p.name === 'Player 1' && !p.upd && !runs.some(r => r.player === 'p1'));
+  if (blank && m.size > 1) m.delete('p1');
+  players = [...m.values()];
+  if (!players.some(p => !p.gone)) players.push({ id: 'p1', name: 'Player 1' });
+  if (!players.some(p => p.id === cur && !p.gone)) cur = players.find(p => !p.gone).id;
+  vsPick = vsPick.filter(id => players.some(p => p.id === id && !p.gone));
+  const mu = d.settings && d.settings.music;
+  if (mu && ['beat','calm','brown'].includes(mu.style)) { musPref.style = mu.style; saveMus(); musicUI(); }
+  saveLocal(); savePrefs();
+  if (changed && db && uid) { cloudSet('players', { list: players }); for (const r of runs) cloudSet(r.id, r); }
+  return changed;
+}
+function fileStatus(){
+  const st = $('fileStat'), name = fileInfo.name;
+  const t = fileInfo.saved ? new Date(fileInfo.saved).toLocaleString(undefined, { weekday:'short', hour:'numeric', minute:'2-digit' }) : '';
+  st.classList.toggle('err', !!(name && fileInfo.dirty && !fileOk));
+  st.textContent = !name ? 'Not using a data file yet. Records are saved ' + (db ? 'in your Claude account and in this browser.' : 'in this browser.')
+    : fileOk ? 'Saving to ' + name + ' automatically.' + (t ? ' Last saved ' + t + '.' : '')
+    : handle ? name + ' needs your OK to keep saving. Press Start climbing!, or Open data file.'
+    : fileInfo.dirty ? 'New results aren’t in ' + name + ' yet. Press Save data file.'
+    : 'Using ' + name + '.' + (t ? ' Saved ' + t + '.' : '');
+  $('fOpenL').hidden = CAN_LINK; $('fOpen').hidden = !CAN_LINK; $('fNew').hidden = !CAN_LINK;
+  $('fSave').hidden = (IN_CLAUDE && !dlCap) || (CAN_LINK && fileOk);
+  $('fCopy').hidden = !IN_CLAUDE;
+  $('fForget').hidden = !name;
+  $('fHow').textContent = IN_CLAUDE
+    ? 'Inside Claude, records are kept in your Claude account. Save data file makes a ' + EXT + ' file with everything in it, to open in the Home Screen app on the iPad. You can also open a file here to bring its records in.'
+    : CAN_LINK ? 'All players, their settings and every run live in one file ending in ' + EXT + '. Open it or create it once; after that the app saves to it by itself after every run. To use another device, move the file there (AirDrop, USB stick, email, cloud folder) and open it in the app.'
+    : 'All players, their settings and every run live in one file ending in ' + EXT + '. This browser can open the file but can’t save to it by itself, so press Save data file when you’re done and keep the new copy (it replaces the old one). On an iPad, save it to Files.';
+  for (const b of document.querySelectorAll('.fsave')) b.hidden = !(name && fileInfo.dirty && !fileOk && !IN_CLAUDE);
+}
+async function readFrom(h){ const d = JSON.parse(await (await h.getFile()).text() || '{}'); return mergeData(d); }
+async function writeFile(){
+  if (!handle || !fileOk) return;
+  if (writing) { writeAgain = true; return; }
+  writing = true;
+  try {
+    try { await readFrom(handle); } catch (e) {}          // pick up anything another device added first
+    const w = await handle.createWritable(); await w.write(fileData()); await w.close();
+    fileInfo.saved = Date.now(); fileInfo.dirty = false; saveInfo();
+  } catch (e) { fileOk = false; $('fNote').textContent = 'Couldn’t save to the file (' + (e.message || e) + ').'; }
+  writing = false; fileStatus();
+  if (writeAgain) { writeAgain = false; writeFile(); }
+}
+function fileChanged(){
+  if (!fileInfo.name) return;
+  fileInfo.dirty = true; saveInfo();
+  if (fileOk) { clearTimeout(fileTimer); fileTimer = setTimeout(writeFile, 800); }
+  fileStatus();
+}
+async function link(h, isNew){
+  handle = h; fileOk = true; fileInfo = { name: h.name, saved: 0, dirty: true }; saveInfo(); await idb('put', h);
+  let changed = false;
+  if (!isNew) { try { changed = await readFrom(h); } catch (e) { $('fNote').textContent = 'That file isn’t a Multiply Mountain data file.'; handle = null; fileOk = false; fileInfo = {}; saveInfo(); idb('del'); fileStatus(); return; } }
+  await writeFile();
+  $('fNote').textContent = isNew ? 'Created ' + h.name + '. Everything on this device is now in it.' : 'Opened ' + h.name + (changed ? '; its records were added here.' : '.');
+  renderHome(); if (!$('splash').hidden) openSplash();
+}
+$('fOpen').addEventListener('click', async () => {
+  try { const [h] = await window.showOpenFilePicker({ types: FTYPES, excludeAcceptAllOption: false, multiple: false }); await link(h, false); }
+  catch (e) { if (e.name !== 'AbortError') $('fNote').textContent = 'Couldn’t open the file (' + (e.message || e) + ').'; }
+});
+$('fNew').addEventListener('click', async () => {
+  try { const h = await window.showSaveFilePicker({ suggestedName: 'Family' + EXT, types: FTYPES }); await link(h, true); }
+  catch (e) { if (e.name !== 'AbortError') $('fNote').textContent = 'Couldn’t create the file (' + (e.message || e) + ').'; }
+});
+$('fIn').addEventListener('change', async () => {
+  const f = $('fIn').files[0]; if (!f) return;
+  try {
+    const changed = mergeData(JSON.parse(await f.text()));
+    if (!IN_CLAUDE) { fileInfo = { name: f.name, saved: Date.now(), dirty: false }; saveInfo(); }
+    $('fNote').textContent = 'Opened ' + f.name + (changed ? '; its records were added here.' : '; nothing new in it.');
+    renderHome(); if (!$('splash').hidden) openSplash();
+  } catch (e) { $('fNote').textContent = 'That file isn’t a Multiply Mountain data file.'; }
+  $('fIn').value = ''; fileStatus();
+});
+function download(){
+  const name = fileInfo.name && fileInfo.name.endsWith(EXT) ? fileInfo.name : 'Family' + EXT;
+  if (IN_CLAUDE) {
+    if (!dlCap) return;
+    dlCap.save({ filename: name, data: fileData() }).then(() => { $('fNote').textContent = 'Saved ' + name + '. Move it to the iPad (AirDrop, email or a USB stick) and open it in the app there.'; },
+      () => { $('fNote').textContent = 'The file wasn\u2019t saved. Try again, or use Copy data.'; });
+    return;
+  }
+  const done = () => { fileInfo = { name, saved: Date.now(), dirty: false }; saveInfo(); fileStatus(); };
+  // iPad and iPhone: the share sheet's "Save to Files" is the dependable way to keep a file
+  if (IOS && navigator.canShare) {
+    const file = new File([fileData()], name, { type: 'application/octet-stream' });
+    if (navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).then(() => { done(); $('fNote').textContent = 'Saved. Keep this newest copy of ' + name + '; it replaces the old one.'; },
+        e => { if (e && e.name !== 'AbortError') $('fNote').textContent = 'Couldn\u2019t share the file (' + (e.message || e) + ').'; });
+      $('fNote').textContent = 'Choose Save to Files, then pick where to keep ' + name + ' (replace the old copy).';
+      return;
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([fileData()], { type: 'application/octet-stream' }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  fileInfo = { name, saved: Date.now(), dirty: false }; saveInfo(); fileStatus();
+  $('fNote').textContent = 'Saved ' + name + '. Keep this newest copy; it replaces the old one. On an iPad, choose Save to Files.';
+}
+$('fSave').addEventListener('click', () => { if (CAN_LINK) { handle && fileOk ? writeFile() : $('fNew').click(); } else download(); });
+$('fCopy').addEventListener('click', () => navigator.clipboard.writeText(fileData()).then(() => { $('fNote').textContent = 'Copied. Paste it into a text file named Family' + EXT + ' to keep it.'; }, () => { $('fNote').textContent = 'Copy didn’t work here.'; }));
+$('fForget').addEventListener('click', () => { handle = null; fileOk = false; fileInfo = {}; saveInfo(); idb('del'); $('fNote').textContent = 'This device stopped using the file. Your records are still saved in this browser.'; fileStatus(); });
+// "Save data file" next to the buttons on the results screens, for browsers that can't save by themselves
+for (const id of ['againBtn','rematchBtn']) { const b = document.createElement('button'); b.className = 'btn ghost fsave'; b.textContent = 'Save data file'; b.hidden = true; b.addEventListener('click', () => $('fSave').click()); $(id).parentElement.appendChild(b); }
+// a file picked on an earlier visit: Chrome asks again for permission, which needs a tap
+async function reconnect(){
+  if (!handle || fileOk) return;
+  try { if (await handle.requestPermission({ mode: 'readwrite' }) === 'granted') { fileOk = true; await readFrom(handle).catch(() => {}); renderHome(); writeFile(); } } catch (e) {}
+  fileStatus();
+}
+$('launchBtn').addEventListener('click', reconnect);
+$('fileBox').addEventListener('toggle', () => { if ($('fileBox').open) reconnect(); });
+if (CAN_LINK) idb('get').then(async h => {
+  if (!h || !h.queryPermission) return;
+  handle = h;
+  try { if (await h.queryPermission({ mode: 'readwrite' }) === 'granted') { fileOk = true; if (await readFrom(h)) { renderHome(); if (!$('splash').hidden) openSplash(); } if (fileInfo.dirty) writeFile(); } } catch (e) {}
+  fileStatus();
+});
+fileStatus();
+(async () => { try { dlCap = await claude.use('downloads'); } catch (e) { dlCap = null; } fileStatus(); })();
+
+/* ---------- home ---------- */
+const live = () => players.filter(p => !p.gone);
+const doneRuns = () => runs.filter(r => r.complete);
+const bestOf = (pid, sid) => { const t = doneRuns().filter(r => r.player === pid && r.set === sid).map(r => r.ms); return t.length ? Math.min(...t) : null; };
+
+function renderPlayers(){
+  const ps = live();
+  $('players').innerHTML = ps.map(p => {
+    const on = mode === 'solo' ? p.id === cur : vsPick.includes(p.id);
+    const badge = mode === 'vs' && on ? `<span class="vs">${vsPick.indexOf(p.id) === 0 ? 'goes 1st' : 'goes 2nd'}</span>` : '';
+    return `<button class="chip${on ? ' on' : ''}" data-p="${esc(p.id)}">${avatarSVG(p.id, 'mini')}${esc(p.name)}${badge}</button>`;
+  }).join('') + `<button class="chip add" id="addP">+ Add player</button>` + (mode === 'solo' ? `<button class="chip add" id="editP">${esc(nameOf(cur))}'s profile</button>` : '');
+  $('pickNote').textContent = mode === 'vs'
+    ? (ps.length < 2 ? 'Add a second player to race each other.' : vsPick.length < 2 ? 'Tap two players. They get the same cards in the same order, one after the other.' : 'Same cards, same order. Fastest time wins.')
+    : '';
+}
+function tileHTML(s){
+  const pid = mode === 'solo' ? cur : null;
+  const b = pid ? bestOf(pid, s.id) : null;
+  let sub = b !== null ? 'best ' + fmt(b) : s.sub;
+  if (s.dynamic) { const n = slowest(cur).length; sub = n < 5 ? 'finish a few runs first, then this drills the slowest facts' : 'the ' + Math.min(n, 20) + ' facts ' + nameOf(cur) + ' is slowest on — changes as they improve'; }
+  return `<button class="tile${s.id === setId ? ' on' : ''}${s.group === 'main' ? ' full' : ''}${s.dynamic ? ' slowt' : ''}" data-s="${s.id}"><b>${esc(s.name)}</b><span>${esc(sub)}</span></button>`;
+}
+function renderTiles(){
+  if (mode === 'vs' && setId === 'slow') setId = 'all';
+  $('tilesMain').innerHTML = SETS.filter(s => s.group === 'main' && !(s.dynamic && mode === 'vs')).map(tileHTML).join('');
+  $('tilesMix').innerHTML = SETS.filter(s => s.group === 'mix').map(tileHTML).join('');
+  $('tilesTab').innerHTML = SETS.filter(s => s.group === 'tab').map(tileHTML).join('');
+  const s = setById(setId);
+  const ready = mode === 'solo' ? !(s.dynamic && slowest(cur).length < 5) : vsPick.length === 2;
+  $('startBtn').disabled = !ready; $('startBtn').style.opacity = ready ? 1 : .5;
+  $('startBtn').textContent = mode === 'solo'
+    ? (s.dynamic ? (slowest(cur).length < 5 ? 'Finish a few runs first' : 'Start slowest ' + Math.min(20, slowest(cur).length)) : 'Start ' + s.name + ' · ' + s.facts.length + ' facts')
+    : ready ? nameOf(vsPick[0]) + ' vs ' + nameOf(vsPick[1]) + ' · ' + s.name : 'Pick two players';
+}
+function renderRecords(){
+  const s = setById(setId), done = doneRuns();
+  const pid = mode === 'solo' ? cur : vsPick[0] || cur;
+  const mine = done.filter(r => r.player === pid && r.set === s.id);
+  $('recTitle').textContent = nameOf(pid) + "'s records · " + s.name;
+  const sl = slowest(pid, 12);
+  $('slowNow').hidden = sl.length < 5;
+  $('slowChips').innerHTML = sl.map(x => `<span>${esc(x.k.replace('×', ' × '))}</span>`).join('');
+  $('sCount').textContent = mine.length;
+  if (mine.length) {
+    const d = new Date(mine[0].at);
+    $('sLast').textContent = fmt(mine[0].ms);
+    $('sLastL').textContent = 'last time, ' + d.toLocaleDateString(undefined, { month:'short', day:'numeric' });
+    $('sBest').textContent = fmt(Math.min(...mine.map(r => r.ms)));
+  } else { $('sLast').textContent = '–'; $('sLastL').textContent = 'last time'; $('sBest').textContent = '–'; }
+
+  const bests = live().map(p => ({ p, b: bestOf(p.id, s.id) })).filter(x => x.b !== null).sort((x, y) => x.b - y.b);
+  const worst = bests.length ? bests[bests.length-1].b : 1;
+  $('board').innerHTML = bests.length
+    ? bests.map((x, i) => `<li class="${i === 0 ? 'first' : ''}"><span class="nm">${esc(x.p.name)}</span><div class="bar"><i style="width:${Math.max(6, Math.round(x.b / worst * 100))}%"></i></div><span class="t">${esc(fmt(x.b))}</span></li>`).join('')
+    : `<li><span class="note" style="grid-column:1/-1">No one has finished ${esc(s.name)} yet.</span></li>`;
+
+  const list = done.filter(r => histAll || r.set === s.id);
+  $('hist').innerHTML = list.length ? list.slice(0, histShow).map(r => {
+    const dt = new Date(r.at), rs = setById(r.set);
+    const when = dt.toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' }) + ', ' + dt.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' });
+    const isBest = r.ms === bestOf(r.player, r.set);
+    let vs = '';
+    if (r.vs) { const o = done.find(x => x.vs === r.vs && x.id !== r.id); if (o) vs = `<span class="tag vs">${r.ms <= o.ms ? 'beat' : 'lost to'} ${esc(nameOf(o.player))}</span>`; }
+    return `<li><span class="who">${esc(nameOf(r.player))}${isBest ? '<span class="tag">best</span>' : ''}${vs}</span><span class="time">${esc(fmt(r.ms))}</span>
+      <span class="meta">${esc(when)} · ${histAll ? esc(rs.name) + ' · ' : ''}${esc((r.ms / r.count / 1000).toFixed(1))} s per fact · ${esc(r.misses)} ${r.misses === 1 ? 'miss' : 'misses'}</span></li>`;
+  }).join('') : `<li><span class="meta">Finished runs show up here.</span></li>`;
+  $('moreBtn').hidden = list.length <= histShow;
+}
+function renderHome(){
+  $('mSolo').classList.toggle('on', mode === 'solo'); $('mVs').classList.toggle('on', mode === 'vs');
+  $('hSet').classList.toggle('on', !histAll); $('hAll').classList.toggle('on', histAll);
+  renderPlayers(); renderTiles(); renderRecords(); renderMethod();
+}
+$('players').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'addP') return openName(null);
+  if (b.id === 'editP') return openProfile(cur);
+  const id = b.dataset.p;
+  if (mode === 'solo') cur = id;
+  else vsPick = vsPick.includes(id) ? vsPick.filter(x => x !== id) : vsPick.concat(id).slice(-2);
+  savePrefs(); renderHome();
+});
+for (const g of ['tilesMain','tilesMix','tilesTab']) $(g).addEventListener('click', e => { const b = e.target.closest('.tile'); if (b) { setId = b.dataset.s; histShow = 15; savePrefs(); renderHome(); } });
+$('mSolo').addEventListener('click', () => { mode = 'solo'; savePrefs(); renderHome(); });
+$('mVs').addEventListener('click', () => { mode = 'vs'; if (!vsPick.length) vsPick = [cur]; savePrefs(); renderHome(); });
+$('hSet').addEventListener('click', () => { histAll = false; histShow = 15; renderHome(); });
+$('hAll').addEventListener('click', () => { histAll = true; histShow = 15; renderHome(); });
+$('moreBtn').addEventListener('click', () => { histShow += 30; renderRecords(); });
+
+/* ---------- add / rename players ---------- */
+let editing = null;
+function openName(id){
+  editing = id;
+  $('mTitle').textContent = id ? 'Rename player' : 'Add a player';
+  $('nameIn').value = id ? nameOf(id) : '';
+  $('delBtn').hidden = !id || live().length < 2;
+  $('veil').hidden = false; $('nameIn').focus();
+}
+const closeName = () => { $('veil').hidden = true; };
+$('nameForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('nameIn').value.trim().slice(0, 20); if (!name) return;
+  if (editing) players = players.map(p => p.id === editing ? { ...p, name, upd: Date.now() } : p);
+  else { const p = { id: 'p' + Date.now().toString(36), name, color: PALETTE[players.length % PALETTE.length], since: Date.now(), upd: Date.now() }; players.push(p); if (mode === 'solo') cur = p.id; else vsPick = vsPick.concat(p.id).slice(-2); }
+  savePlayers(); savePrefs(); closeName(); renderHome(); if (!$('splash').hidden) openSplash();
+});
+$('cancelBtn').addEventListener('click', closeName);
+$('veil').addEventListener('click', e => { if (e.target === $('veil')) closeName(); });
+$('delBtn').addEventListener('click', () => {
+  players = players.map(p => p.id === editing ? { ...p, gone: true } : p);   // runs are kept; the name stays in history
+  cur = live()[0].id; vsPick = vsPick.filter(x => x !== editing);
+  savePlayers(); savePrefs(); closeName(); renderHome();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('veil').hidden) closeName(); });
+
+/* ---------- voice ---------- */
+let dict = null, nativeRec = null, listening = false, wantMic = true;
+const NativeSR = window.SpeechRecognition || window.webkitSpeechRecognition;
+(async () => {
+  try { dict = await claude.use('dictation'); } catch (e) { dict = null; }
+  if (dict) {
+    dict.onPartial(({text}) => heard(text, false));
+    dict.onFinal(({text}) => heard(text, true));
+    dict.onState(({state}) => { listening = state === 'listening'; micUI(); });
+    $('micNote').textContent = micState === 'ok' ? 'Voice answers are on.' : 'Voice answers are available. You\u2019ll be asked to allow the microphone first.';
+    renderMethod();
+  } else $('micNote').textContent = NativeSR ? 'Voice answers will be tried in this browser; the number pad always works.' : 'Voice answers need Chrome or Edge (or the Claude desktop app). The number pad works everywhere.';
+})();
+setTimeout(() => { if (!dict && $('micNote').textContent.startsWith('Checking')) $('micNote').textContent = NativeSR ? 'Voice answers will be tried in this browser; the number pad always works.' : 'Voice answers need Chrome or Edge. The number pad works everywhere.'; }, 4000);
+
+function startMic(){
+  if (dict) { dict.start().then(() => { if (setupOpen && micStep === 'ask') setStep('listen'); }).catch(err => { listening = false; const m = String(err && (err.message || err.code || err));
+    if (m.includes('not_granted')) { micDenied(); micUI('Microphone blocked — use the number pad'); } else if (setupOpen) setStep('ask', 'No answer from the browser yet. Tap Allow microphone again.'); else micUI(); }); return; }
+  if (!NativeSR) { if (setupOpen) setStep('none'); micUI('No voice in this browser — use the number pad'); return; }
+  try {
+    nativeRec = new NativeSR(); nativeRec.lang = 'en-US'; nativeRec.continuous = true; nativeRec.interimResults = true;
+    nativeRec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) heard(e.results[i][0].transcript, e.results[i].isFinal); };
+    nativeRec.onstart = () => { listening = true; micUI(); if (setupOpen && micStep === 'ask') setStep('listen'); };
+    // a fresh recogniser on every restart is the most reliable
+    nativeRec.onend = () => { listening = false; micUI(); if (wantMic && (playing || setupOpen) && micState !== 'denied') setTimeout(() => { if (!listening && (playing || setupOpen)) startMic(); }, 250); };
+    nativeRec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { wantMic = false; micDenied(); micUI('Microphone blocked — use the number pad'); } };
+    nativeRec.start();
+  } catch (e) { micUI('No voice in this browser — use the number pad'); }
+}
+function stopMic(){ if (dict) dict.stop().catch(() => {}); if (nativeRec) { try { nativeRec.stop(); } catch (e) {} } listening = false; micUI(); }
+function micUI(msg){
+  if (typeof Music !== 'undefined') Music.duck(listening ? .35 : 1);
+  $('micBtn').classList.toggle('on', listening);
+  $('micText').textContent = msg || (listening ? 'Listening… say the answer' : 'Microphone off — tap to talk');
+}
+$('micBtn').addEventListener('click', () => { if (listening) { wantMic = false; stopMic(); } else { wantMic = true; startMic(); } });
+
+/* ---------- runs ---------- */
+const SCREENS = ['avatar','splash','home','records','profile','turn','play','done','vsdone','prdone'];
+const show = (...ids) => { for (const s of SCREENS) $(s).hidden = !ids.includes(s); document.querySelector('.top').hidden = ids.includes('splash'); scrollTo(0, 0); };
+const CAMPS = [[110,355],[275,318],[140,288],[258,258],[160,228],[240,200],[176,172],[228,146],[188,124],[212,104]];
+function openSplash(){
+  $('wkDots').innerHTML = weekHTML(cur); const wn = practiceWeek(cur).filter(Boolean).length; $('wkLabel').textContent = 'Practice this week: ' + wn + (wn === 1 ? ' day' : ' days');
+  dressClimber(cur);
+  $('swList').hidden = true;
+  const p = playerOf(cur), mine = doneRuns().filter(r => r.player === cur), st = mine.length ? streakOf(cur) : 0;
+  const done = CAMPS.map((_, i) => mine.some(r => r.set === 's' + (i + 1)));
+  const next = done.indexOf(false);
+  $('camps').innerHTML = CAMPS.map(([x, y], i) => `<g class="camp"><circle cx="${x}" cy="${y}" r="10" fill="${done[i] ? '#ffc63a' : '#fff'}" stroke="#14213d" stroke-width="2.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#14213d">${i + 1}</text></g>`).join('');
+  const [cx, cy] = next < 0 ? [200, 74] : next === 0 ? [200, 384] : CAMPS[next - 1];
+  $('climber').setAttribute('transform', `translate(${cx + (next < 0 ? -16 : 14)} ${cy})`);
+  const where = next < 0 ? 'you reached the summit!' : next === 0 ? 'Camp 1 is waiting.' : 'next stop: Camp ' + (next + 1) + ' (Set ' + (next + 1) + ').';
+  const LINES = ['Today’s climber', 'Ready, set, climb!', 'Mountain explorer', 'Fact finder', 'Summit seeker', 'Trail boss', 'Brave climber'];
+  $('tagAv').innerHTML = avatarSVG(cur); $('tagName').textContent = p.name || 'Player';
+  $('tagLine').textContent = LINES[new Date().getDate() % LINES.length];
+  $('hello').textContent = !mine.length ? '' : 'Welcome back! ' + where.charAt(0).toUpperCase() + where.slice(1) + (st > 1 ? ' ' + st + ' days in a row.' : '');
+  $('splash').classList.remove('go'); show('splash');
+}
+$('launchBtn').addEventListener('click', () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show('home','records'); renderHome(); return; }
+  $('splash').classList.add('go');
+  setTimeout(() => { show('home','records'); renderHome(); }, 700);
+});
+$('logoBtn').addEventListener('click', () => { if (!playing) openSplash(); });
+$('swBtn').addEventListener('click', () => {
+  const l = $('swList');
+  if (!l.hidden) { l.hidden = true; return; }
+  l.innerHTML = live().map(p => `<button class="chip${p.id === cur ? ' on' : ''}" data-sw="${esc(p.id)}">${avatarSVG(p.id, 'mini')}${esc(p.name)}</button>`).join('') + '<button class="chip add" data-sw="+">+ Add player</button>';
+  l.hidden = false;
+});
+$('swList').addEventListener('click', e => {
+  const b = e.target.closest('[data-sw]'); if (!b) return;
+  if (b.dataset.sw === '+') { $('swList').hidden = true; mode = 'solo'; return openName(null); }
+  cur = b.dataset.sw; mode = 'solo'; savePrefs(); openSplash(); renderHome();
+});
+let order = [], lineup = [], results = [], matchId = null, runSet = null;
+let deck = [], idx = 0, t0 = 0, cardT0 = 0, misses = 0, tries = 0, typed = '', playing = false, locked = false, skip = 0, times = [], tick = null;
+
+function begin(){
+  const ids = mode === 'vs' ? vsPick : [cur];
+  const needVoice = ids.some(id => methodOf(id) === 'voice') && micState !== 'ok', needKb = ids.some(id => methodOf(id) === 'kb') && kbState !== 'ok';
+  if (!setupOpen && (needVoice || needKb)) { openMic(begin, needVoice ? 'voice' : 'kb'); return; }
+  runSet = setById(setId);
+  if (runSet.dynamic) { const f = slowest(cur).map(x => x.k.split('×').map(Number)); if (f.length < 5) return; runSet = { ...runSet, facts: f, group: 'tab' }; }
+  order = shuffle(runSet.facts).map(([a, b]) => Math.random() < .5 || runSet.group !== 'tab' ? [a, b] : [b, a]);
+  lineup = mode === 'vs' ? vsPick.slice() : [cur];
+  matchId = mode === 'vs' ? 'vs' + Date.now() : null;
+  results = [];
+  startTurn();
+}
+function startTurn(){
+  pr = null;
+  deck = order; idx = 0; misses = 0; times = []; playing = true;
+  enterPlay(lineup[results.length]);
+  showCard();
+}
+function enterPlay(pid){
+  $('who').textContent = nameOf(pid);
+  show('play');
+  answerBy = methodOf(pid);
+  $('play').classList.toggle('kb', answerBy === 'kb');
+  $('say').hidden = answerBy !== 'kb'; $('pad').hidden = answerBy === 'kb'; $('micBtn').hidden = answerBy !== 'voice';
+  if (answerBy === 'kb') { $('say').value = ''; consumed = 0; $('say').focus(); }
+  else if (answerBy === 'voice' && wantMic) startMic(); else micUI();
+  t0 = performance.now(); $('clock').textContent = pr ? '10:00 left' : '0:00';
+  clearInterval(tick); tick = setInterval(() => {
+    const el = performance.now() - t0;
+    if (!pr) { $('clock').textContent = fmtC(el); return; }
+    const left = PR_MS - el;
+    $('clock').textContent = left > 0 ? fmtC(left + 999) + ' left' : 'Last card!';
+    $('progBar').style.width = Math.min(100, el / PR_MS * 100) + '%';
+    if (left <= 0) pr.endSoon = true;
+  }, 250);
+}
+function showCard(){
+  if (pr) prPick();
+  const [a, b] = deck[idx], card = $('card');
+  $('burst').innerHTML = '';
+  card.className = 'panel fc'; void card.offsetWidth; card.classList.add('enter');
+  $('q').textContent = a + ' × ' + b;
+  $('ans').innerHTML = '&nbsp;'; $('hint').innerHTML = '&nbsp;';
+  if (pr) $('count').textContent = pr.tgt.name + ' · ' + pr.facts.filter(f => f.streak >= 2).length + ' / ' + pr.facts.length + ' learned';
+  else { $('count').textContent = (idx + 1) + ' / ' + deck.length; $('progBar').style.width = (idx / deck.length * 100) + '%'; }
+  typed = ''; tries = 0; locked = false; cardT0 = performance.now();
+  if (pr) prTimers();
+}
+const answerOf = () => deck[idx][0] * deck[idx][1];
+
+function heard(text, final){
+  if (setupOpen) return setupHeard(text, final);
+  if (!playing || locked) { if (final) skip = 0; else if (locked) skip = Math.max(skip, numbersIn(text).length); return; }
+  const nums = numbersIn(text).slice(skip);
+  if (final) skip = 0;
+  if (!nums.length) return;
+  const n = nums[nums.length - 1];
+  $('ans').textContent = n;
+  if (n === answerOf()) correct(text, final);
+  else if (final) wrong();
+}
+function correct(text, final){
+  locked = true;
+  skip = final ? 0 : numbersIn(text).length;
+  const [a, b] = deck[idx];
+  times.push({ f: a + '×' + b, ms: performance.now() - cardT0, miss: tries });
+  $('ans').textContent = answerOf();
+  const card = $('card'); card.classList.remove('enter','bad'); void card.offsetWidth; card.classList.add('good');
+  stars();
+  if (pr) { prScore(true); setTimeout(() => { if (!pr) return; if (pr.endSoon) finishPractice(true); else showCard(); }, 420); return; }
+  setTimeout(() => { idx++; if (idx >= deck.length) finish(); else showCard(); }, 380);
+}
+function wrong(){
+  if (pr) {
+    tries++; prScore(false);
+    const card = $('card'); card.classList.remove('enter','soft'); void card.offsetWidth; card.classList.add('soft');
+    showTip(true); typed = '';
+    setTimeout(() => { if (!locked) $('ans').innerHTML = '&nbsp;'; }, 700);
+    return;
+  }
+  misses++; tries++;
+  const card = $('card'); card.classList.remove('enter','bad'); void card.offsetWidth; card.classList.add('bad');
+  $('hint').textContent = tries >= 2 ? 'It’s ' + answerOf() + ' — say it or tap it!' : 'Not quite — try again!';
+  typed = '';
+  setTimeout(() => { if (!locked) { card.classList.remove('bad'); $('ans').innerHTML = '&nbsp;'; } }, 600);
+}
+function stars(){
+  const b = $('burst'); b.innerHTML = '';
+  for (let i = 0; i < 12; i++) {
+    const ang = i / 12 * Math.PI * 2, r = 110 + Math.random() * 70, s = document.createElement('s');
+    s.style.setProperty('--x', Math.cos(ang) * r + 'px'); s.style.setProperty('--y', Math.sin(ang) * r * .7 + 'px');
+    b.appendChild(s);
+  }
+}
+const slowList = ts => ts.slice().sort((x, y) => y.ms - x.ms).slice(0, 8).map(t => ({ f: t.f, ms: Math.round(t.ms) }));
+const slowHTML = (list, who) => { const top = list[0] ? list[0].ms : 1; return list.map(s => `<li><b>${esc(s.f.replace('×',' × '))}${who ? '<small>' + esc(who(s)) + '</small>' : ''}</b><div class="bar"><i style="width:${Math.round(s.ms / top * 100)}%"></i></div><span>${esc((s.ms/1000).toFixed(1))} s</span></li>`).join(''); };
+
+async function finish(){
+  playing = false; clearInterval(tick); stopMic();
+  $('progBar').style.width = '100%';
+  const ms = Math.round(performance.now() - t0), pid = lineup[results.length];
+  const prevBest = bestOf(pid, runSet.id);
+  const rec = { id: 'run' + Date.now(), at: Date.now(), player: pid, set: runSet.id, ms, count: deck.length, misses, slow: slowList(times), facts: Object.fromEntries(times.map(t => [t.f, [Math.round(t.ms), t.miss]])), complete: true };
+  if (matchId) rec.vs = matchId;
+  results.push({ rec, prevBest, times: times.slice() });
+  await saveRun(rec);
+
+  if (matchId && results.length < lineup.length) {
+    const nx = lineup[results.length];
+    $('turnSub').textContent = nameOf(pid) + ' finished in ' + fmt(ms) + '. Pass it to';
+    $('turnName').textContent = nameOf(nx);
+    $('turnLine').textContent = 'Same ' + deck.length + ' cards, same order. Time to beat: ' + fmt(ms) + '.';
+    show('turn'); return;
+  }
+  if (!matchId) {
+    $('dTitle').textContent = 'Great job, ' + nameOf(pid) + '!';
+    $('dTime').textContent = fmt(ms);
+    let line = runSet.name + ' · ' + (ms / deck.length / 1000).toFixed(1) + ' s per fact · ' + misses + (misses === 1 ? ' miss' : ' misses');
+    line += prevBest === null ? ' · first time on this set!' : ms < prevBest ? ' · new best, ' + fmt(prevBest - ms) + ' faster!' : ' · best is ' + fmt(prevBest);
+    const goal = playerOf(pid).goal;
+    if (goal) line += ms / deck.length <= goal ? ' · speed goal reached!' : ' · goal is ' + (goal / 1000) + ' s per fact';
+    $('dLine').textContent = line;
+    $('slowList').innerHTML = slowHTML(rec.slow);
+    show('done');
+  } else {
+    const [A, B] = results, win = A.rec.ms === B.rec.ms ? null : A.rec.ms < B.rec.ms ? A : B;
+    $('vTitle').textContent = win ? nameOf(win.rec.player) + ' wins!' : 'It’s a tie!';
+    const gap = Math.abs(A.rec.ms - B.rec.ms) / 1000;
+    $('vLine').textContent = win ? (gap < .1 ? 'by a hair' : 'by ' + gap.toFixed(1) + ' seconds') + ' on ' + runSet.name : 'Exactly the same time on ' + runSet.name;
+    $('duel').innerHTML = results.map(r => `<div class="side${r === win ? ' win' : ''}"><span class="nm">${esc(nameOf(r.rec.player))}</span><span class="tm">${esc(fmt(r.rec.ms))}</span>
+      <span class="sm">${esc(r.rec.misses)} ${r.rec.misses === 1 ? 'miss' : 'misses'}${r.prevBest !== null && r.rec.ms < r.prevBest ? ' · new best!' : ''}</span></div>`).join('');
+    const both = results.flatMap(r => r.times.map(t => ({ ...t, p: r.rec.player })));
+    const top = both.sort((x, y) => y.ms - x.ms).slice(0, 8).map(t => ({ f: t.f, ms: Math.round(t.ms), p: t.p }));
+    $('vSlow').innerHTML = slowHTML(top, s => nameOf(s.p));
+    show('vsdone');
+  }
+  renderHome();
+}
+function quit(){ if (pr && playing) return finishPractice(false); playing = false; clearInterval(tick); stopMic(); show('home','records'); renderHome(); }
+
+/* ---------- practice mode: 10 minutes, no pressure, cards come back until they stick ---------- */
+const PR_MS = 10 * 60 * 1000;
+let pr = null;
+const nextSetFor = pid => { const mine = doneRuns().filter(r => r.player === pid); for (let i = 1; i <= 10; i++) if (!mine.some(r => r.set === 's' + i)) return setById('s' + i); return null; };
+function practiceTarget(pid){
+  const n = nextSetFor(pid); if (n) return n;
+  const sl = slowest(pid);
+  return sl.length >= 5 ? { ...setById('slow'), facts: sl.map(x => x.k.split('×').map(Number)) } : setById('all');
+}
+// week runs Sunday to Saturday; a day counts once a full 10-minute practice is finished
+function practiceWeek(pid){
+  const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - d.getDay());
+  const days = Array(7).fill(false);
+  for (const r of runs) if (r.kind === 'practice' && r.done && r.player === pid && r.at >= d.getTime()) days[new Date(r.at).getDay()] = true;
+  return days;
+}
+const weekHTML = pid => { const w = practiceWeek(pid), t = new Date().getDay(); return 'SMTWTFS'.split('').map((c, i) => `<i class="${w[i] ? 'on' : ''}${i === t ? ' today' : ''}" title="${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]}${w[i] ? ': practiced' : ''}">${c}</i>`).join(''); };
+// a short strategy for each fact, using its easiest factor
+function tipFor(a, b){
+  const order = [1, 10, 2, 5, 11, 9, 4, 3, 6, 12, 8, 7];
+  const n = order.find(x => x === a || x === b), m = n === a ? b : a, p = a * b;
+  switch (n) {
+    case 1: return `Anything times 1 stays the same: ${m}.`;
+    case 10: return `Times 10: put a zero on the end. ${m} becomes ${m * 10}.`;
+    case 2: return `Times 2 is doubling: ${m} + ${m} = ${p}.`;
+    case 5: return `Times 5 is half of times 10: ${m} × 10 = ${m * 10}, half is ${p}.`;
+    case 11: return m <= 9 ? `Times 11 with one digit: write it twice, ${m}${m}.` : `Times 11: ${m} × 10 = ${m * 10}, plus one more ${m} is ${p}.`;
+    case 9: return `Times 9: do times 10, then take one ${m} away. ${m * 10} − ${m} = ${p}.`;
+    case 4: return `Double, then double again: ${m} → ${m * 2} → ${p}.`;
+    case 3: return `Double it, then add one more: ${m * 2} + ${m} = ${p}.`;
+    case 6: return `Times 5, plus one more ${m}: ${m * 5} + ${m} = ${p}.`;
+    case 12: return `Times 10 plus times 2: ${m * 10} + ${m * 2} = ${p}.`;
+    case 8: return `Double three times: ${m} → ${m * 2} → ${m * 4} → ${p}.`;
+    default: return `7 × 7 = 49. Say it like a rhyme: "seven sevens, forty-nine."`;
+  }
+}
+function showTip(withAnswer){
+  if (!pr || !deck[idx]) return;
+  const [a, b] = deck[idx];
+  pr.cur.hinted = true;
+  $('hint').innerHTML = `<span class="tip">${esc((withAnswer ? a + ' × ' + b + ' = ' + a * b + '. ' : '') + tipFor(a, b))}${withAnswer ? (answerBy === 'tap' ? ' Now tap it!' : ' Now say it!') : ''}</span>`;
+}
+function prTimers(){
+  clearTimeout(pr.t1); clearTimeout(pr.t2);
+  pr.cur.hinted = false;
+  pr.t1 = setTimeout(() => { if (playing && !locked) showTip(false); }, 6000);
+  pr.t2 = setTimeout(() => { if (playing && !locked) showTip(true); }, 14000);
+}
+function prPick(){
+  const pool = pr.facts.filter(f => f !== pr.cur || pr.facts.length < 2);
+  let c = pool.filter(f => f.streak < 2 && f.due <= pr.n);
+  if (!c.length) c = pool.filter(f => f.streak < 2);
+  if (!c.length) c = pool;                                   // everything learned: keep reviewing
+  c.sort((x, y) => (x.due - y.due) || (x.seen - y.seen));
+  const f = c[Math.floor(Math.random() * Math.min(3, c.length))];
+  pr.cur = f; f.seen++;
+  deck = [Math.random() < .5 ? [f.a, f.b] : [f.b, f.a]]; idx = 0;
+}
+function prScore(ok){
+  const f = pr.cur; clearTimeout(pr.t1); clearTimeout(pr.t2);
+  if (!ok) { f.streak = 0; f.due = pr.n + 3; return; }
+  pr.n++; pr.cards++;
+  if (tries === 0 && !f.hinted) { f.streak++; pr.right++; } else if (tries > 0) f.streak = 0;
+  f.due = pr.n + [3, 6, 12][Math.min(f.streak, 2)];
+}
+function startPractice(){
+  const m = methodOf(cur);
+  if (!setupOpen && ((m === 'voice' && micState !== 'ok') || (m === 'kb' && kbState !== 'ok'))) { openMic(startPractice, m === 'voice' ? 'voice' : 'kb'); return; }
+  mode = 'solo'; savePrefs();
+  const tgt = practiceTarget(cur), known = new Map(factStats(cur).map(x => [x.k, x.s])), seen = new Set(), facts = [];
+  for (const [a, b] of tgt.facts) {
+    const k = Math.min(a, b) + '×' + Math.max(a, b); if (seen.has(k)) continue; seen.add(k);
+    facts.push({ a, b, k, streak: known.has(k) && known.get(k) < 2500 ? 1 : 0, due: 0, seen: 0, hinted: false });
+  }
+  pr = { tgt, facts, n: 0, cards: 0, right: 0, cur: null, endSoon: false, t1: 0, t2: 0 };
+  lineup = [cur]; results = []; matchId = null; playing = true;
+  enterPlay(cur); $('progBar').style.width = '0%';
+  showCard();
+}
+async function finishPractice(full){
+  const s = pr; if (!s) return;
+  playing = false; clearInterval(tick); clearTimeout(s.t1); clearTimeout(s.t2); stopMic();
+  const ms = Math.round(performance.now() - t0), done = full || ms >= PR_MS;
+  const learned = s.facts.filter(f => f.streak >= 2).length;
+  pr = null;
+  const rec = { id: 'pr' + Date.now(), at: Date.now(), player: cur, kind: 'practice', set: s.tgt.id, ms, cards: s.cards, learned, of: s.facts.length, done };
+  if (s.cards) await saveRun(rec);
+  $('prTitle').textContent = done ? 'Practice complete, ' + nameOf(cur) + '!' : 'Nice practice!';
+  $('prLine').textContent = Math.max(1, Math.round(ms / 60000)) + ' min · ' + s.cards + ' cards · ' + learned + ' of ' + s.facts.length + ' facts learned' + (done ? '' : ' · finish all 10 minutes to count the day');
+  const wn = practiceWeek(cur).filter(Boolean).length;
+  $('prWeekL').textContent = 'Practice this week: ' + wn + (wn === 1 ? ' day' : ' days');
+  $('prWeek').innerHTML = weekHTML(cur);
+  const cn = /^s\d+$/.test(s.tgt.id) ? +s.tgt.id.slice(1) : 0;
+  $('prChalL').textContent = cn ? 'Ready to climb?' : 'You reached the summit! Keep it strong:';
+  $('prSetName').textContent = cn ? 'Camp ' + cn : s.tgt.name;
+  $('prChalS').textContent = cn ? 'Finish ' + s.tgt.name + ' to reach it' : 'Race your slowest facts';
+  $('prGo').textContent = cn ? 'Climb to Camp ' + cn + '!' : 'Start the run';
+  $('prGo').dataset.set = s.tgt.id;
+  show('prdone'); renderHome();
+}
+$('practiceBtn').addEventListener('click', startPractice);
+$('prGo').addEventListener('click', () => { mode = 'solo'; setId = $('prGo').dataset.set || 'all'; savePrefs(); begin(); });
+$('prHome').addEventListener('click', () => openSplash());
+
+/* ---------- number pad + keyboard ---------- */
+$('pad').innerHTML = ['1','2','3','4','5','6','7','8','9','⌫','0','OK'].map(k => `<button class="key${k === 'OK' ? ' ok' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Delete' : k}">${k}</button>`).join('');
+function press(k){
+  if (!playing || locked) return;
+  if (k === '⌫') typed = typed.slice(0, -1);
+  else if (k === 'OK') { if (typed) { if (+typed === answerOf()) correct('', true); else wrong(); } return; }
+  else if (typed.length < 3) typed += k;
+  $('ans').textContent = typed || ' ';
+  if (typed && +typed === answerOf()) correct('', true);
+  else if (typed.length >= 3) wrong();
+}
+$('pad').addEventListener('click', e => { const b = e.target.closest('.key'); if (b) press(b.dataset.k); });
+document.addEventListener('keydown', e => {
+  if (!playing || e.target === $('say')) return;
+  if (/^\d$/.test(e.key)) press(e.key);
+  else if (e.key === 'Backspace') press('⌫');
+  else if (e.key === 'Enter') { e.preventDefault(); press('OK'); }
+});
+
+/* ---------- answer method (saved in each player's profile) ---------- */
+const touch = navigator.maxTouchPoints > 0 && !/Android/i.test(navigator.userAgent);
+// iPad (which can report itself as a Mac), iPhone: no browser there lets a page listen, Chrome included,
+// so talking goes through the keyboard's own microphone key instead
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+document.documentElement.classList.toggle('ios', IOS);
+let answerBy = 'voice', deviceReady = false;
+const deviceDefault = () => IOS ? 'kb' : ['voice','kb','tap'].includes(prefs.method) ? prefs.method : (!dict && touch ? 'kb' : 'voice');
+const methodOf = pid => { const m = playerOf(pid).method || deviceDefault(); return IOS && m === 'voice' ? 'kb' : m; };
+function renderMethod(){
+  const m = methodOf(cur);
+  for (const b of document.querySelectorAll('#homeMethod [data-m]')) b.classList.toggle('on', b.dataset.m === m);
+  $('homeMethod').hidden = mode === 'vs';
+  $('mNote').textContent = mode === 'vs' ? 'In versus, each player answers the way their profile says.'
+    : m === 'kb' ? 'When the run starts the iPad keyboard opens. Tap its microphone key once and keep talking; each answer is checked as it appears.' + (kbState === 'ok' ? '' : ' A quick microphone check comes first.')
+    : m === 'tap' ? 'Answers are typed on the number pad (or a keyboard).'
+    : (dict || NativeSR) ? (micState === 'ok' ? 'Microphone is set up on this device.' : 'You’ll be asked to allow the microphone before the first run.')
+    : 'Talking needs Chrome or Edge on a computer. On an iPad, choose iPad keyboard mic.';
+  $('micSetupBtn').hidden = mode === 'vs' ? false : m === 'tap';
+}
+$('homeMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; updatePlayer(cur, { method: b.dataset.m }); renderMethod(); });
+setTimeout(() => { deviceReady = true; renderMethod(); }, 2500);
+
+/* ---------- background music (made live with Web Audio: no files, works offline) ---------- */
+// Steady tempo, no words, a short repeating loop and a low volume: the kind of background
+// sound usually suggested for focus. Brown noise is a soft, even whoosh.
+const MUS_KEY = 'ttf-music-v1';
+const musPref = { on: true, style: 'beat', ...lsGet(MUS_KEY, {}) };
+const Music = (() => {
+  let ctx = null, master, nb, brownBuf, timer = null, nextT = 0, step = 0, noise = null, on = false, duckBy = 1;
+  const VOL = { beat: .55, calm: .6, brown: .5 };
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const CHORDS = [[60,64,67],[55,59,62],[57,60,64],[53,57,60]];   // C, G, A minor, F
+  const ARP = [0,1,2,3,2,1,2,0], MASK = [1,0,1,1,0,1,1,1];
+  function ensure(){
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0;
+      const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+      nb = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const w = nb.getChannelData(0); for (let i = 0; i < w.length; i++) w[i] = Math.random() * 2 - 1;
+      brownBuf = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate); const b = brownBuf.getChannelData(0); let last = 0;
+      for (let i = 0; i < b.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; b[i] = last * 3.5; }
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return true;
+  }
+  function tone(t, f, d, type, g){
+    const o = ctx.createOscillator(), a = ctx.createGain();
+    o.type = type; o.frequency.value = f;
+    a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + .015); a.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(a); a.connect(master); o.start(t); o.stop(t + d + .05);
+  }
+  function hit(t, type, freq, g, d){
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), a = ctx.createGain();
+    s.buffer = nb; f.type = type; f.frequency.value = freq;
+    a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(.0001, t + d);
+    s.connect(f); f.connect(a); a.connect(master); s.start(t); s.stop(t + d + .02);
+  }
+  function kick(t){
+    const o = ctx.createOscillator(), a = ctx.createGain();
+    o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(45, t + .14);
+    a.gain.setValueAtTime(.45, t); a.gain.exponentialRampToValueAtTime(.0001, t + .28);
+    o.connect(a); a.connect(master); o.start(t); o.stop(t + .3);
+  }
+  const bpm = () => musPref.style === 'calm' ? 72 : 100;
+  function playStep(i, t){
+    const bar = Math.floor(i / 8) % 4, pos = i % 8, ch = CHORDS[bar], beat = 60 / bpm();
+    if (musPref.style === 'beat') {
+      if (pos === 0) { for (const n of ch) tone(t, hz(n), beat * 4, 'triangle', .035); }
+      if (pos === 0 || pos === 4) { tone(t, hz(ch[0] - 24), beat * 1.2, 'sine', .2); kick(t); }
+      if (pos === 2 || pos === 6) hit(t, 'bandpass', 1800, .1, .12);
+      hit(t, 'highpass', 8000, pos % 2 ? .025 : .04, .045);
+      if (MASK[pos]) { const k = ARP[pos], n = k === 3 ? ch[0] + 12 : ch[k]; tone(t, hz(n + 12), beat * .45, 'triangle', .05); }
+    } else {
+      if (pos === 0) { for (const n of ch) tone(t, hz(n), beat * 4.2, 'sine', .04); tone(t, hz(ch[0] - 12), beat * 4, 'sine', .07); }
+      if (pos === 0 || pos === 3 || pos === 6) tone(t, hz(ch[(pos / 3) % 3] + 24), beat * 2.5, 'sine', .022);
+    }
+  }
+  function tick(){ while (nextT < ctx.currentTime + .15) { playStep(step, nextT); nextT += 60 / bpm() / 2; step++; } }
+  function level(){ return on ? VOL[musPref.style] * duckBy : 0; }
+  function fade(){ if (ctx) master.gain.setTargetAtTime(level(), ctx.currentTime, .15); }
+  function startSound(){
+    stopSound();
+    if (musPref.style === 'brown') {
+      noise = ctx.createBufferSource(); noise.buffer = brownBuf; noise.loop = true;
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900;
+      noise.connect(f); f.connect(master); noise.start();
+    } else { nextT = ctx.currentTime + .08; step = 0; timer = setInterval(tick, 25); }
+  }
+  function stopSound(){ clearInterval(timer); timer = null; if (noise) { try { noise.stop(); } catch (e) {} noise = null; } }
+  return {
+    play(){ if (!ensure()) return; on = true; startSound(); fade(); },
+    stop(){ on = false; fade(); setTimeout(() => { if (!on) stopSound(); }, 500); },
+    restyle(){ if (on && ctx) { startSound(); fade(); } },
+    duck(x){ duckBy = x; fade(); },
+    get on(){ return on; }
+  };
+})();
+function musicUI(){
+  for (const b of document.querySelectorAll('[data-music]')) { b.setAttribute('aria-pressed', String(Music.on)); b.querySelector('span').textContent = Music.on ? 'Music on' : 'Music off'; }
+  for (const b of document.querySelectorAll('[data-ms]')) b.classList.toggle('on', b.dataset.ms === musPref.style);
+  $('musicNote').textContent = musPref.style === 'brown'
+    ? 'A soft, steady whoosh with no tune at all. Some kids with ADHD find it the easiest sound to focus with.'
+    : (musPref.style === 'calm' ? 'Slow, gentle chords with no beat.' : 'A light, steady beat with no words.') + ' It plays quietly and drops lower while she’s talking her answers.';
+}
+const saveMus = () => lsSet(MUS_KEY, { on: musPref.on, style: musPref.style });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-music]');
+  if (b) { musPref.on = !Music.on; saveMus(); musPref.on ? Music.play() : Music.stop(); musicUI(); return; }
+  const st = e.target.closest('[data-ms]');
+  if (st) { musPref.style = st.dataset.ms; saveMus(); if (!Music.on) { musPref.on = true; saveMus(); Music.play(); } else Music.restyle(); musicUI(); }
+});
+// browsers only allow sound after a tap: start it on the first one if it was left on
+document.addEventListener('pointerdown', function first(e){ if (e.target.closest('[data-music]')) return; document.removeEventListener('pointerdown', first, true); if (musPref.on && !Music.on) { Music.play(); musicUI(); } }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden && Music.on) { Music.stop(); musPref._resume = true; } else if (!document.hidden && musPref._resume) { musPref._resume = false; Music.play(); musicUI(); } });
+musicUI();
+
+/* ---------- microphone setup and permission ---------- */
+const MIC_KEY = 'ttf-mic-v1';
+let micState = lsGet(MIC_KEY, '');          // '' never asked, 'ok' worked, 'denied' blocked
+let kbState = lsGet('ttf-kb-v1', '');        // 'ok' once the keyboard microphone has typed a number here
+let setupOpen = false, micStep = '', afterSetup = null, quietTimer = null;
+const saveMic = v => { micState = v; lsSet(MIC_KEY, v); };
+function micDenied(){ saveMic('denied'); if (setupOpen) setStep('denied'); }
+function openMic(then, kind){
+  afterSetup = then || null; setupOpen = true; $('micVeil').hidden = false;
+  if (!kind) kind = methodOf(cur) === 'kb' || IOS ? 'kb' : 'voice';
+  if (kind === 'kb') setStep('kb');
+  else if (!dict && !NativeSR) setStep('none'); else if (micState === 'denied') setStep('denied'); else setStep('ask');
+}
+function closeMic(){ setupOpen = false; clearTimeout(quietTimer); stopMic(); $('micVeil').hidden = true; renderMethod(); }
+const B = (id, label, ghost) => `<button class="btn${ghost ? ' ghost' : ''}" id="${id}" style="font-size:18px;padding:12px 20px;min-height:48px">${label}</button>`;
+function setStep(step, extra){
+  micStep = step; clearTimeout(quietTimer);
+  const body = $('micBody'), heard = $('micHeard'), btns = $('micBtns');
+  heard.hidden = !['listen','ok'].includes(step); heard.classList.toggle('ok', step === 'ok');
+  if (step === 'kb') {
+    body.innerHTML = `<p>On the iPad, spoken answers go through the keyboard’s own microphone. Let’s check it works:</p>
+      <ol class="steps"><li>Tap the box below so the keyboard opens.</li><li>Tap the <b>microphone key</b> on the keyboard (bottom row, near the space bar).</li><li>Say <b>twenty-four</b>.</li></ol>
+      <input id="kbTest" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Tap here first" aria-label="Microphone test" style="font:600 22px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--chip);color:var(--ink);min-height:56px;width:100%">
+      <p class="note">The first time, the iPad may ask to turn on dictation: choose <b>Enable Dictation</b>. No microphone key? On the iPad open Settings, General, Keyboard and switch on <b>Enable Dictation</b>, then come back.</p>`;
+    btns.innerHTML = B('mCancel', 'Not now', true) + B('mTap', 'Tap answers instead', true);
+    const t = $('kbTest');
+    t.addEventListener('input', () => { const n = numbersIn(t.value); if (n.length) { lsSet('ttf-kb-v1', 'ok'); kbState = 'ok'; setStep('ok'); $('micHeard').textContent = 'I heard ' + n[n.length - 1]; } });
+    t.focus();
+  } else if (step === 'ask') {
+    body.innerHTML = `<p>To answer out loud, this app needs to use the microphone. When you tap the button, the browser asks for permission: choose <b>Allow</b>.</p><p class="note">The sound is only used to turn spoken answers into numbers. This app doesn\u2019t record or keep any audio.</p>${extra ? `<p class="note">${esc(extra)}</p>` : ''}`;
+    btns.innerHTML = B('mCancel', 'Not now', true) + B('mAllow', 'Allow microphone');
+  } else if (step === 'listen') {
+    body.innerHTML = `<p>Now say a number out loud, like <b>twenty-four</b>.</p>`;
+    heard.textContent = 'Listening…';
+    btns.innerHTML = B('mCancel', 'Cancel', true);
+    quietTimer = setTimeout(() => { if (micStep === 'listen') body.innerHTML = `<p>Now say a number out loud, like <b>twenty-four</b>.</p><p class="note">Nothing heard yet. Speak a little louder or closer, and check the right microphone is chosen in the computer’s sound settings.</p>`; }, 8000);
+  } else if (step === 'ok') {
+    if (!$('kbTest')) saveMic('ok');   // the keyboard test sets its own flag
+    body.innerHTML = `<p><b>It works!</b> The microphone is ready on this device.</p>`;
+    btns.innerHTML = afterSetup ? B('mDone', 'Close', true) + B('mGo', 'Start the run') : B('mDone', 'Done');
+    stopMic();
+  } else if (step === 'denied') {
+    body.innerHTML = `<p>The microphone is blocked for this page, so it can’t hear answers. To allow it:</p>
+      <ul class="steps">
+        <li><b>Chrome or Edge on a computer:</b> click the icon at the left end of the address bar, switch Microphone to Allow, then reload the page.</li>
+        <li><b>Mac:</b> also check System Settings, Privacy &amp; Security, Microphone, and turn on your browser or the Claude app.</li>
+        <li><b>Windows:</b> also check Settings, Privacy &amp; security, Microphone.</li>
+      </ul>`;
+    btns.innerHTML = B('mKb', 'Use iPad keyboard mic', true) + B('mTap', 'Tap only', true) + B('mRetry', 'Try again');
+  } else if (step === 'none') {
+    body.innerHTML = `<p>This browser can’t listen from a web page. Open this page in <b>Chrome</b> or Edge on the computer to talk directly.</p><p class="note">On an iPad, choose iPad keyboard mic: the keyboard’s own microphone key types the spoken answers in.</p>`;
+    btns.innerHTML = B('mKb', 'Use iPad keyboard mic', true) + B('mTap', 'Tap only');
+  }
+}
+function setupHeard(text){
+  if (micStep !== 'listen' && micStep !== 'ask') return;
+  if (micStep === 'ask') setStep('listen');
+  $('micHeard').textContent = text || '…';
+  const n = numbersIn(text);
+  if (n.length) { setStep('ok'); $('micHeard').textContent = 'I heard ' + n[n.length - 1]; }
+}
+function useMethod(m){ updatePlayer(afterSetup ? (lineupFirst() || cur) : cur, { method: m }); const go = afterSetup; closeMic(); if (go) go(); }
+const lineupFirst = () => mode === 'vs' ? vsPick[0] : cur;
+$('micBtns').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'mAllow' || b.id === 'mRetry') { if (b.id === 'mRetry') saveMic(''); wantMic = true; setStep('ask', 'Waiting for the browser… look for a box asking to use the microphone.'); startMic(); }
+  else if (b.id === 'mCancel' || b.id === 'mDone') closeMic();
+  else if (b.id === 'mGo') { const go = afterSetup; closeMic(); go && go(); }
+  else if (b.id === 'mKb') useMethod('kb');
+  else if (b.id === 'mTap') useMethod('tap');
+});
+$('micSetupBtn').addEventListener('click', () => openMic(null));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && setupOpen) closeMic(); });
+
+/* ---------- profile ---------- */
+let profId = null, delArmed = false;
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+function streakOf(pid){
+  const days = new Set(doneRuns().filter(r => r.player === pid).map(r => dayKey(r.at)));
+  const d = new Date(); if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0; while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function openProfile(pid){ profId = pid; delArmed = false; renderProfile(); show('profile'); }
+function renderProfile(){
+  const p = playerOf(profId), mine = doneRuns().filter(r => r.player === profId);
+  $('pAv').innerHTML = avatarSVG(profId, 'big'); $('pAv').style.background = 'none';
+  $('pName').textContent = p.name;
+  if (document.activeElement !== $('pNameIn')) $('pNameIn').value = p.name;
+  const first = mine.length ? mine[mine.length - 1].at : p.since;
+  $('pSince').textContent = first ? 'Practicing since ' + new Date(first).toLocaleDateString(undefined, { month:'long', day:'numeric', year:'numeric' }) : 'No runs yet';
+  const m = methodOf(profId); for (const b of document.querySelectorAll('#pMethod [data-m]')) b.classList.toggle('on', b.dataset.m === m);
+  $('pGoal').value = p.goal ? String(p.goal) : '';
+  renderStats();
+}
+// avatar screen: opened from the start screen gear or from the profile
+let avFrom = 'splash';
+function openAvatar(pid, from){ profId = pid; avFrom = from; openMore = null; renderAvatar(); show('avatar'); window.scrollTo(0, 0); }
+function renderAvatar(){
+  $('aAv').innerHTML = avatarSVG(profId, 'big'); $('aAv').style.background = 'none';
+  $('aWho').textContent = nameOf(profId) + '’s climber on the mountain';
+  const a = avOf(profId);
+  for (const b of document.querySelectorAll('#avG [data-g]')) b.classList.toggle('on', b.dataset.g === a.g);
+  const sw = (key, c, cur, extra) => `<button class="sw sm${cur === c ? ' on' : ''}" data-av="${key}" data-v="${c}" style="background:${c}" aria-label="${key} ${c}"></button>`;
+  $('avSkin').innerHTML = SKINS.map(c => sw('skin', c, a.skin)).join('');
+  const withMore = (key, quick, cur) => `<div class="opts">${quick.map(c => sw(key, c, cur)).join('')}${quick.includes(cur) ? '' : sw(key, cur, cur)}<button class="morec" data-more="${key}">${openMore === key ? 'Fewer colors' : 'More colors'}</button></div>`
+    + (openMore === key ? `<div class="grid16">${C16.map(c => sw(key, c, cur)).join('')}</div>` : '');
+  $('avHair').innerHTML = withMore('hair', HAIRS, a.hair);
+  $('avTopC').innerHTML = withMore('topc', TOPCS, a.topc);
+  $('avHs').innerHTML = HS[a.g].map(([k, label]) => `<button class="opt${a.hs === k ? ' on' : ''}" data-av="hs" data-v="${k}"><svg viewBox="0 0 100 100" aria-hidden="true">${avatarArt({ ...a, hs: k, cap: '' })}</svg>${label}</button>`).join('');
+  $('avCap').innerHTML = [['', 'No hat'], ['f', 'Baseball cap'], ['b', 'Cap backwards']].map(([k, label]) => `<button class="opt${a.cap === k ? ' on' : ''}" data-av="cap" data-v="${k}"><svg viewBox="0 0 100 100" aria-hidden="true">${avatarArt({ ...a, cap: k })}</svg>${label}</button>`).join('');
+  $('avCapCF').hidden = !a.cap;
+  $('avCapC').innerHTML = withMore('capc', TOPCS, a.capc);
+  $('avTop').innerHTML = TOPS.map(([k, label]) => `<button class="opt${a.top === k ? ' on' : ''}" data-av="top" data-v="${k}"><svg viewBox="0 0 100 100" aria-hidden="true">${avatarArt({ ...a, top: k })}</svg>${label}</button>`).join('');
+  $('pColors').innerHTML = PALETTE.map(c => `<button class="sw${colorOf(profId) === c ? ' on' : ''}" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('');
+}
+function renderStats(){
+  const p = playerOf(profId), mine = doneRuns().filter(r => r.player === profId);
+  $('pRuns').textContent = mine.length;
+  $('pWeek').innerHTML = weekHTML(profId); var wn = practiceWeek(profId).filter(Boolean).length; $('pWeekN').textContent = wn + (wn === 1 ? ' day' : ' days') + ' of 10-minute practice since Sunday';
+  // all time spent on cards: timed runs plus practice sessions (finished or stopped early)
+  const all = runs.filter(r => r.player === profId && (r.complete || r.kind === 'practice'));
+  const wk0 = new Date(); wk0.setHours(0, 0, 0, 0); wk0.setDate(wk0.getDate() - wk0.getDay());
+  const minsOf = list => Math.round(list.reduce((t, r) => t + (r.ms || 0), 0) / 60000);
+  const hm = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min';
+  $('pTime').textContent = hm(minsOf(all));
+  $('pWkMin').textContent = hm(minsOf(all.filter(r => r.at >= wk0.getTime())));
+  $('pWkDays').textContent = wn + ' / 7';
+  $('pStreak').textContent = streakOf(profId) + (streakOf(profId) === 1 ? ' day' : ' days');
+  const st = new Map(factStats(profId).map(x => [x.k, x.s]));
+  $('pMast').textContent = [...st.values()].filter(v => v < 3000).length + ' / 78';
+  let g = '<i></i>' + Array.from({ length: 12 }, (_, i) => `<i>${i + 1}</i>`).join('');
+  for (let a = 1; a <= 12; a++) {
+    g += `<i>${a}</i>`;
+    for (let b = 1; b <= 12; b++) {
+      const v = st.get(Math.min(a, b) + '×' + Math.max(a, b));
+      const c = v === undefined ? '' : v < 2500 ? 'f' : v < 5000 ? 'o' : 's';
+      g += `<b class="${c}" title="${a} × ${b} = ${a * b}${v === undefined ? ', not tried yet' : ', about ' + (v / 1000).toFixed(1) + ' s'}">${a * b}</b>`;
+    }
+  }
+  $('pGrid').innerHTML = g;
+  const rows = SETS.map(sx => ({ sx, rs: mine.filter(r => r.set === sx.id) })).filter(x => x.rs.length);
+  $('pSets').innerHTML = rows.length ? rows.map(({ sx, rs }) => `<tr><td data-l="Set"><b>${esc(sx.name)}</b></td><td data-l="Best" class="n">${esc(fmt(Math.min(...rs.map(r => r.ms))))}</td><td data-l="Last" class="n">${esc(fmt(rs[0].ms))} <span class="note">${esc(new Date(rs[0].at).toLocaleDateString(undefined, { month:'short', day:'numeric' }))}</span></td><td data-l="Runs">${rs.length}</td></tr>`).join('')
+    : '<tr><td colspan="4" class="note">No runs yet.</td></tr>';
+  const untried = SETS.filter(sx => !sx.dynamic && !mine.some(r => r.set === sx.id)).map(sx => sx.name);
+  $('pUntried').textContent = untried.length ? 'Not tried yet: ' + untried.join(', ') : 'Every set tried at least once!';
+  $('pSlow').disabled = slowest(profId).length < 5; $('pSlow').style.opacity = $('pSlow').disabled ? .5 : 1;
+  $('pDel').hidden = live().length < 2; $('pDel').textContent = delArmed ? 'Tap again to remove' : 'Remove player';
+}
+$('pNameIn').addEventListener('change', () => { const n = $('pNameIn').value.trim().slice(0, 20); if (n) updatePlayer(profId, { name: n }); renderProfile(); });
+let openMore = null;
+document.querySelector('#avatar').addEventListener('click', e => {
+  const g = e.target.closest('[data-g]'), v = e.target.closest('[data-av]'), m = e.target.closest('[data-more]');
+  if (m) { openMore = openMore === m.dataset.more ? null : m.dataset.more; renderAvatar(); return; }
+  if (!g && !v) return;
+  const av = { ...avOf(profId) };
+  if (g) { if (av.g !== g.dataset.g) av.hs = HS[g.dataset.g][0][0]; av.g = g.dataset.g; }
+  else if (v.dataset.av === 'cap') av.cap = v.dataset.v;
+  else av[v.dataset.av] = v.dataset.v;
+  updatePlayer(profId, { av }); renderAvatar();
+});
+$('pColors').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { updatePlayer(profId, { color: b.dataset.c }); renderAvatar(); } });
+$('gearBtn').addEventListener('click', () => openAvatar(cur, 'splash'));
+$('pAvBtn').addEventListener('click', () => openAvatar(profId, 'profile'));
+$('aDone').addEventListener('click', () => { if (avFrom === 'profile') openProfile(profId); else openSplash(); });
+$('pMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { updatePlayer(profId, { method: b.dataset.m }); renderProfile(); } });
+$('pGoal').addEventListener('change', () => { updatePlayer(profId, { goal: +$('pGoal').value || null }); });
+$('pBack').addEventListener('click', () => { show('home','records'); renderHome(); });
+$('pSlow').addEventListener('click', () => { cur = profId; mode = 'solo'; setId = 'slow'; savePrefs(); begin(); });
+$('pDel').addEventListener('click', () => {
+  if (!delArmed) { delArmed = true; renderProfile(); return; }
+  updatePlayer(profId, { gone: true });   // runs are kept; the name stays in history
+  cur = live()[0].id; vsPick = vsPick.filter(x => x !== profId);
+  savePrefs(); show('home','records'); renderHome();
+});
+
+let consumed = 0, kbTimer = null;
+$('say').addEventListener('input', () => {
+  clearTimeout(kbTimer);
+  const v = $('say').value;
+  if (!playing) return;
+  if (locked) { consumed = v.length; return; }
+  if (v.length < consumed) consumed = v.length;
+  const txt = v.slice(consumed), nums = numbersIn(txt);
+  if (!nums.length) return;
+  const n = nums[nums.length - 1];
+  $('ans').textContent = n;
+  if (n === answerOf()) { consumed = v.length; correct('', true); }
+  else kbTimer = setTimeout(() => { if (!locked && $('say').value === v) { consumed = v.length; wrong(); } }, 1100);
+});
+$('say').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(kbTimer); const v = $('say').value, nums = numbersIn(v.slice(consumed)); consumed = v.length; if (nums.length && !locked) { if (nums[nums.length-1] === answerOf()) correct('', true); else wrong(); } } });
+$('card').addEventListener('click', () => { if (playing && answerBy === 'kb') $('say').focus(); });
+$('slowBtn').addEventListener('click', () => { mode = 'solo'; setId = 'slow'; savePrefs(); if (slowest(cur).length >= 5) begin(); else { show('home','records'); renderHome(); } });
+
+$('startBtn').addEventListener('click', () => { if (!$('startBtn').disabled) begin(); });
+$('againBtn').addEventListener('click', begin);
+$('rematchBtn').addEventListener('click', begin);
+$('readyBtn').addEventListener('click', startTurn);
+$('turnQuit').addEventListener('click', quit);
+for (const b of ['homeBtn','vHomeBtn']) $(b).addEventListener('click', () => { show('home','records'); renderHome(); });
+$('quitBtn').addEventListener('click', quit);
+renderHome();
+openSplash();
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+</script>
+</body>
+</html>
