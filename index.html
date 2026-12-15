@@ -530,7 +530,7 @@ td.n{font:600 17px Fredoka,sans-serif}
       </div></details>
       <details><summary>Records and profiles</summary><div class="hb">
         <p>Tap <b>Start climbing!</b> and scroll down to <b>Records</b> to see the best and last times for each set, plus every past run with its date, time and seconds per card. The slowest facts are listed too.</p>
-        <p>Tap <b>[name]'s Data</b> under Who's playing, or <b>See the data</b> on the profile, for the full picture:</p>
+        <p>Tap <b>[name]'s Climbing Data</b> (or <b>Digging Data</b>) under Who's playing, or <b>See the data</b> on the profile, for the full picture:</p>
         <ul><li><b>Badges:</b> each camp earns a badge named for a real mountain, each one higher, up to Mount Everest.</li>
         <li><b>Heat map:</b> every fact colored by speed, from dark green (under 2 seconds) to red (over 8). Tap a square for details. The ice axe marks the 5 fastest facts.</li>
         <li><b>Speed by times table</b>, best times with a flag for each personal best, and recent runs.</li></ul>
@@ -608,7 +608,7 @@ td.n{font:600 17px Fredoka,sans-serif}
         <div class="row"><span class="week" id="pWeek"></span><span class="note" id="pWeekN"></span></div>
       </div>
       <div class="panel row" style="justify-content:space-between;align-items:center">
-        <div><h2 style="margin:0">Climbing data</h2><p class="note" style="margin:4px 0 0">Heat map of every fact, speed by times table, best times and recent runs.</p></div>
+        <div><h2 style="margin:0" id="pDataH">Climbing data</h2><p class="note" style="margin:4px 0 0">Heat map of every fact, speed by times table, best times and recent runs.</p></div>
         <button class="btn" id="pData">See the data</button>
       </div>
       <div class="panel row" style="justify-content:space-between">
@@ -823,7 +823,7 @@ function factStats(pid){
 }
 const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
 
-const APP_VER = '1.61';   // bump with every published change; listed under Updates in README.md
+const APP_VER = '1.62';   // bump with every published change; listed under Updates in README.md
 /* ---------- spoken-number parsing ---------- */
 const ONES = {zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -1388,7 +1388,7 @@ function renderPlayers(){
     const on = mode === 'solo' ? p.id === cur : vsPick.includes(p.id);
     const badge = mode === 'vs' && on ? `<span class="vs">${vsPick.indexOf(p.id) === 0 ? 'goes 1st' : 'goes 2nd'}</span>` : '';
     return `<button class="chip${on ? ' on' : ''}" data-p="${esc(p.id)}">${avatarSVG(p.id, 'mini')}${esc(p.name)}${badge}</button>`;
-  }).join('') + `<button class="chip add" id="addP">+ Add player</button>` + (mode === 'solo' ? `<span class="rowBreak"></span><button class="chip add" id="editP">${esc(nameOf(cur))}'s Profile</button><button class="chip add" id="dataP">${esc(nameOf(cur))}'s Data</button>` : '');
+  }).join('') + `<button class="chip add" id="addP">+ Add player</button>` + (mode === 'solo' ? `<span class="rowBreak"></span><button class="chip add" id="editP">${esc(nameOf(cur))}'s Profile</button><button class="chip add" id="dataP">${esc(nameOf(cur))}'s ${opDiv ? 'Digging' : 'Climbing'} Data</button>` : '');
   $('pickNote').textContent = mode === 'vs'
     ? (ps.length < 2 ? 'Add a second player to race each other.' : vsPick.length < 2 ? 'Tap two players. They get the same cards in the same order, one after the other.' : 'Same cards, same order. Fastest time wins.')
     : '';
@@ -2269,6 +2269,7 @@ function renderStats(){
   $('pStreak').textContent = streakOf(profId) + (streakOf(profId) === 1 ? ' day' : ' days');
   const st = new Map(factStats(profId).map(x => [x.k, x.s]));
   $('pMast').textContent = [...st.values()].filter(v => v < 3000).length + ' / 78';
+  $('pDataH').textContent = opDiv ? 'Digging data (÷)' : 'Climbing data (×)';
   $('pSlow').disabled = slowest(profId).length < 5; $('pSlow').style.opacity = $('pSlow').disabled ? .5 : 1;
   $('pDel').hidden = live().length < 2; $('pDel').textContent = delArmed ? 'Tap again to remove' : 'Remove player';
 }
@@ -2342,7 +2343,7 @@ function openData(pid, from){ profId = pid; dataFrom = from || 'profile'; dSel =
 function renderData(){
   const pid = profId, p = playerOf(pid), mine = doneRuns().filter(r => r.player === pid), info = factInfo(pid);
   $('dAv').innerHTML = avatarSVG(pid, 'big'); $('dAv').style.background = 'none';
-  $('dName').textContent = p.name + (opDiv ? '’s digging data' : '’s climbing data');
+  $('dName').textContent = p.name + (opDiv ? '’s Digging Data' : '’s Climbing Data');
   $('dSince').textContent = mine.length ? mine.length + (mine.length === 1 ? ' timed run' : ' timed runs') + ' so far' : 'No timed runs yet. Climb a set to fill this in!';
   const vals = [...info.values()].map(e => e.s), avg = vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : 0;
   const ranked = [...info].sort((x, y) => x[1].s - y[1].s), fast = ranked[0];
