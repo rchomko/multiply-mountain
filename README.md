@@ -95,6 +95,32 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 2. Tap the share icon and choose **Add to Home Screen**.
 3. It now opens full screen like an app and works offline.
 
+## Updates
+
+New versions go live here as soon as they're published. On the iPad or computer, close the app and open it again to get the latest version. Records and settings are kept.
+
+### December 15, 2026
+- **Help screen:** a new **?** button under the gear on the start screen. It explains installing, answering, climbing, Practice Mode, records, music, saving and troubleshooting.
+- **Home button:** a **Home** button at the top of every screen goes back to the start screen. It's hidden during a run, where **Stop** is shown.
+- **Ready, Set, Go:** a countdown before each run gives the microphone time to wake up, and the clock starts on "Go!".
+- **Looser voice answers for big numbers:** "one hundred twenty", "one-twenty", "one twenty" and "one two zero" all count for 120. The same goes for 108, 144 and the rest.
+- **More reliable voice answers:** the working microphone test carries straight into the run. If the microphone hears speech but returns no words, it restarts on its own, and a one-time permission glitch no longer turns voice off for good. Add `?micdebug` to the address to see a live microphone log.
+- **Reset all history:** a button at the bottom of Records. It can save a backup file first, asks twice before deleting, and can reset everyone or one player.
+- **Music button:** now just a ♪ icon. One tap mutes it, and a line across the circle shows it's off. Press and hold it for a volume slider. There's a new **No music** choice, and brown noise is half as loud.
+- **Settings remembered:** the player, set, mode, answer method, music and volume are kept between visits and copied into the data file.
+- **Name box** on the Customize your climber screen.
+- **First release on GitHub Pages** as a Home Screen web app that works offline.
+
+### Before GitHub
+The app was first built and tested as a Claude artifact. These pieces came first:
+- flashcards with voice answers and timed records
+- the mountain and its ten camps
+- mixed and single-table sets, Slowest 20 and versus mode
+- player profiles and the climber designer
+- Practice Mode
+- focus music
+- the `.multiplymountain` data file
+
 ## How it was created
 
 Multiply Mountain was written through a conversation with **[Claude Code](https://claude.com/claude-code)**, Anthropic's AI coding agent. The parent described what they wanted in plain language, starting with "flashcards for my daughter that she can answer by voice and that record how fast she was". Then they tried each version with their kid and asked for changes. Over many rounds, that turned into everything listed above, plus many small fixes along the way:
