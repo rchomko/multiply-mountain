@@ -1175,7 +1175,7 @@ function startMic(){
     used.clear();
     nativeRec = new NativeSR(); nativeRec.lang = 'en-US'; nativeRec.continuous = true; nativeRec.interimResults = true;
     nativeRec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) { mlog('heard #' + i + (e.results[i].isFinal ? ' final' : '') + ': "' + e.results[i][0].transcript + '"'); heard(e.results[i][0].transcript, e.results[i].isFinal, i); } };
-    if (MICDBG) for (const ev of ['audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch']) nativeRec.addEventListener(ev, () => mlog('  ' + ev + (ev === 'audiostart' ? ' (microphone is sending sound)' : ev === 'soundstart' ? ' (some sound detected)' : ev === 'speechstart' ? ' (speech detected)' : ev === 'nomatch' ? ' (speech heard, no words recognised)' : '')));
+    if (MICDBG && nativeRec.addEventListener) for (const ev of ['audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch']) nativeRec.addEventListener(ev, () => mlog('  ' + ev + (ev === 'audiostart' ? ' (microphone is sending sound)' : ev === 'soundstart' ? ' (some sound detected)' : ev === 'speechstart' ? ' (speech detected)' : ev === 'nomatch' ? ' (speech heard, no words recognised)' : '')));
     nativeRec.onstart = () => { mlog('onstart: listening'); listening = true; blockedOnce = false; micUI(); if (setupOpen && micStep === 'ask') setStep('listen'); };
     // a fresh recogniser on every restart is the most reliable
     nativeRec.onend = () => { mlog('onend'); listening = false; micUI(); if (wantMic && (playing || setupOpen) && micState !== 'denied') setTimeout(() => { if (!listening && (playing || setupOpen)) startMic(); }, 250); };
