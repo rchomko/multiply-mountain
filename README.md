@@ -186,6 +186,43 @@ The app was first built and tested as a Claude artifact. These pieces came first
 - focus music
 - the `.multiplymountain` data file
 
+## Planned
+
+Ideas collected so far, not built yet.
+
+**Learning**
+- **Richer strategy hints:** a trick for each fact family in every mode (the ×9 finger trick, ×4 is double-double, "5, 6, 7, 8 → 56 = 7 × 8").
+- **Beat your own time:** show a target ("Beat 3:42") before a run, and a ghost pace bar during it, like versus mode against yourself.
+- **Missing-number cards:** 7 × ? = 42, to build the bridge between multiplying and dividing.
+- **Pictures when stuck:** show the fact as an array of dots (3 rows of 4) so it makes sense visually.
+
+**Motivation**
+- **More badges and trophies:** "×7 master", "5-day streak", "All facts under 3 s", "First summit".
+- **Unlockable climber gear:** earn a new backpack, flag or helmet color at each camp or level.
+- **A new mountain after the summit:** a second, harder mountain (snowy peak or volcano) with faster time goals.
+- **Weekly goal:** "Practice 4 days this week", with a small celebration when it's met.
+- **Streak protection:** one rest day a week that doesn't break the streak.
+
+**Parents and teachers**
+- **Weekly parent summary:** minutes, facts learned, biggest improvement, and facts to focus on, saved as a PDF or text to send to a teacher.
+- **Assign a focus:** a parent picks the tables or facts to practice this week, for example to match homework.
+- **Parent lock:** a PIN or press-and-hold on reset, deleting players and the settings that matter.
+- **Climb/Dig switch on the data page,** to flip between the two without going back to the start screen.
+
+**Game variety**
+- **Multiple-choice mode for beginners:** four answer bubbles, for a first pass at a new table or for younger siblings.
+- **Addition and subtraction worlds,** using the same engine, records and data pages.
+
+**Comfort and accessibility**
+- **Read the card aloud** for kids who do better hearing the question.
+- **Bigger text and high-contrast mode,** plus a "reduce animations" switch.
+- **Calm timer:** hide the clock during a run but still record the times.
+- **Careful mode:** accuracy matters more than speed, for anxious kids.
+
+**Housekeeping**
+- Leave the README screenshots out of the downloadable zip, to keep it small.
+- Version tags in the GitHub repo (these need to be made on GitHub itself).
+
 ## How it was created
 
 Multiply Mountain was written through a conversation with **[Claude Code](https://claude.com/claude-code)**, Anthropic's AI coding agent. The parent described what they wanted in plain language, starting with "flashcards for my daughter that she can answer by voice and that record how fast she was". Then they tried each version with their kid and asked for changes. Over many rounds, that turned into everything listed above, plus many small fixes along the way:
