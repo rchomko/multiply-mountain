@@ -1124,6 +1124,19 @@ $('delBtn').addEventListener('click', () => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('veil').hidden) closeName(); });
 
 /* ---------- voice ---------- */
+// add ?micdebug to the address to see what the microphone is doing
+const MICDBG = /[?&]micdebug\b/.test(location.search), micLog = [];
+function mlog(m){
+  if (!MICDBG) return;
+  micLog.push(new Date().toLocaleTimeString() + '  ' + m); if (micLog.length > 40) micLog.shift();
+  let el = document.getElementById('micDbg');
+  if (!el) { el = document.createElement('pre'); el.id = 'micDbg'; el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;max-width:min(560px,96vw);max-height:42vh;overflow:auto;margin:0;padding:8px 10px;background:rgba(0,0,0,.82);color:#9f9;font:12px/1.35 ui-monospace,monospace;border-radius:10px;white-space:pre-wrap;pointer-events:none'; document.body.appendChild(el); }
+  el.textContent = micLog.join('\n'); el.scrollTop = el.scrollHeight;
+}
+if (MICDBG) setTimeout(async () => {
+  let perm = '?'; try { perm = (await navigator.permissions.query({ name: 'microphone' })).state; } catch (e) {}
+  mlog('debug on | saved mic: ' + JSON.stringify(lsGet('ttf-mic-v1', '')) + ' | permission: ' + perm + ' | speech API: ' + (!!(window.SpeechRecognition || window.webkitSpeechRecognition)) + ' | claude dictation: ' + !!dict);
+}, 1500);
 let dict = null, nativeRec = null, listening = false, wantMic = true, dictStop = null, dictRetry = 0, dictFails = 0, micTry = 0, blockedOnce = false;
 const used = new Map();   // how many numbers of each recognition result were already used, so old words never answer a new card
 const NativeSR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1146,7 +1159,7 @@ const NativeSR = window.SpeechRecognition || window.webkitSpeechRecognition;
 setTimeout(() => { if (!dict && $('micNote').textContent.startsWith('Checking')) $('micNote').textContent = NativeSR ? 'Voice answers will be tried in this browser; the number pad always works.' : 'Voice answers need Chrome or Edge. The number pad works everywhere.'; }, 4000);
 
 function startMic(){
-  micTry = performance.now();
+  micTry = performance.now(); mlog('startMic (' + (dict ? 'claude' : 'chrome') + ') playing=' + playing + ' setup=' + setupOpen);
   if (dict) {
     // never start while a stop is still finishing, or the late stop ends the new session
     const go = () => dict.start().then(() => { dictFails = 0; if (setupOpen && micStep === 'ask') setStep('listen'); }).catch(err => { listening = false; dictFails++; const m = String(err && (err.message || err.code || err));
@@ -1159,17 +1172,18 @@ function startMic(){
   try {
     used.clear();
     nativeRec = new NativeSR(); nativeRec.lang = 'en-US'; nativeRec.continuous = true; nativeRec.interimResults = true;
-    nativeRec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) heard(e.results[i][0].transcript, e.results[i].isFinal, i); };
-    nativeRec.onstart = () => { listening = true; blockedOnce = false; micUI(); if (setupOpen && micStep === 'ask') setStep('listen'); };
+    nativeRec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) { mlog('heard #' + i + (e.results[i].isFinal ? ' final' : '') + ': "' + e.results[i][0].transcript + '"'); heard(e.results[i][0].transcript, e.results[i].isFinal, i); } };
+    nativeRec.onstart = () => { mlog('onstart: listening'); listening = true; blockedOnce = false; micUI(); if (setupOpen && micStep === 'ask') setStep('listen'); };
     // a fresh recogniser on every restart is the most reliable
-    nativeRec.onend = () => { listening = false; micUI(); if (wantMic && (playing || setupOpen) && micState !== 'denied') setTimeout(() => { if (!listening && (playing || setupOpen)) startMic(); }, 250); };
+    nativeRec.onend = () => { mlog('onend'); listening = false; micUI(); if (wantMic && (playing || setupOpen) && micState !== 'denied') setTimeout(() => { if (!listening && (playing || setupOpen)) startMic(); }, 250); };
     nativeRec.onerror = e => {
+      mlog('onerror: ' + e.error + (e.message ? ' (' + e.message + ')' : ''));
       if (e.error !== 'not-allowed' && e.error !== 'service-not-allowed') return;   // no-speech, network, aborted: the restart handles them
       if (micState === 'ok' && !blockedOnce) { blockedOnce = true; return; }        // a one-off refusal after it worked: try once more before giving up
       wantMic = false; micDenied(); micUI('Microphone blocked — use the number pad');
     };
     nativeRec.start();
-  } catch (e) { micUI('Microphone restarting…'); }   // the watchdog tries again
+  } catch (e) { mlog('start threw: ' + (e && e.message || e)); micUI('Microphone restarting…'); }   // the watchdog tries again
 }
 function stopMic(){ clearTimeout(dictRetry); if (dict) { const st = dict.stop().catch(() => {}); dictStop = st; st.then(() => { if (dictStop === st) dictStop = null; }); } if (nativeRec) { try { nativeRec.stop(); } catch (e) {} } listening = false; micUI(); }
 function micUI(msg){
@@ -1180,7 +1194,7 @@ function micUI(msg){
 // if the browser quietly stops listening mid-run, switch the microphone back on
 function micWatch(){
   if (!playing || setupOpen || answerBy !== 'voice' || !wantMic || listening || micState === 'denied') return;
-  if (performance.now() - micTry > 2500) startMic();
+  if (performance.now() - micTry > 2500) { mlog('watchdog restart'); startMic(); }
 }
 $('micBtn').addEventListener('click', () => { if (listening) { wantMic = false; stopMic(); } else { wantMic = true; startMic(); } });
 
@@ -1284,7 +1298,7 @@ function heard(text, final, key = 'd'){
   const nums = all.slice(base);
   if (!nums.length) { done(); return; }
   const n = nums[nums.length - 1];
-  $('ans').textContent = n;
+  $('ans').textContent = n; mlog('  -> number ' + n + ', answer is ' + answerOf());
   if (n === answerOf()) { used.set(key, all.length); done(); correct(text, final); }
   else if (final) { used.set(key, all.length); done(); wrong(); }
 }
@@ -1641,10 +1655,13 @@ musicUI();
 /* ---------- microphone setup and permission ---------- */
 const MIC_KEY = 'ttf-mic-v1';
 let micState = lsGet(MIC_KEY, '');          // '' never asked, 'ok' worked, 'denied' blocked
+// an earlier version could wrongly save "blocked" after a hiccup: forget it once, so the browser is simply asked again
+if (micState === 'denied' && !lsGet('ttf-mic-fix-2', false)) { micState = ''; lsSet(MIC_KEY, ''); }
+lsSet('ttf-mic-fix-2', true);
 let kbState = lsGet('ttf-kb-v1', '');        // 'ok' once the keyboard microphone has typed a number here
 let setupOpen = false, micStep = '', afterSetup = null, quietTimer = null;
 const saveMic = v => { micState = v; lsSet(MIC_KEY, v); syncSettings(); };
-function micDenied(){ saveMic('denied'); if (setupOpen) setStep('denied'); }
+function micDenied(){ mlog('marked BLOCKED'); saveMic('denied'); if (setupOpen) setStep('denied'); }
 function openMic(then, kind){
   afterSetup = then || null; setupOpen = true; $('micVeil').hidden = false;
   if (!kind) kind = methodOf(cur) === 'kb' || IOS ? 'kb' : 'voice';
