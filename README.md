@@ -111,9 +111,12 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 
 ## Updates
 
-**Current version: 1.6.** The version number is shown at the bottom of the app's Help screen (the **?** button). Big updates go up a whole step (1.5 → 1.6). Small fixes go up a little (1.5 → 1.51).
+**Current version: 1.61.** The version number is shown at the bottom of the app's Help screen (the **?** button). Big updates go up a whole step (1.5 → 1.6). Small fixes go up a little (1.5 → 1.51).
 
 New versions go live here as soon as they're published. On the iPad or computer, close the app and open it again to get the latest version. Records and settings are kept.
+
+### 1.61 — December 15, 2026
+- The Profile and Data buttons now sit on their own line under the player list.
 
 ### 1.6 — December 15, 2026
 - **Dig Down (division):** a new **Climb × / Dig ÷** switch on the start screen. Digging uses the same facts turned around (28 ÷ 7 = 4).

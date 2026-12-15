@@ -193,6 +193,7 @@ html.space body{background:#1b1240 radial-gradient(1px 1px at 10% 20%,#fff8,tran
 .marsEgg:hover{transform:scale(1.15)}
 html.space .marsEgg{box-shadow:0 0 0 3px #8e5cf7,0 0 14px #b28cff}
 #avatar .panel{position:relative}
+.rowBreak{flex-basis:100%;height:0}
 .spNote{background:#f2ecff;color:#3b2470;border-radius:14px;padding:10px 14px;font-weight:600}
 /* badges */
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
@@ -529,11 +530,11 @@ td.n{font:600 17px Fredoka,sans-serif}
       </div></details>
       <details><summary>Records and profiles</summary><div class="hb">
         <p>Tap <b>Start climbing!</b> and scroll down to <b>Records</b> to see the best and last times for each set, plus every past run with its date, time and seconds per card. The slowest facts are listed too.</p>
-        <p>Tap <b>[name]'s data</b> under Who's playing, or <b>See the data</b> on the profile, for the full picture:</p>
+        <p>Tap <b>[name]'s Data</b> under Who's playing, or <b>See the data</b> on the profile, for the full picture:</p>
         <ul><li><b>Badges:</b> each camp earns a badge named for a real mountain, each one higher, up to Mount Everest.</li>
         <li><b>Heat map:</b> every fact colored by speed, from dark green (under 2 seconds) to red (over 8). Tap a square for details. The ice axe marks the 5 fastest facts.</li>
         <li><b>Speed by times table</b>, best times with a flag for each personal best, and recent runs.</li></ul>
-        <p>Tap the <b>[name]'s profile</b> button under Who's playing. A player's profile shows timed runs, practice minutes (all time and this week), practice days, day streak and how many facts take under 3 seconds.</p>
+        <p>Tap the <b>[name]'s Profile</b> button under Who's playing. A player's profile shows timed runs, practice minutes (all time and this week), practice days, day streak and how many facts take under 3 seconds.</p>
       </div></details>
       <details><summary>Players, versus and your climber</summary><div class="hb">
         <ul><li>Add players with <b>+ Add player</b>. Each one keeps their own records and settings.</li>
@@ -822,7 +823,7 @@ function factStats(pid){
 }
 const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
 
-const APP_VER = '1.6';   // bump with every published change; listed under Updates in README.md
+const APP_VER = '1.61';   // bump with every published change; listed under Updates in README.md
 /* ---------- spoken-number parsing ---------- */
 const ONES = {zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -1387,7 +1388,7 @@ function renderPlayers(){
     const on = mode === 'solo' ? p.id === cur : vsPick.includes(p.id);
     const badge = mode === 'vs' && on ? `<span class="vs">${vsPick.indexOf(p.id) === 0 ? 'goes 1st' : 'goes 2nd'}</span>` : '';
     return `<button class="chip${on ? ' on' : ''}" data-p="${esc(p.id)}">${avatarSVG(p.id, 'mini')}${esc(p.name)}${badge}</button>`;
-  }).join('') + `<button class="chip add" id="addP">+ Add player</button>` + (mode === 'solo' ? `<button class="chip add" id="editP">${esc(nameOf(cur))}'s profile</button><button class="chip add" id="dataP">${esc(nameOf(cur))}'s data</button>` : '');
+  }).join('') + `<button class="chip add" id="addP">+ Add player</button>` + (mode === 'solo' ? `<span class="rowBreak"></span><button class="chip add" id="editP">${esc(nameOf(cur))}'s Profile</button><button class="chip add" id="dataP">${esc(nameOf(cur))}'s Data</button>` : '');
   $('pickNote').textContent = mode === 'vs'
     ? (ps.length < 2 ? 'Add a second player to race each other.' : vsPick.length < 2 ? 'Tap two players. They get the same cards in the same order, one after the other.' : 'Same cards, same order. Fastest time wins.')
     : '';
