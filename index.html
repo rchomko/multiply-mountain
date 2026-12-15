@@ -161,6 +161,54 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .gear{width:44px;height:44px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:50%;cursor:pointer;padding:0}
 .gear svg{width:24px;height:24px}
 #helpBtn svg{width:30px;height:30px}#gearBtn:hover svg{transform:rotate(40deg);transition:transform .3s}
+
+/* space mode */
+.marsSc{display:none}html.space .marsSc{display:inline}html.space .earthSc{display:none}
+html.space{--bg:#1b1240;--bg2:#120b2b}
+html.space #splash{background:#120b2b radial-gradient(circle at 20% 15%,rgba(142,92,247,.25),transparent 45%)}
+html.space #splash .in>svg{filter:drop-shadow(0 10px 0 #05030f)}
+html.space #splash h1{text-shadow:0 5px 0 #3b1a5a}
+html.space #splash p{color:#d9ccff}
+html.space body{background:#1b1240 radial-gradient(1px 1px at 10% 20%,#fff8,transparent),radial-gradient(1px 1px at 70% 40%,#fff8,transparent)}
+.marsEgg{position:absolute;top:14px;right:14px;width:26px;height:26px;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#f4a07a,#c8572c 55%,#7d2a18);box-shadow:0 0 0 2px rgba(0,0,0,.06);opacity:.85}
+.marsEgg::after{content:"";position:absolute;width:5px;height:3px;border-radius:50%;background:#8a3418;top:15px;left:7px;box-shadow:8px -6px 0 -0.5px #8a3418}
+.marsEgg:hover{transform:scale(1.15)}
+html.space .marsEgg{box-shadow:0 0 0 3px #8e5cf7,0 0 14px #b28cff}
+#avatar .panel{position:relative}
+.spNote{background:#f2ecff;color:#3b2470;border-radius:14px;padding:10px 14px;font-weight:600}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.badge{display:grid;justify-items:center;text-align:center;gap:2px;padding:10px 6px;border-radius:18px;background:var(--chip)}
+.badge svg{width:72px;height:72px}
+.badge b{font:600 15px/1.2 Fredoka,sans-serif}.badge span{font-size:13px;color:var(--soft);line-height:1.3}
+.badge.lock svg{filter:grayscale(1);opacity:.45}.badge.lock b{color:var(--soft)}
+.newbadge{display:flex;align-items:center;gap:12px;justify-content:center;background:#fff6d6;color:#3a2800;border-radius:20px;padding:10px 18px;margin:0 auto;text-align:start}
+.newbadge svg{width:64px;height:64px;flex:none}.newbadge b{display:block;font:700 20px Fredoka,sans-serif}
+html.space .newbadge{background:#f2ecff;color:#2a1a55}
+
+/* speed bands, used across the data page */
+:root{--b1:#0b6e3a;--b2:#3fb86b;--b3:#f5c518;--b4:#ec6f1c;--b5:#c8282f}
+.grid b{position:relative;cursor:pointer;outline-offset:1px}
+.grid b.b1{background:var(--b1);color:#fff}.grid b.b2{background:var(--b2);color:#08321b}.grid b.b3{background:var(--b3);color:#3a2b00}.grid b.b4{background:var(--b4);color:#fff}.grid b.b5{background:var(--b5);color:#fff}
+.grid b.sel{outline:3px solid #14213d}
+.grid b.top::after{content:"";position:absolute;top:-4px;right:-4px;width:13px;height:13px;background:var(--axe) center/contain no-repeat}
+.gdet{min-height:1.5em;margin:12px 0 4px;font-weight:600}
+.legend .dot,.sdot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+.tbars{display:grid;gap:6px}
+.tbar{display:grid;grid-template-columns:3.2em 1fr 4.6em;gap:10px;align-items:center;font:600 16px Fredoka,sans-serif}
+.tbar .tr{height:22px;background:var(--chip);border-radius:6px;overflow:hidden}
+.tbar .tr i{display:block;height:100%;border-radius:0 4px 4px 0}
+.tbar span{text-align:right;color:var(--ink)}
+.tbar .nt{color:var(--soft);font-weight:400;font-size:14px}
+.flagI,.axeI{display:inline-block;width:18px;height:18px;vertical-align:-3px;background:center/contain no-repeat}
+.flagI{background-image:var(--flag)}.axeI{background-image:var(--axe)}
+:root{--flag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 22V2.5' stroke='%2314213d' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M7 3.5h12l-3.5 4.5L19 12.5H7z' fill='%23ff5a4e'/%3E%3C/svg%3E");
+--axe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 5.5 6 21.5' stroke='%238a5a2b' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M8.5 4.2c3.6-1.6 8.2-1.7 12.5.6l-.6 1.7c-3.6-1.4-7.2-1.4-10.4-.3z' fill='%2344546a'/%3E%3Cpath d='M15.6 4.8l1.2-2.6' stroke='%2344546a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.stat .ico{display:inline-block;width:22px;height:22px;vertical-align:-3px;margin-right:4px;background:center/contain no-repeat}
+.stat small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.stat.band{box-shadow:inset 0 -6px 0 var(--bc,transparent)}
+.sprint .q{color:#8e5cf7}
+.spres{display:inline-grid;justify-items:center;gap:2px;background:#f2ecff;color:#3b2470;border-radius:20px;padding:12px 26px;margin:0 auto}.spres b{font:700 44px/1 Fredoka,sans-serif;color:#8e5cf7}.spres small{font-size:15px;font-weight:600}
 #help .panel{display:grid;gap:4px}#help h2{margin:0 0 6px;font-size:clamp(26px,5vw,36px)}
 #help details{border-top:1px solid var(--line)}#help details:first-of-type{border-top:0}
 #help summary{cursor:pointer;font:600 20px Fredoka,sans-serif;min-height:52px;display:flex;align-items:center;gap:10px;list-style:none}
@@ -260,7 +308,7 @@ td.n{font:600 17px Fredoka,sans-serif}
       <svg viewBox="0 0 400 400" role="img" aria-label="A mountain with a trail of ten numbered camps up to a flag at the summit, and a climber on the trail">
         <defs><clipPath id="win"><rect width="400" height="400" rx="36"/></clipPath></defs>
         <g clip-path="url(#win)">
-          <rect width="400" height="400" fill="#8fd0ff"/>
+          <g class="earthSc"><rect width="400" height="400" fill="#8fd0ff"/>
           <circle cx="322" cy="74" r="34" fill="#ffd44d"/><circle cx="322" cy="74" r="48" fill="#ffd44d" opacity=".25"/>
           <g class="cloud" fill="#fff"><ellipse cx="70" cy="70" rx="38" ry="14"/><ellipse cx="92" cy="60" rx="24" ry="14"/></g>
           <g class="cloud b" fill="#fff"><ellipse cx="300" cy="150" rx="30" ry="11"/><ellipse cx="318" cy="142" rx="18" ry="11"/></g>
@@ -271,8 +319,23 @@ td.n{font:600 17px Fredoka,sans-serif}
           <path d="M200 70 L240 139 L224 131 L210 146 L196 131 L178 143 L161 137Z" fill="#fff"/>
           <rect y="372" width="400" height="40" fill="#3bbf6e"/>
           <path d="M0 376 Q100 362 200 376 T400 376 L400 400 L0 400Z" fill="#2fa45c"/>
-          <g fill="#2f8a4f"><path d="M40 372l12-30 12 30z"/><path d="M62 374l9-22 9 22z"/><path d="M330 372l12-30 12 30z"/><path d="M352 374l9-22 9 22z"/></g>
-          <polyline points="200,384 110,355 275,318 140,288 258,258 160,228 240,200 176,172 228,146 188,124 212,104 200,74" fill="none" stroke="#fff4c7" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#2f8a4f"><path d="M40 372l12-30 12 30z"/><path d="M62 374l9-22 9 22z"/><path d="M330 372l12-30 12 30z"/><path d="M352 374l9-22 9 22z"/></g></g>
+          <g class="marsSc">
+          <defs><linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0828"/><stop offset=".6" stop-color="#2a1245"/><stop offset="1" stop-color="#7a2f3a"/></linearGradient></defs>
+          <rect width="400" height="400" fill="url(#mSky)"/>
+          <g fill="#fff" opacity=".85"><circle cx="124" cy="81" r="0.8"/><circle cx="373" cy="105" r="1.6"/><circle cx="83" cy="27" r="0.8"/><circle cx="14" cy="106" r="1.2"/><circle cx="395" cy="19" r="1"/><circle cx="270" cy="141" r="1.2"/><circle cx="145" cy="203" r="1"/><circle cx="58" cy="71" r="1"/><circle cx="17" cy="216" r="1.2"/><circle cx="143" cy="53" r="1"/><circle cx="162" cy="78" r="1.2"/><circle cx="48" cy="220" r="1.2"/><circle cx="347" cy="103" r="1"/><circle cx="95" cy="67" r="1.6"/><circle cx="147" cy="26" r="1.2"/><circle cx="7" cy="236" r="1.2"/><circle cx="297" cy="184" r="1.2"/><circle cx="395" cy="134" r="1"/><circle cx="215" cy="112" r="1.2"/><circle cx="224" cy="119" r="1"/><circle cx="123" cy="82" r="1.2"/><circle cx="26" cy="24" r="0.8"/><circle cx="240" cy="164" r="1.2"/><circle cx="269" cy="140" r="1.6"/><circle cx="362" cy="91" r="1"/><circle cx="348" cy="54" r="0.8"/><circle cx="215" cy="237" r="1"/><circle cx="329" cy="165" r="1.6"/><circle cx="145" cy="51" r="1.2"/><circle cx="227" cy="195" r="1.2"/><circle cx="328" cy="146" r="1"/><circle cx="169" cy="29" r="0.8"/><circle cx="366" cy="62" r="1.2"/><circle cx="395" cy="153" r="1"/><circle cx="66" cy="88" r="1"/><circle cx="152" cy="121" r="0.8"/><circle cx="25" cy="95" r="0.8"/><circle cx="150" cy="192" r="1.2"/><circle cx="13" cy="86" r="1.2"/><circle cx="168" cy="43" r="1.6"/><circle cx="321" cy="178" r="0.8"/><circle cx="154" cy="162" r="1"/><circle cx="231" cy="78" r="1"/><circle cx="132" cy="101" r="1"/><circle cx="173" cy="150" r="0.8"/><circle cx="190" cy="15" r="1.6"/></g>
+          <circle cx="330" cy="72" r="17" fill="#3b82f6"/><path d="M318 66q6-6 12-2q3 6-4 8q-6 2-8-6zM334 78q6-4 10 1q-3 6-9 4z" fill="#3fb86b"/><circle cx="330" cy="72" r="24" fill="#7fb4ff" opacity=".18"/>
+          <circle cx="76" cy="58" r="5" fill="#b8a99a"/><circle cx="74" cy="57" r="1.3" fill="#8f8172"/>
+          <path d="M-10 330 L70 236 Q90 222 110 238 L150 270 L230 196 Q250 184 270 200 L310 240 L410 200 L410 400 L-10 400Z" fill="#6e2a33"/>
+          <path d="M200 70 L385 392 L15 392Z" fill="#c8572c"/>
+          <path d="M200 70 L385 392 L200 392Z" fill="#a8441f"/>
+          <path d="M200 70 L240 139 Q222 150 200 146 Q178 150 161 137Z" fill="#8a3418"/>
+          <ellipse cx="200" cy="104" rx="20" ry="6" fill="#5e210f"/>
+          <rect y="372" width="400" height="40" fill="#b9512a"/>
+          <path d="M0 376 Q100 362 200 376 T400 376 L400 400 L0 400Z" fill="#9c4020"/>
+          <g fill="#6f2b14"><ellipse cx="50" cy="370" rx="12" ry="5"/><ellipse cx="74" cy="374" rx="7" ry="3.5"/><ellipse cx="338" cy="370" rx="12" ry="5"/><ellipse cx="358" cy="375" rx="6" ry="3"/></g>
+        </g>
+        <polyline points="200,384 110,355 275,318 140,288 258,258 160,228 240,200 176,172 228,146 188,124 212,104 200,74" fill="none" stroke="#fff4c7" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/>
           <g id="camps"></g>
           <line x1="200" y1="74" x2="200" y2="34" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
           <path class="flag" d="M202 36 L238 44 L202 54Z" fill="#ff5a4e"/>
@@ -281,7 +344,7 @@ td.n{font:600 17px Fredoka,sans-serif}
             <rect x="-11" y="-24" width="13" height="17" rx="4" fill="#ff9f1c"/>
             <path id="clTail" d="M-6 -36 Q-14 -30 -10 -20 Q-6 -26 -4 -32Z" fill="#14213d" style="display:none"/>
             <rect id="clBody" x="-6" y="-26" width="14" height="20" rx="6" fill="#ff5a4e"/>
-            <circle class="clSkin" cx="1" cy="-33" r="7.5" fill="#f2c29b"/><path id="clHair" d="M-7 -35 Q1 -45 9 -35Z" fill="#14213d"/><path id="clCap" d="M-7 -34.5 Q1 -44 9 -34.5Z M5 -35.5 L13 -35 L12.6 -33.2 L5 -33.6Z" fill="#2f7cf6" style="display:none"/>
+            <circle class="clSkin" cx="1" cy="-33" r="7.5" fill="#f2c29b"/><path id="clHair" d="M-7 -35 Q1 -45 9 -35Z" fill="#14213d"/><circle id="clHelm" cx="1" cy="-33" r="10" fill="rgba(190,225,255,.25)" stroke="#e8eef8" stroke-width="2.6" style="display:none"/><path id="clCap" d="M-7 -34.5 Q1 -44 9 -34.5Z M5 -35.5 L13 -35 L12.6 -33.2 L5 -33.6Z" fill="#2f7cf6" style="display:none"/>
             <path d="M-3 -6 L-6 4 M5 -6 L8 4" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
             <path class="clSkin" d="M7 -20 L14 -28" stroke="#f2c29b" stroke-width="4" stroke-linecap="round"/>
           </g></g>
@@ -396,13 +459,19 @@ td.n{font:600 17px Fredoka,sans-serif}
       </div></details>
       <details><summary>Practice Mode (10 minutes)</summary><div class="hb">
         <p>Tap <b>Practice · 10 min</b> on the start screen. Practice works on the facts in the set for the next camp, and missed facts come back sooner.</p>
-        <ul><li>A fact is <b>learned</b> after 2 correct answers in a row.</li>
+        <ul><li>It starts with a <b>warm-up</b>: 3 facts the player already knows well, to get going.</li>
+        <li>A fact is <b>learned</b> after 2 correct answers in a row.</li>
         <li>Stuck? A tip appears after 6 seconds and the answer after 14.</li>
         <li>Finish the full 10 minutes to fill in today's dot on the start screen.</li>
+        <li>Then comes a bonus <b>1-minute sprint</b>: answer as many as you can. The best sprint is saved.</li>
         <li>At the end, try the climb to reach the next camp.</li></ul>
       </div></details>
       <details><summary>Records and profiles</summary><div class="hb">
         <p>Tap <b>Start climbing!</b> and scroll down to <b>Records</b> to see the best and last times for each set, plus every past run with its date, time and seconds per card. The slowest facts are listed too.</p>
+        <p>Tap <b>[name]'s data</b> under Who's playing, or <b>See the data</b> on the profile, for the full picture:</p>
+        <ul><li><b>Badges:</b> each camp earns a badge named for a real mountain, each one higher, up to Mount Everest.</li>
+        <li><b>Heat map:</b> every fact colored by speed, from dark green (under 2 seconds) to red (over 8). Tap a square for details. The ice axe marks the 5 fastest facts.</li>
+        <li><b>Speed by times table</b>, best times with a flag for each personal best, and recent runs.</li></ul>
         <p>Tap the <b>[name]'s profile</b> button under Who's playing. A player's profile shows timed runs, practice minutes (all time and this week), practice days, day streak and how many facts take under 3 seconds.</p>
       </div></details>
       <details><summary>Players, versus and your climber</summary><div class="hb">
@@ -431,6 +500,8 @@ td.n{font:600 17px Fredoka,sans-serif}
   </section>
   <section id="avatar" hidden>
     <div class="panel" style="display:grid;gap:16px">
+      <button class="marsEgg" id="marsEgg" aria-label="A tiny planet" title=""></button>
+      <p class="spNote" id="spNote" hidden></p>
       <div class="prev"><div class="avatar avbig" id="aAv"></div><div><h2 style="margin:0;font-size:clamp(26px,5vw,36px)">Customize your climber</h2><p class="note" id="aWho"></p></div></div>
           <label class="field">Name<input id="aNameIn" maxlength="20" autocomplete="off" enterkeyhint="done"></label>
           <div class="field">Climber
@@ -474,16 +545,9 @@ td.n{font:600 17px Fredoka,sans-serif}
         <h3>Practice this week</h3>
         <div class="row"><span class="week" id="pWeek"></span><span class="note" id="pWeekN"></span></div>
       </div>
-      <div class="panel">
-        <h2>Every fact at a glance</h2>
-        <p class="note" style="margin-bottom:10px">Each square is one fact, scored from the last 3 times this player answered it (a miss adds 2 seconds). 3 × 8 and 8 × 3 count as the same fact.</p>
-        <div class="grid" id="pGrid"></div>
-        <div class="legend"><span style="--c:#22b35e">under 2.5 s</span><span style="--c:#ffc63a">2.5 to 5 s</span><span style="--c:#ff5a4e">over 5 s</span><span style="--c:var(--line)">not tried yet</span></div>
-      </div>
-      <div class="panel">
-        <h2>Best and last time on every set</h2>
-        <table class="stack"><thead><tr><th>Set</th><th>Best</th><th>Last</th><th>Runs</th></tr></thead><tbody id="pSets"></tbody></table>
-        <p class="note" id="pUntried" style="margin-top:10px"></p>
+      <div class="panel row" style="justify-content:space-between;align-items:center">
+        <div><h2 style="margin:0">Climbing data</h2><p class="note" style="margin:4px 0 0">Heat map of every fact, speed by times table, best times and recent runs.</p></div>
+        <button class="btn" id="pData">See the data</button>
       </div>
       <div class="panel row" style="justify-content:space-between">
         <button class="btn" id="pSlow">Practice slowest 20</button>
@@ -492,6 +556,42 @@ td.n{font:600 17px Fredoka,sans-serif}
     </div>
   </section>
 
+  <section id="data" hidden>
+    <div style="display:grid;gap:18px">
+      <div class="panel">
+        <button class="btn ghost" id="dBack">Back</button>
+        <div class="phead"><div class="avatar avbig" id="dAv"></div><div><h2 id="dName" style="margin:0;font-size:clamp(26px,6vw,38px)">Climbing data</h2><p class="note" id="dSince"></p></div></div>
+        <div class="stats six" id="dTiles"></div>
+      </div>
+      <div class="panel">
+        <h2 id="dBadgeH">Mountain badges</h2>
+        <p class="note" id="dBadgeN" style="margin-bottom:12px"></p>
+        <div class="badges" id="dBadges"></div>
+      </div>
+      <div class="panel">
+        <h2>Every fact at a glance</h2>
+        <p class="note" style="margin-bottom:10px">Each square is one fact, scored from the last 3 times it was answered (a miss adds 2 seconds). 3 × 8 and 8 × 3 count as the same fact. <span class="axeI"></span> marks the 5 fastest facts. Tap a square for details.</p>
+        <div class="grid" id="pGrid"></div>
+        <p class="gdet" id="dDet">Tap a square to see how that fact is going.</p>
+        <div class="legend" id="dLegend"></div>
+      </div>
+      <div class="panel">
+        <h2>Speed by times table</h2>
+        <p class="note" style="margin-bottom:10px">Average time for the facts in each table. <span class="axeI"></span> is the fastest table.</p>
+        <div class="tbars" id="dTables"></div>
+      </div>
+      <div class="panel">
+        <h2>Best and last time on every set</h2>
+        <p class="note" style="margin-bottom:10px"><span class="flagI"></span> marks a personal best, and the seconds-per-card dot shows how fast that best was.</p>
+        <table class="stack"><thead><tr><th>Set</th><th>Best</th><th>Last</th><th>Runs</th></tr></thead><tbody id="pSets"></tbody></table>
+        <p class="note" id="pUntried" style="margin-top:10px"></p>
+      </div>
+      <div class="panel">
+        <h2>Recent runs</h2>
+        <table class="stack"><thead><tr><th>Date</th><th>Set</th><th>Time</th><th>Per card</th></tr></thead><tbody id="dRecent"></tbody></table>
+      </div>
+    </div>
+  </section>
   <!-- TURN (versus hand-over) -->
   <section id="turn" class="panel hero" hidden>
     <p id="turnSub">Next up</p>
@@ -523,6 +623,7 @@ td.n{font:600 17px Fredoka,sans-serif}
       <h2 style="margin:0;font-size:clamp(28px,6vw,42px)" id="dTitle">Done!</h2>
       <div class="big" id="dTime">0:00</div>
       <p id="dLine"></p>
+      <div class="newbadge" id="dBadge" hidden></div>
       <div class="row center"><button class="btn" id="againBtn">Go again</button><button class="btn ghost" id="slowBtn">Practice slowest</button><button class="btn ghost" id="homeBtn">Records</button></div>
     </div>
     <div class="panel" style="margin-top:18px">
@@ -536,6 +637,7 @@ td.n{font:600 17px Fredoka,sans-serif}
     <div class="panel hero">
       <h2 style="margin:0;font-size:clamp(28px,6vw,42px)" id="prTitle">Practice complete!</h2>
       <p id="prLine"></p>
+      <div class="spres" id="prSprint" hidden><span>1-minute sprint</span><b id="prSpN">0</b><span>cards</span><small id="prSpBest"></small></div>
       <div><p style="margin:0 0 8px" id="prWeekL">Practice this week</p><span class="week" id="prWeek"></span></div>
       <div class="challenge" id="prChal">
         <span id="prChalL">Ready to climb?</span>
@@ -643,7 +745,7 @@ function factStats(pid){
 }
 const slowest = (pid, n = 20) => factStats(pid).slice(0, n);
 
-const APP_VER = '1.4';   // bump with every published change; listed under Updates in README.md
+const APP_VER = '1.5';   // bump with every published change; listed under Updates in README.md
 /* ---------- spoken-number parsing ---------- */
 const ONES = {zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
 const TENS = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
@@ -680,11 +782,11 @@ let mode = prefs.mode === 'vs' ? 'vs' : 'solo';
 let vsPick = (prefs.vsPick || []).filter(id => players.some(p => p.id === id)).slice(0, 2);
 let setId = setById(prefs.set).id;
 let histAll = false, histShow = 15;
-const savePrefsLocal = () => lsSet(PREF_KEY, { cur, mode, vsPick, set: setId, method: prefs.method });
+const savePrefsLocal = () => lsSet(PREF_KEY, { cur, mode, vsPick, set: setId, method: prefs.method, space: spaceOn });
 // every setting change is stamped and copied to the Claude account and the data file, so it survives
 // a new session, a cleared browser or a move to another device; the newest copy wins
 const SYNC_KEY = 'ttf-sync-v1';
-const settingsNow = () => ({ kind: 'prefs', cur, mode, vsPick, set: setId, method: prefs.method,
+const settingsNow = () => ({ kind: 'prefs', cur, mode, vsPick, set: setId, method: prefs.method, space: spaceOn,
   music: { on: musPref.on, style: musPref.style, vol: musPref.vol }, mic: micState, kb: kbState, upd: lsGet(SYNC_KEY, 0) || 0 });
 function syncSettings(){ setTimeout(() => { lsSet(SYNC_KEY, Date.now()); cloudSet('prefs', settingsNow()); fileChanged(); }, 0); }
 const savePrefs = () => { savePrefsLocal(); syncSettings(); };
@@ -695,6 +797,7 @@ function applySettings(st){
   if (Array.isArray(st.vsPick)) vsPick = st.vsPick.filter(id => players.some(p => p.id === id && !p.gone)).slice(0, 2);
   if (st.set && SETS.some(x => x.id === st.set)) setId = st.set;
   if (['voice','kb','tap'].includes(st.method)) prefs.method = st.method;
+  if (typeof st.space === 'boolean' && st.space !== spaceOn) { spaceOn = st.space; applySpace(); }
   if (st.music) {
     if (typeof st.music.on === 'boolean') musPref.on = st.music.on;
     if (['beat','calm','brown'].includes(st.music.style)) musPref.style = st.music.style;
@@ -713,6 +816,46 @@ const nameOf = id => (players.find(p => p.id === id) || {}).name || 'Removed pla
 const PALETTE = ['#2f7cf6','#ff5a4e','#22b35e','#ff9f1c','#8e5cf7','#ff6fb1','#00a6a6','#8a6a4a'];
 const playerOf = id => players.find(p => p.id === id) || {};
 const colorOf = id => { const p = playerOf(id); if (p.color) return p.color; const i = Math.max(0, players.indexOf(p)); return PALETTE[i % PALETTE.length]; };
+/* ---------- camp badges: real mountains up to Everest, or in Space Mode the solar system's giants ---------- */
+const PEAKS = {
+  earth: [
+    ['Mount Kosciuszko', 'Australia', '7,310 ft (2,228 m)', 'The highest mountain in Australia'],
+    ['Mount Fuji', 'Japan', '12,388 ft (3,776 m)', 'Japan’s famous snowy volcano'],
+    ['Matterhorn', 'Switzerland and Italy', '14,692 ft (4,478 m)', 'The pointy peak of the Alps'],
+    ['Mont Blanc', 'France and Italy', '15,766 ft (4,806 m)', 'The highest mountain in Western Europe'],
+    ['Mount Kilimanjaro', 'Tanzania', '19,341 ft (5,895 m)', 'The highest mountain in Africa'],
+    ['Denali', 'Alaska, USA', '20,310 ft (6,190 m)', 'The highest mountain in North America'],
+    ['Aconcagua', 'Argentina', '22,838 ft (6,961 m)', 'The highest mountain in South America'],
+    ['Annapurna', 'Nepal', '26,545 ft (8,091 m)', 'One of only 14 peaks over 8,000 meters'],
+    ['K2', 'Pakistan and China', '28,251 ft (8,611 m)', 'The second-highest mountain on Earth'],
+    ['Mount Everest', 'Nepal and China', '29,032 ft (8,849 m)', 'The highest mountain on Earth!']],
+  space: [
+    ['Mount Everest', 'Earth', '29,032 ft (8.8 km)', 'Earth’s highest point above sea level'],
+    ['Mauna Kea', 'Earth', 'about 33,500 ft (10.2 km)', 'Earth’s tallest from its base, which is under the ocean'],
+    ['Maxwell Montes', 'Venus', 'about 36,000 ft (11 km)', 'The highest mountains on Venus'],
+    ['Elysium Mons', 'Mars', 'about 41,000 ft (12.6 km)', 'A giant volcano on Mars'],
+    ['Pavonis Mons', 'Mars', 'about 46,000 ft (14 km)', 'A Mars volcano right on the equator'],
+    ['Ascraeus Mons', 'Mars', 'about 49,000 ft (15 km)', 'The tallest of Mars’s three Tharsis volcanoes'],
+    ['Boösaule Montes', 'Io, a moon of Jupiter', 'about 57,000 ft (17.5 km)', 'The highest peak on Io, the volcano moon'],
+    ['Iapetus Ridge', 'Iapetus, a moon of Saturn', 'up to 66,000 ft (20 km)', 'A ridge that wraps around the middle of a moon'],
+    ['Rheasilvia Peak', 'the asteroid Vesta', 'about 72,000 ft (22 km)', 'In the middle of a giant crater; it may even tie Olympus Mons'],
+    ['Olympus Mons', 'Mars', 'about 72,000 ft (22 km), 85,000 ft (26 km) from its base', 'The biggest volcano in the solar system!']]
+};
+let spaceOn = !!(lsGet(PREF_KEY, {}) || {}).space;
+const peaks = () => PEAKS[spaceOn ? 'space' : 'earth'];
+function badgeSVG(i, earned){
+  const sp = spaceOn, bg = sp ? '#2a1a55' : '#ffe9a8', ring = sp ? '#8e5cf7' : '#e6a700';
+  const m1 = sp ? '#c8572c' : '#6f8fd6', m2 = sp ? '#a8441f' : '#5a78c2', top = sp ? '#8a3418' : '#fff';
+  const h = 14 + i * 1.4;   // each badge's mountain a little taller
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="${bg}" stroke="${ring}" stroke-width="4"/>`
+    + (sp ? '<g fill="#fff"><circle cx="16" cy="18" r=".9"/><circle cx="46" cy="14" r="1.1"/><circle cx="24" cy="11" r=".7"/><circle cx="50" cy="26" r=".8"/></g><circle cx="47" cy="19" r="4" fill="#3b82f6"/>' : '<circle cx="47" cy="18" r="5" fill="#ffc63a"/>')
+    + `<path d="M8 50 L32 ${50 - h * 1.6} L56 50Z" fill="${m1}"/><path d="M32 ${50 - h * 1.6} L56 50 L32 50Z" fill="${m2}"/>`
+    + `<path d="M32 ${50 - h * 1.6} L${32 + h * .38} ${50 - h * 1.05} L32 ${50 - h * 1.15} L${32 - h * .38} ${50 - h * 1.05}Z" fill="${top}"/>`
+    + `<path d="M6 50 Q32 46 58 50 L58 58 L6 58Z" fill="${sp ? '#9c4020' : '#3bbf6e'}"/>`
+    + (earned ? `<path d="M32 ${50 - h * 1.6} v-9" stroke="#14213d" stroke-width="1.8"/><path d="M33 ${41 - h * 1.6} l7 2 -7 2.5z" fill="#ff5a4e"/>` : '')
+    + `<circle cx="17" cy="45" r="7" fill="#fff" stroke="#14213d" stroke-width="1.6"/><text x="17" y="48.5" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${i === 9 ? 8 : 9.5}" fill="#14213d">${i + 1}</text></svg>`;
+}
+const campsDone = pid => { const mine = doneRuns().filter(r => r.player === pid); return Array.from({ length: 10 }, (_, i) => mine.some(r => r.set === 's' + (i + 1))); };
 /* ---------- avatars ---------- */
 const SKINS = ['#f8d8c0','#f2c29b','#d9a273','#b9784a','#8d5a36','#5e3a22'];
 const HAIRS = ['#1f1a17','#4a2f1d','#8b5a2b','#e8c26a','#c8552b'];
@@ -730,6 +873,8 @@ function avOf(id){
 }
 let plN = 0;
 function avatarArt(a, bg){
+  const SP = spaceOn && !a.earth, suit = a.topc;
+  if (SP) a = { ...a, cap: '', top: 'suit', topc: '#eef2f9' };
   const h = a.hs || (a.g === 'g' ? 'long' : 'short'), H = a.hair;
   let s = bg ? `<circle cx="50" cy="50" r="50" fill="${bg}"/>` : '';
   const back0 = s.length;
@@ -747,7 +892,10 @@ function avatarArt(a, bg){
   // under a cap, hair can only come out below its rim, never around its edge
   if (a.cap) { const k = 'hb' + (++plN); s = s.slice(0, back0) + `<clipPath id="${k}"><rect x="0" y="${a.cap === 'b' ? 32 : 35}" width="100" height="70"/></clipPath><g clip-path="url(#${k})">${s.slice(back0)}</g>`; }
   const BODY = 'M16 102 C16 78 32 67 50 67 C68 67 84 78 84 102Z', SEAM = 'M30.5 74 Q34 88 32.5 102 M69.5 74 Q66 88 67.5 102';
+  const bodyAt = s.length;
   s += `<path d="${BODY}" fill="${a.topc}"/>`;
+  if (SP) s += `<path d="${BODY}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/><path d="M18 92 Q22 78 33 72 L35.5 77.5 Q27 82 24.5 94Z M82 92 Q78 78 67 72 L64.5 77.5 Q73 82 75.5 94Z" fill="${suit}"/>`
+    + `<rect x="40" y="82" width="20" height="13" rx="3" fill="#c9d2e3" stroke="rgba(0,0,0,.2)" stroke-width="1"/><circle cx="45" cy="88.5" r="2" fill="#ff5a4e"/><circle cx="50" cy="88.5" r="2" fill="#2f7cf6"/><circle cx="55" cy="88.5" r="2" fill="#22b35e"/>`;
   if (a.top === 'plaid') {
     // checked flannel: dark bands both ways plus thin light lines, clipped to the shirt
     const k = 'pl' + (++plN), band = 'rgba(0,0,0,.2)', thin = 'rgba(255,255,255,.4)';
@@ -764,6 +912,7 @@ function avatarArt(a, bg){
   if (a.top === 'tee') s += `<path d="M41 67 Q50 77 59 67Z" fill="${a.skin}"/><path d="M41 67 Q50 77 59 67" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.4"/>`;
   if (a.top === 'plaid') s += `<path d="M43 67 L50 76 L57 67Z" fill="${a.skin}"/><path d="M50 76 L50 102" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/><circle cx="50" cy="85" r="1.4" fill="#fff"/><circle cx="50" cy="94" r="1.4" fill="#fff"/>`
     + `<path d="M41 66 L50 76 L43.5 80 L38.5 69Z M59 66 L50 76 L56.5 80 L61.5 69Z" fill="${a.topc}" stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-linejoin="round"/>`;
+  const headAt = s.length;
   s += `<circle cx="30" cy="44" r="4.5" fill="${a.skin}"/><circle cx="70" cy="44" r="4.5" fill="${a.skin}"/><circle cx="50" cy="42" r="20" fill="${a.skin}"/>`;
   const FRONT = {
     // shaggy fringe falling onto the forehead
@@ -805,6 +954,14 @@ function avatarArt(a, bg){
       + `<path d="M42 31.2 Q50 29.8 58 31.2" fill="none" stroke="${CC}" stroke-width="2.6" stroke-linecap="round"/><path d="M42 31.2 Q50 29.8 58 31.2" fill="none" stroke="${SH}" stroke-width="2.6" stroke-linecap="round"/><rect x="47.8" y="29.3" width="4.4" height="2.8" rx="1" fill="#cfd6e4"/>`;
   } else s += FRONT[h] || FRONT.short;
   s += `<circle cx="43" cy="44" r="2.6" fill="#14213d"/><circle cx="57" cy="44" r="2.6" fill="#14213d"/><circle cx="39" cy="51" r="3" fill="#ff7a8a" opacity=".35"/><circle cx="61" cy="51" r="3" fill="#ff7a8a" opacity=".35"/><path d="M44 51 Q50 57 56 51" fill="none" stroke="#14213d" stroke-width="2.4" stroke-linecap="round"/>`;
+  if (SP) {
+    // helmet: everything above the suit sits inside the glass bubble
+    const k = 'hm' + (++plN), clip = `<clipPath id="${k}"><circle cx="50" cy="41" r="28.5"/></clipPath>`;
+    s = s.slice(0, back0) + clip + `<g clip-path="url(#${k})">` + s.slice(back0, bodyAt) + '</g>' + s.slice(bodyAt, headAt) + `<g clip-path="url(#${k})">` + s.slice(headAt) + '</g>';
+    s += `<rect x="31" y="64" width="38" height="9" rx="4.5" fill="#c9d2e3" stroke="rgba(0,0,0,.2)" stroke-width="1"/>`
+      + `<circle cx="50" cy="41" r="30" fill="rgba(170,215,255,.22)" stroke="#e3e9f4" stroke-width="4.5"/><circle cx="50" cy="41" r="32.3" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`
+      + `<path d="M31 30 Q35 19 46 15.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".8"/><circle cx="29.5" cy="36" r="1.7" fill="#fff" opacity=".8"/>`;
+  }
   return s;
 }
 let avN = 0;
@@ -816,6 +973,12 @@ function dressClimber(id){
   $('clCap').setAttribute('fill', a.capc); $('clCap').style.display = a.cap ? '' : 'none'; $('clHair').style.display = a.cap === 'f' ? 'none' : '';
   $('clCap').setAttribute('d', a.cap === 'b' ? 'M-6.5 -35.5 Q1 -44 8.5 -35.5Z M-3 -36.5 L-11 -36 L-10.6 -34.2 L-3 -34.6Z' : 'M-7 -34.5 Q1 -44 9 -34.5Z M5 -35.5 L13 -35 L12.6 -33.2 L5 -33.6Z');
   for (const el of document.querySelectorAll('.clSkin')) el.setAttribute(el.tagName === 'path' ? 'stroke' : 'fill', a.skin);
+  if (spaceOn) { $('clBody').setAttribute('fill', '#eef2f9'); $('clCap').style.display = 'none'; $('clHair').style.display = ''; $('clTail').style.display = 'none'; }
+  $('clHelm').style.display = spaceOn ? '' : 'none';
+}
+function applySpace(){
+  document.documentElement.classList.toggle('space', spaceOn);
+  const sp = $('spNote'); if (sp) { sp.hidden = !spaceOn; sp.textContent = 'Space Mode is on: climbers wear a space suit and helmet, and the camps are the tallest mountains in the solar system, up to Olympus Mons on Mars. Tap the little planet again to come back to Earth.'; }
 }
 const updatePlayer = (id, ch) => { players = players.map(p => p.id === id ? { ...p, ...ch, upd: Date.now() } : p); savePlayers(); };
 
@@ -1092,7 +1255,7 @@ function renderPlayers(){
     const on = mode === 'solo' ? p.id === cur : vsPick.includes(p.id);
     const badge = mode === 'vs' && on ? `<span class="vs">${vsPick.indexOf(p.id) === 0 ? 'goes 1st' : 'goes 2nd'}</span>` : '';
     return `<button class="chip${on ? ' on' : ''}" data-p="${esc(p.id)}">${avatarSVG(p.id, 'mini')}${esc(p.name)}${badge}</button>`;
-  }).join('') + `<button class="chip add" id="addP">+ Add player</button>` + (mode === 'solo' ? `<button class="chip add" id="editP">${esc(nameOf(cur))}'s profile</button>` : '');
+  }).join('') + `<button class="chip add" id="addP">+ Add player</button>` + (mode === 'solo' ? `<button class="chip add" id="editP">${esc(nameOf(cur))}'s profile</button><button class="chip add" id="dataP">${esc(nameOf(cur))}'s data</button>` : '');
   $('pickNote').textContent = mode === 'vs'
     ? (ps.length < 2 ? 'Add a second player to race each other.' : vsPick.length < 2 ? 'Tap two players. They get the same cards in the same order, one after the other.' : 'Same cards, same order. Fastest time wins.')
     : '';
@@ -1159,6 +1322,7 @@ $('players').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'addP') return openName(null);
   if (b.id === 'editP') return openProfile(cur);
+  if (b.id === 'dataP') return openData(cur, 'home');
   const id = b.dataset.p;
   if (mode === 'solo') cur = id;
   else vsPick = vsPick.includes(id) ? vsPick.filter(x => x !== id) : vsPick.concat(id).slice(-2);
@@ -1288,7 +1452,7 @@ function micWatch(){
 $('micBtn').addEventListener('click', () => { if (listening) { wantMic = false; stopMic(); } else { wantMic = true; startMic(); } });
 
 /* ---------- runs ---------- */
-const SCREENS = ['help','avatar','splash','home','records','profile','turn','play','done','vsdone','prdone'];
+const SCREENS = ['data','help','avatar','splash','home','records','profile','turn','play','done','vsdone','prdone'];
 const show = (...ids) => { for (const s of SCREENS) $(s).hidden = !ids.includes(s); document.querySelector('.top').hidden = ids.includes('splash'); $('toSplash').hidden = ids.includes('play'); scrollTo(0, 0); };
 const CAMPS = [[110,355],[275,318],[140,288],[258,258],[160,228],[240,200],[176,172],[228,146],[188,124],[212,104]];
 function openSplash(){
@@ -1298,11 +1462,12 @@ function openSplash(){
   const p = playerOf(cur), mine = doneRuns().filter(r => r.player === cur), st = mine.length ? streakOf(cur) : 0;
   const done = CAMPS.map((_, i) => mine.some(r => r.set === 's' + (i + 1)));
   const next = done.indexOf(false);
-  $('camps').innerHTML = CAMPS.map(([x, y], i) => `<g class="camp"><circle cx="${x}" cy="${y}" r="10" fill="${done[i] ? '#ffc63a' : '#fff'}" stroke="#14213d" stroke-width="2.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#14213d">${i + 1}</text></g>`).join('');
+  const pk = peaks();
+  $('camps').innerHTML = CAMPS.map(([x, y], i) => `<g class="camp"><title>Camp ${i + 1}: ${esc(pk[i][0])}, ${esc(pk[i][2])}${done[i] ? ' (badge earned!)' : ''}</title><circle cx="${x}" cy="${y}" r="10" fill="${done[i] ? '#ffc63a' : '#fff'}" stroke="#14213d" stroke-width="2.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#14213d">${i + 1}</text></g>`).join('');
   const [cx, cy] = next < 0 ? [200, 74] : next === 0 ? [200, 384] : CAMPS[next - 1];
   $('climber').setAttribute('transform', `translate(${cx + (next < 0 ? -16 : 14)} ${cy})`);
-  const where = next < 0 ? 'you reached the summit!' : next === 0 ? 'Camp 1 is waiting.' : 'next stop: Camp ' + (next + 1) + ' (Set ' + (next + 1) + ').';
-  const LINES = ['Today’s climber', 'Ready, set, climb!', 'Mountain explorer', 'Fact finder', 'Summit seeker', 'Trail boss', 'Brave climber'];
+  const where = next < 0 ? 'you reached the top of ' + pk[9][0] + '!' : next === 0 ? 'Camp 1, ' + pk[0][0] + ', is waiting.' : 'next stop: Camp ' + (next + 1) + ', ' + pk[next][0] + ' (Set ' + (next + 1) + ').';
+  const LINES = spaceOn ? ['Today’s astronaut', 'Ready, set, launch!', 'Space explorer', 'Mission commander', 'Star climber', 'Moonwalker', 'Rocket captain'] : ['Today’s climber', 'Ready, set, climb!', 'Mountain explorer', 'Fact finder', 'Summit seeker', 'Trail boss', 'Brave climber'];
   $('tagAv').innerHTML = avatarSVG(cur); $('tagName').textContent = p.name || 'Player';
   $('tagLine').textContent = LINES[new Date().getDate() % LINES.length];
   $('hello').textContent = !mine.length ? '' : 'Welcome back! ' + where.charAt(0).toUpperCase() + where.slice(1) + (st > 1 ? ' ' + st + ' days in a row.' : '');
@@ -1363,11 +1528,11 @@ let cdN = 0;
 function countdown(done){
   const id = ++cdN, card = $('card');
   locked = true; $('burst').innerHTML = ''; $('ans').innerHTML = '&nbsp;';
-  $('count').textContent = pr ? pr.tgt.name : (deck.length + ' cards');
+  $('count').textContent = pr ? (pr.phase === 'sprint' ? '1-minute sprint' : pr.tgt.name) : (deck.length + ' cards');
   if (!pr) $('progBar').style.width = '0%';
   const word = (w, go) => { $('q').textContent = w; card.className = 'panel fc cd' + (go ? ' go' : ''); void card.offsetWidth; card.classList.add('enter'); };
   const alive = () => id === cdN && playing;
-  $('hint').textContent = answerBy === 'voice' ? 'Say it with me!' : 'Get ready…';
+  $('hint').textContent = pr && pr.phase === 'sprint' ? 'Bonus round: as many as you can in 1 minute!' : answerBy === 'voice' ? 'Say it with me!' : 'Get ready…';
   word('Ready…');
   setTimeout(() => {
     if (!alive()) return; word('Set…');
@@ -1384,6 +1549,13 @@ function startClock(){
     micWatch();
     const el = performance.now() - t0;
     if (!pr) { $('clock').textContent = fmtC(el); return; }
+    if (pr.phase === 'sprint') {
+      const left = SP_MS - (performance.now() - pr.sp.t0);
+      $('clock').textContent = left > 0 ? fmtC(left + 999) + ' left' : 'Time!';
+      $('progBar').style.width = Math.min(100, (SP_MS - left) / SP_MS * 100) + '%';
+      if (left <= 0 && !pr.sp.over) { pr.sp.over = true; if (!locked) endSprint(); }
+      return;
+    }
     const left = PR_MS - el;
     $('clock').textContent = left > 0 ? fmtC(left + 999) + ' left' : 'Last card!';
     $('progBar').style.width = Math.min(100, el / PR_MS * 100) + '%';
@@ -1397,10 +1569,11 @@ function showCard(){
   card.className = 'panel fc'; void card.offsetWidth; card.classList.add('enter');
   $('q').textContent = a + ' × ' + b;
   $('ans').innerHTML = '&nbsp;'; $('hint').innerHTML = '&nbsp;';
-  if (pr) $('count').textContent = pr.tgt.name + ' · ' + pr.facts.filter(f => f.streak >= 2).length + ' / ' + pr.facts.length + ' learned';
+  if (pr) $('count').textContent = pr.phase === 'sprint' ? 'Sprint · ' + pr.sp.score + (pr.sp.score === 1 ? ' card' : ' cards') : pr.cur.warm ? 'Warm-up · ' + pr.cur.warm + ' of 3' : pr.tgt.name + ' · ' + pr.facts.filter(f => f.streak >= 2).length + ' / ' + pr.facts.length + ' learned';
   else { $('count').textContent = (idx + 1) + ' / ' + deck.length; $('progBar').style.width = (idx / deck.length * 100) + '%'; }
   typed = ''; tries = 0; locked = false; cardT0 = performance.now();
-  if (pr) prTimers();
+  if (pr && pr.phase !== 'sprint') prTimers();
+  $('card').classList.toggle('sprint', !!(pr && pr.phase === 'sprint'));
 }
 const answerOf = () => deck[idx][0] * deck[idx][1];
 // lenient match: the answer may come as one number or in pieces said in a row:
@@ -1430,10 +1603,17 @@ function correct(text, final){
   $('ans').textContent = answerOf();
   const card = $('card'); card.classList.remove('enter','bad'); void card.offsetWidth; card.classList.add('good');
   stars();
-  if (pr) { prScore(true); setTimeout(() => { if (!pr) return; if (pr.endSoon) finishPractice(true); else showCard(); }, 420); return; }
+  if (pr) { prScore(true); setTimeout(() => { if (!pr) return; if (pr.phase === 'sprint') { if (pr.sp.over) endSprint(); else showCard(); } else if (pr.endSoon) startSprint(); else showCard(); }, pr.phase === 'sprint' ? 250 : 420); return; }
   setTimeout(() => { idx++; if (idx >= deck.length) finish(); else showCard(); }, 380);
 }
 function wrong(){
+  if (pr && pr.phase === 'sprint') {
+    tries++; typed = '';
+    const card = $('card'); card.classList.remove('enter','bad'); void card.offsetWidth; card.classList.add('bad');
+    $('hint').textContent = 'Try again!';
+    setTimeout(() => { if (!locked) { card.classList.remove('bad'); $('ans').innerHTML = '&nbsp;'; } }, 500);
+    return;
+  }
   if (pr) {
     tries++; prScore(false);
     const card = $('card'); card.classList.remove('enter','soft'); void card.offsetWidth; card.classList.add('soft');
@@ -1483,6 +1663,9 @@ async function finish(){
     const goal = playerOf(pid).goal;
     if (goal) line += ms / deck.length <= goal ? ' · speed goal reached!' : ' · goal is ' + (goal / 1000) + ' s per fact';
     $('dLine').textContent = line;
+    const cn = /^s\d+$/.test(runSet.id) ? +runSet.id.slice(1) : 0, nb = $('dBadge');
+    nb.hidden = !(cn && prevBest === null);
+    if (!nb.hidden) { const k = peaks()[cn - 1]; nb.innerHTML = badgeSVG(cn - 1, true) + `<div><small>New badge! Camp ${cn}</small><b>${esc(k[0])}</b><span>${esc(k[2])} · ${esc(k[3])}</span></div>`; }
     $('slowList').innerHTML = slowHTML(rec.slow);
     show('done');
   } else {
@@ -1549,7 +1732,22 @@ function prTimers(){
   pr.t1 = setTimeout(() => { if (playing && !locked) showTip(false); }, 6000);
   pr.t2 = setTimeout(() => { if (playing && !locked) showTip(true); }, 14000);
 }
+// warm-up: start with 3 facts this player already knows well (fastest first, from the target set if possible);
+// a new player gets the easiest facts (× 1, × 2, × 10) instead
+function warmUp(pid, tgt){
+  const fast = factStats(pid).filter(x => x.s < 3000).reverse().map(x => x.k);
+  const inSet = new Set(tgt.facts.map(([a, b]) => Math.min(a, b) + '×' + Math.max(a, b)));
+  let pick = shuffle(fast.filter(k => inSet.has(k)).slice(0, 8)).concat(shuffle(fast.filter(k => !inSet.has(k)).slice(0, 8)));
+  if (pick.length < 3) pick = pick.concat(shuffle(['1×7','2×3','2×5','1×9','10×4','2×4','5×2','10×6']).filter(k => !pick.includes(k)));
+  return pick.slice(0, 3).map(k => k.split('×').map(Number));
+}
 function prPick(){
+  if (pr.phase === 'sprint') return spPick();
+  if (pr.warm.length) {
+    const [a, b] = pr.warm.shift();
+    pr.cur = { a, b, k: a + '×' + b, streak: 0, due: 0, seen: 0, hinted: false, warm: 3 - pr.warm.length };
+    deck = [Math.random() < .5 ? [a, b] : [b, a]]; idx = 0; return;
+  }
   const pool = pr.facts.filter(f => f !== pr.cur || pr.facts.length < 2);
   let c = pool.filter(f => f.streak < 2 && f.due <= pr.n);
   if (!c.length) c = pool.filter(f => f.streak < 2);
@@ -1561,6 +1759,8 @@ function prPick(){
 }
 function prScore(ok){
   const f = pr.cur; clearTimeout(pr.t1); clearTimeout(pr.t2);
+  if (pr.phase === 'sprint') { if (ok) pr.sp.score++; return; }
+  if (f.warm) { if (ok) pr.cards++; return; }
   if (!ok) { f.streak = 0; f.due = pr.n + 3; return; }
   pr.n++; pr.cards++;
   if (tries === 0 && !f.hinted) { f.streak++; pr.right++; } else if (tries > 0) f.streak = 0;
@@ -1575,21 +1775,39 @@ function startPractice(){
     const k = Math.min(a, b) + '×' + Math.max(a, b); if (seen.has(k)) continue; seen.add(k);
     facts.push({ a, b, k, streak: known.has(k) && known.get(k) < 2500 ? 1 : 0, due: 0, seen: 0, hinted: false });
   }
-  pr = { tgt, facts, n: 0, cards: 0, right: 0, cur: null, endSoon: false, t1: 0, t2: 0 };
+  pr = { tgt, facts, n: 0, cards: 0, right: 0, cur: null, endSoon: false, t1: 0, t2: 0, warm: warmUp(cur, tgt), phase: 'practice' };
   lineup = [cur]; results = []; matchId = null; playing = true;
   $('progBar').style.width = '0%';
   enterPlay(cur, showCard);
 }
+// after a full 10 minutes: a 1-minute sprint on the same facts, as many as possible
+const SP_MS = 60 * 1000;
+function startSprint(){
+  clearInterval(tick); clearTimeout(pr.t1); clearTimeout(pr.t2);
+  pr.phase = 'sprint'; pr.pms = Math.round(performance.now() - t0); pr.sp = { score: 0, t0: 0, over: false, last: null };
+  $('progBar').style.width = '0%'; $('clock').textContent = '1:00 left';
+  countdown(() => { pr.sp.t0 = performance.now(); startClock(); showCard(); });
+}
+function spPick(){
+  const pool = pr.facts.length > 1 ? pr.facts.filter(f => f !== pr.sp.last) : pr.facts;
+  const f = pool[Math.floor(Math.random() * pool.length)]; pr.sp.last = f; pr.cur = f;
+  deck = [Math.random() < .5 ? [f.a, f.b] : [f.b, f.a]]; idx = 0;
+}
+function endSprint(){ if (pr && pr.phase === 'sprint') { pr.sp.done = true; finishPractice(true); } }
 async function finishPractice(full){
   const s = pr; if (!s) return;
   playing = false; clearInterval(tick); clearTimeout(s.t1); clearTimeout(s.t2); stopMic();
-  const ms = Math.round(performance.now() - t0), done = full || ms >= PR_MS;
+  const ms = Math.round(performance.now() - t0), done = full || ms >= PR_MS || s.phase === 'sprint';
+  const spDone = !!(s.sp && s.sp.done), prevSp = bestSprint(cur);
   const learned = s.facts.filter(f => f.streak >= 2).length;
   pr = null;
   const rec = { id: 'pr' + Date.now(), at: Date.now(), player: cur, kind: 'practice', set: s.tgt.id, ms, cards: s.cards, learned, of: s.facts.length, done };
+  if (spDone) rec.sprint = s.sp.score;
   if (s.cards) await saveRun(rec);
   $('prTitle').textContent = done ? 'Practice complete, ' + nameOf(cur) + '!' : 'Nice practice!';
-  $('prLine').textContent = Math.max(1, Math.round(ms / 60000)) + ' min · ' + s.cards + ' cards · ' + learned + ' of ' + s.facts.length + ' facts learned' + (done ? '' : ' · finish all 10 minutes to count the day');
+  $('prLine').textContent = Math.max(1, Math.round((s.pms || ms) / 60000)) + ' min · ' + s.cards + ' cards · ' + learned + ' of ' + s.facts.length + ' facts learned' + (done ? '' : ' · finish all 10 minutes to count the day');
+  $('prSprint').hidden = !spDone;
+  if (spDone) { $('prSpN').textContent = s.sp.score; $('prSpBest').innerHTML = s.sp.score > prevSp && prevSp >= 0 ? '<i class="flagI"></i> New best sprint!' : prevSp < 0 ? '<i class="flagI"></i> Your first sprint!' : 'Best so far: ' + Math.max(prevSp, s.sp.score); }
   const wn = practiceWeek(cur).filter(Boolean).length;
   $('prWeekL').textContent = 'Practice this week: ' + wn + (wn === 1 ? ' day' : ' days');
   $('prWeek').innerHTML = weekHTML(cur);
@@ -1877,7 +2095,7 @@ let avFrom = 'splash';
 function openAvatar(pid, from){ profId = pid; avFrom = from; openMore = null; renderAvatar(); show('avatar'); window.scrollTo(0, 0); }
 function renderAvatar(){
   $('aAv').innerHTML = avatarSVG(profId, 'big'); $('aAv').style.background = 'none';
-  $('aWho').textContent = nameOf(profId) + '’s climber on the mountain';
+  $('aWho').textContent = nameOf(profId) + (spaceOn ? '’s astronaut' : '’s climber on the mountain');
   if (document.activeElement !== $('aNameIn')) $('aNameIn').value = nameOf(profId);
   const a = avOf(profId);
   for (const b of document.querySelectorAll('#avG [data-g]')) b.classList.toggle('on', b.dataset.g === a.g);
@@ -1909,24 +2127,87 @@ function renderStats(){
   $('pStreak').textContent = streakOf(profId) + (streakOf(profId) === 1 ? ' day' : ' days');
   const st = new Map(factStats(profId).map(x => [x.k, x.s]));
   $('pMast').textContent = [...st.values()].filter(v => v < 3000).length + ' / 78';
+  $('pSlow').disabled = slowest(profId).length < 5; $('pSlow').style.opacity = $('pSlow').disabled ? .5 : 1;
+  $('pDel').hidden = live().length < 2; $('pDel').textContent = delArmed ? 'Tap again to remove' : 'Remove player';
+}
+
+/* ---------- climbing data page ---------- */
+const BANDS = [[2000,'b1','Under 2 s'],[3000,'b2','2 to 3 s'],[5000,'b3','3 to 5 s'],[8000,'b4','5 to 8 s'],[Infinity,'b5','Over 8 s']];
+const bandOf = ms => BANDS.find(b => ms < b[0]);
+const secs = ms => (ms / 1000).toFixed(1) + ' s';
+// per fact: score from the last 3 tries (a miss adds 2 s), plus the raw tries
+function factInfo(pid){
+  const m = new Map();
+  const add = (f, ms, miss) => { const k = pairKey(f), e = m.get(k) || { t: [], miss: 0, n: 0 }; e.n++; if (e.t.length < 3) { e.t.push(ms + miss * 2000); e.miss += miss ? 1 : 0; } m.set(k, e); };
+  for (const r of runs) {
+    if (!r.complete || r.player !== pid) continue;
+    if (r.facts) for (const [f, v] of Object.entries(r.facts)) add(f, v[0], v[1]);
+    else if (r.slow) for (const x of r.slow) add(x.f, x.ms, 0);
+  }
+  for (const e of m.values()) e.s = e.t.reduce((x, y) => x + y, 0) / e.t.length;
+  return m;
+}
+const bestSprint = pid => runs.filter(r => r.kind === 'practice' && r.player === pid && r.sprint >= 0).reduce((b, r) => Math.max(b, r.sprint), -1);
+let dataFrom = 'profile', dSel = null;
+function openData(pid, from){ profId = pid; dataFrom = from || 'profile'; dSel = null; renderData(); show('data'); }
+function renderData(){
+  const pid = profId, p = playerOf(pid), mine = doneRuns().filter(r => r.player === pid), info = factInfo(pid);
+  $('dAv').innerHTML = avatarSVG(pid, 'big'); $('dAv').style.background = 'none';
+  $('dName').textContent = p.name + '’s climbing data';
+  $('dSince').textContent = mine.length ? mine.length + (mine.length === 1 ? ' timed run' : ' timed runs') + ' so far' : 'No timed runs yet. Climb a set to fill this in!';
+  const vals = [...info.values()].map(e => e.s), avg = vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : 0;
+  const ranked = [...info].sort((x, y) => x[1].s - y[1].s), fast = ranked[0];
+  const all144 = mine.filter(r => r.set === 'all'), b144 = all144.length ? Math.min(...all144.map(r => r.ms)) : 0, sp = bestSprint(pid);
+  const tile = (val, label, opt = {}) => `<div class="stat${opt.band ? ' band' : ''}"${opt.band ? ` style="--bc:var(--${opt.band})"` : ''}><b>${opt.ico ? `<i class="ico" style="background-image:var(--${opt.ico})"></i>` : ''}${val}</b><span>${label}</span>${opt.sub ? `<small>${opt.sub}</small>` : ''}</div>`;
+  $('dTiles').innerHTML =
+    tile(vals.length ? secs(avg) : '—', 'average per fact', { band: vals.length && bandOf(avg)[1], sub: vals.length ? bandOf(avg)[2] : '' }) +
+    tile(vals.filter(v => v < 3000).length + ' / 78', 'facts under 3 s') +
+    tile(info.size + ' / 78', 'facts tried') +
+    tile(fast ? esc(fast[0].replace('×', ' × ')) : '—', 'fastest fact', { ico: fast && 'axe', sub: fast ? secs(fast[1].s) : '' }) +
+    tile(b144 ? esc(fmt(b144)) : '—', 'best time, all 144', { ico: b144 && 'flag', sub: b144 ? secs(b144 / 144) + ' per card' : 'not tried yet' }) +
+    tile(sp >= 0 ? sp : '—', 'best 1-minute sprint', { ico: sp >= 0 && 'flag', sub: sp >= 0 ? 'cards in 1 minute' : 'finish a practice to try' });
+  const cd = campsDone(pid), pk = peaks(), got = cd.filter(Boolean).length;
+  $('dBadgeH').textContent = spaceOn ? 'Space badges' : 'Mountain badges';
+  $('dBadgeN').textContent = got + ' of 10 earned. Finish a set to reach its camp and earn its badge' + (spaceOn ? ', all the way to Olympus Mons on Mars.' : ', all the way to the top of Mount Everest.');
+  $('dBadges').innerHTML = pk.map((k, i) => `<div class="badge${cd[i] ? '' : ' lock'}" title="${esc(k[3])}">${badgeSVG(i, cd[i])}<b>${esc(k[0])}</b><span>${esc(k[2])}</span><span>${cd[i] ? esc(k[1]) : 'Finish Set ' + (i + 1)}</span></div>`).join('');
+  const top = new Set(ranked.slice(0, 5).map(x => x[0]));
   let g = '<i></i>' + Array.from({ length: 12 }, (_, i) => `<i>${i + 1}</i>`).join('');
   for (let a = 1; a <= 12; a++) {
     g += `<i>${a}</i>`;
     for (let b = 1; b <= 12; b++) {
-      const v = st.get(Math.min(a, b) + '×' + Math.max(a, b));
-      const c = v === undefined ? '' : v < 2500 ? 'f' : v < 5000 ? 'o' : 's';
-      g += `<b class="${c}" title="${a} × ${b} = ${a * b}${v === undefined ? ', not tried yet' : ', about ' + (v / 1000).toFixed(1) + ' s'}">${a * b}</b>`;
+      const k = Math.min(a, b) + '×' + Math.max(a, b), e = info.get(k);
+      g += `<b class="${e ? bandOf(e.s)[1] : ''}${top.has(k) ? ' top' : ''}${dSel === a + 'x' + b ? ' sel' : ''}" data-a="${a}" data-b="${b}" tabindex="0" title="${a} × ${b} = ${a * b}${e ? ', about ' + secs(e.s) : ', not tried yet'}">${a * b}</b>`;
     }
   }
   $('pGrid').innerHTML = g;
+  $('dLegend').innerHTML = BANDS.map(b => `<span><i class="dot" style="background:var(--${b[1]})"></i>${b[2]}</span>`).join('') + '<span><i class="dot" style="background:var(--line)"></i>not tried yet</span>';
+  // speed by times table
+  const tabs = Array.from({ length: 12 }, (_, i) => { const n = i + 1, v = [...info].filter(([k]) => k.split('×').map(Number).includes(n)).map(x => x[1].s); return { n, v: v.length ? v.reduce((x, y) => x + y, 0) / v.length : null, c: v.length }; });
+  const tried = tabs.filter(t => t.v !== null), mx = Math.max(1, ...tried.map(t => t.v)), best = tried.length ? tried.reduce((x, y) => y.v < x.v ? y : x) : null;
+  $('dTables').innerHTML = tabs.map(t => `<div class="tbar" title="× ${t.n}: ${t.v === null ? 'not tried yet' : 'about ' + secs(t.v) + ' per fact, ' + t.c + ' of 12 facts tried'}"><b>× ${t.n}</b><div class="tr">${t.v === null ? '' : `<i style="width:${Math.max(4, t.v / mx * 100)}%;background:var(--${bandOf(t.v)[1]})"></i>`}</div>${t.v === null ? '<span class="nt">not yet</span>' : `<span>${best === t ? '<i class="axeI"></i> ' : ''}${secs(t.v)}</span>`}</div>`).join('');
+  // sets
   const rows = SETS.map(sx => ({ sx, rs: mine.filter(r => r.set === sx.id) })).filter(x => x.rs.length);
-  $('pSets').innerHTML = rows.length ? rows.map(({ sx, rs }) => `<tr><td data-l="Set"><b>${esc(sx.name)}</b></td><td data-l="Best" class="n">${esc(fmt(Math.min(...rs.map(r => r.ms))))}</td><td data-l="Last" class="n">${esc(fmt(rs[0].ms))} <span class="note">${esc(new Date(rs[0].at).toLocaleDateString(undefined, { month:'short', day:'numeric' }))}</span></td><td data-l="Runs">${rs.length}</td></tr>`).join('')
+  const dot = (r) => { const pc = r.ms / (r.count || 1); return `<i class="sdot" style="background:var(--${bandOf(pc)[1]})" title="${secs(pc)} per card"></i>`; };
+  $('pSets').innerHTML = rows.length ? rows.map(({ sx, rs }) => { const bst = rs.reduce((x, y) => y.ms < x.ms ? y : x); return `<tr><td data-l="Set"><b>${esc(sx.name)}</b></td><td data-l="Best" class="n"><i class="flagI"></i> ${esc(fmt(bst.ms))} ${dot(bst)}</td><td data-l="Last" class="n">${esc(fmt(rs[0].ms))} <span class="note">${esc(new Date(rs[0].at).toLocaleDateString(undefined, { month:'short', day:'numeric' }))}</span></td><td data-l="Runs">${rs.length}</td></tr>`; }).join('')
     : '<tr><td colspan="4" class="note">No runs yet.</td></tr>';
   const untried = SETS.filter(sx => !sx.dynamic && !mine.some(r => r.set === sx.id)).map(sx => sx.name);
   $('pUntried').textContent = untried.length ? 'Not tried yet: ' + untried.join(', ') : 'Every set tried at least once!';
-  $('pSlow').disabled = slowest(profId).length < 5; $('pSlow').style.opacity = $('pSlow').disabled ? .5 : 1;
-  $('pDel').hidden = live().length < 2; $('pDel').textContent = delArmed ? 'Tap again to remove' : 'Remove player';
+  // recent runs, newest first; a flag when that run was the best on its set so far
+  const recent = mine.slice(0, 10);
+  $('dRecent').innerHTML = recent.length ? recent.map(r => { const pb = !mine.some(o => o.set === r.set && o.at < r.at && o.ms <= r.ms); const pc = r.ms / (r.count || 1);
+    return `<tr><td data-l="Date">${esc(new Date(r.at).toLocaleDateString(undefined, { month:'short', day:'numeric' }))}</td><td data-l="Set"><b>${esc(setById(r.set).name)}</b></td><td data-l="Time" class="n">${pb ? '<i class="flagI" title="Best so far"></i> ' : ''}${esc(fmt(r.ms))}</td><td data-l="Per card" class="n"><i class="sdot" style="background:var(--${bandOf(pc)[1]})"></i>${secs(pc)}</td></tr>`; }).join('')
+    : '<tr><td colspan="4" class="note">No runs yet.</td></tr>';
+  showDet();
 }
+function showDet(){
+  if (!dSel) { $('dDet').textContent = 'Tap a square to see how that fact is going.'; return; }
+  const [a, b] = dSel.split('x').map(Number), e = factInfo(profId).get(Math.min(a, b) + '×' + Math.max(a, b));
+  $('dDet').innerHTML = `${a} × ${b} = ${a * b} · ` + (e ? `about <b>${secs(e.s)}</b> (${bandOf(e.s)[2].toLowerCase()}) over the last ${e.t.length} ${e.t.length === 1 ? 'try' : 'tries'}${e.miss ? ', ' + e.miss + (e.miss === 1 ? ' miss' : ' misses') : ''} · answered ${e.n} ${e.n === 1 ? 'time' : 'times'} in all` : 'not tried yet');
+}
+$('pGrid').addEventListener('click', e => { const c = e.target.closest('b[data-a]'); if (!c) return; dSel = c.dataset.a + 'x' + c.dataset.b; for (const x of $('pGrid').querySelectorAll('b.sel')) x.classList.remove('sel'); c.classList.add('sel'); showDet(); });
+$('pGrid').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('b[data-a]')) { e.preventDefault(); e.target.click(); } });
+$('pData').addEventListener('click', () => openData(profId, 'profile'));
+$('dBack').addEventListener('click', () => { if (dataFrom === 'home') { show('home','records'); renderHome(); } else openProfile(profId); });
 $('pNameIn').addEventListener('change', () => { const n = $('pNameIn').value.trim().slice(0, 20); if (n) updatePlayer(profId, { name: n }); renderProfile(); });
 let openMore = null;
 document.querySelector('#avatar').addEventListener('click', e => {
@@ -1948,6 +2229,12 @@ $('pAvBtn').addEventListener('click', () => openAvatar(profId, 'profile'));
 $('helpBtn').addEventListener('click', () => { show('help'); for (const d of document.querySelectorAll('#help details')) d.open = d === document.querySelector('#help details'); });
 $('hDone').addEventListener('click', openSplash);
 $('appVer').textContent = APP_VER;
+$('marsEgg').addEventListener('click', () => {
+  spaceOn = !spaceOn; savePrefs(); applySpace(); renderAvatar(); dressClimber(profId);
+  const t = $('aWho'); t.textContent = spaceOn ? '🚀 Space Mode on! Next stop: Olympus Mons.' : '🌍 Welcome back to Earth!';
+  setTimeout(() => { if (!$('avatar').hidden) t.textContent = nameOf(profId) + (spaceOn ? '’s astronaut' : '’s climber on the mountain'); }, 3000);
+});
+applySpace();
 $('aDone').addEventListener('click', () => { saveAName(); if (avFrom === 'profile') openProfile(profId); else openSplash(); });
 $('pMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { updatePlayer(profId, { method: b.dataset.m }); prefs.method = b.dataset.m; savePrefs(); renderProfile(); } });
 $('pGoal').addEventListener('change', () => { updatePlayer(profId, { goal: +$('pGoal').value || null }); });

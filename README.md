@@ -45,11 +45,19 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 ### Practice Mode (10 minutes)
 - A timed 10-minute session aimed at the set for the next camp.
 - Facts the child misses come back sooner. A fact counts as **learned after 2 correct in a row**.
+- **Warm-up:** each practice starts with 3 facts the player already knows well.
 - **Hints:** a tip appears after 6 seconds, and the answer after 14 seconds.
+- **1-minute sprint:** a bonus round after the full 10 minutes, with the best sprint saved.
 - The session ends by pointing to the next climb ("Climb to Camp N!"). After the summit, it suggests racing the slowest facts.
 - **Practice days this week:** Sunday to Saturday dots on the start screen. A day counts once a full session is done.
 
 ### Records and progress
+- **Climbing data page** for each player:
+  - a heat map of all 144 facts, colored by speed
+  - speed by times table
+  - best times marked with a flag, and the fastest facts and table marked with an ice axe
+  - recent runs
+- **Mountain badges:** Camps 1–10 are real mountains, each higher, from Mount Kosciuszko to Mount Everest.
 - **Every run is saved** with date, time, total time, seconds per card and misses.
 - **Best, last and full history** for each set and player, with a filter for all players or one.
 - **Slowest facts** after each run and on the Records screen.
@@ -97,9 +105,22 @@ A parent built it for their fourth grader. Learning the times tables mostly come
 
 ## Updates
 
-**Current version: 1.4.** The version number is shown at the bottom of the app's Help screen (the **?** button).
+**Current version: 1.5.** The version number is shown at the bottom of the app's Help screen (the **?** button).
 
 New versions go live here as soon as they're published. On the iPad or computer, close the app and open it again to get the latest version. Records and settings are kept.
+
+### 1.5 — December 15, 2026
+- **Climbing data page:** a page for each player with:
+  - a 12 × 12 heat map of every fact, colored from dark green (under 2 s) to red (over 8 s); tap a square for details
+  - speed for each times table
+  - best and last times, with a 🚩 flag for personal bests
+  - recent runs
+  - summary tiles, and an ice axe on the fastest facts and table
+- **Mountain badges:** each camp earns a badge named for a real mountain, each one higher, from Mount Kosciuszko (7,310 ft) to Mount Everest (29,032 ft).
+- **Practice warm-up:** each 10-minute practice starts with 3 facts the player already knows well.
+- **1-minute sprint:** after a full 10-minute practice, a bonus round to answer as many as possible. The best sprint is saved.
+- **A hidden Space Mode:** look for a tiny planet. It turns the mountain into Olympus Mons on Mars, and turns climbers into astronauts with helmets and space suits. The camps and badges become the tallest mountains in the solar system.
+- Checked that every one of the 144 facts appears in at least one of Sets 1–10 and in its times-table set.
 
 ### 1.4 — December 15, 2026
 - **Help screen:** a new **?** button under the gear on the start screen. It explains installing, answering, climbing, Practice Mode, records, music, saving and troubleshooting. The version number is shown at the bottom.
@@ -132,6 +153,9 @@ The app was first built and tested as a Claude artifact. These pieces came first
 - Practice Mode
 - focus music
 - the `.multiplymountain` data file
+
+## Planned
+- **Division mode:** the same facts in reverse (56 ÷ 8), with its own sets and records.
 
 ## How it was created
 
