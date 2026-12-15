@@ -137,6 +137,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 #splash .hello:empty{display:none}
 #splash .hello{font-size:16px;color:#ffe9a8}
 .top h1 button{all:unset;cursor:pointer}
+.hmBtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 12px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:22px;font:600 17px/1 Fredoka,sans-serif;cursor:pointer}.hmBtn svg{width:22px;height:22px}.hmBtn:hover{background:rgba(255,255,255,.12)}.hmBtn[hidden]{display:none}
 .cloud{animation:drift 9s ease-in-out infinite alternate}.cloud.b{animation-duration:12s}
 @keyframes drift{to{transform:translateX(26px)}}
 .flag{transform-origin:202px 45px;animation:wave 1.2s ease-in-out infinite alternate}
@@ -291,7 +292,7 @@ td.n{font:600 17px Fredoka,sans-serif}
 
   <header class="top">
     <h1><button id="logoBtn" title="Back to the start screen">Multiply Mountain</button></h1>
-    <div class="row"><button class="mus" data-music aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="wave" d="M2 4l4 4" stroke="currentColor" stroke-width="0"/></svg><span>Music off</span></button></div>
+    <div class="row"><button class="hmBtn" id="toSplash" title="Back to the start screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h4.5v-6h4v6h4.5V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>Home</button><button class="mus" data-music aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="wave" d="M2 4l4 4" stroke="currentColor" stroke-width="0"/></svg><span>Music off</span></button></div>
   </header>
 
   <!-- HOME -->
@@ -1217,7 +1218,7 @@ $('micBtn').addEventListener('click', () => { if (listening) { wantMic = false; 
 
 /* ---------- runs ---------- */
 const SCREENS = ['avatar','splash','home','records','profile','turn','play','done','vsdone','prdone'];
-const show = (...ids) => { for (const s of SCREENS) $(s).hidden = !ids.includes(s); document.querySelector('.top').hidden = ids.includes('splash'); scrollTo(0, 0); };
+const show = (...ids) => { for (const s of SCREENS) $(s).hidden = !ids.includes(s); document.querySelector('.top').hidden = ids.includes('splash'); $('toSplash').hidden = ids.includes('play'); scrollTo(0, 0); };
 const CAMPS = [[110,355],[275,318],[140,288],[258,258],[160,228],[240,200],[176,172],[228,146],[188,124],[212,104]];
 function openSplash(){
   $('wkDots').innerHTML = weekHTML(cur); const wn = practiceWeek(cur).filter(Boolean).length; $('wkLabel').textContent = 'Practice this week: ' + wn + (wn === 1 ? ' day' : ' days');
@@ -1242,6 +1243,7 @@ $('launchBtn').addEventListener('click', () => {
   setTimeout(() => { show('home','records'); renderHome(); }, 700);
 });
 $('logoBtn').addEventListener('click', () => { if (!playing) openSplash(); });
+$('toSplash').addEventListener('click', () => { if (!playing) openSplash(); });
 $('swBtn').addEventListener('click', () => {
   const l = $('swList');
   if (!l.hidden) { l.hidden = true; return; }
