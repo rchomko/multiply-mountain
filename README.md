@@ -16,20 +16,77 @@ Multiply Mountain is a times-tables flashcard app for kids. It covers the 144 fa
 
 A parent built it for their fourth grader. Learning the times tables mostly comes down to two things: practicing a little every day, and getting faster at the facts that still feel slow. Most apps have ads or sign-ups, or they hide the useful part: how long each fact took. This app has none of that. It loads quickly and records every run, and the mountain gives a kid something to climb toward.
 
-## What it does
+## Who it's for
 
-- **Climb the mountain.** Ten mixed sets of 30 cards run from easier to harder, and each finished set reaches the next camp. A full 144-card run, one set per times table, and a "Slowest 20" drill are also included.
-- **Answer by voice.** In Chrome on a computer, the child just says the answer. Answers like "one hundred twenty", "one-twenty" and "one two zero" all count. On an iPad, the keyboard's dictation mic does the listening.
-- **Ready, Set, Go.** A short countdown runs while the microphone wakes up, and the clock starts on "Go!".
-- **Practice Mode.** Ten-minute sessions that repeat the facts still being learned. A fact counts as learned after two correct answers in a row. Hints appear after a few seconds, and each session ends by pointing to the next camp. Practice days are tracked by week.
-- **Records.** Every run keeps its date, time, total time and seconds per card, with best, last and full history. Each player's profile shows their slowest facts, practice minutes and streaks.
-- **Players and avatars.** Each player gets a profile and a climber they design: hairstyles, caps (forward or backwards), shirts, colors.
-- **Versus mode.** Two players race the same cards in turns.
-- **Focus music.** Optional background music made in the browser: a steady beat, calm tones or brown noise. It has a mute button and a long-press volume slider.
+- **Kids learning multiplication**, roughly 2nd to 5th grade (ages 7–11), from learning the facts for the first time to building speed.
+- **Parents** who want a quick daily practice habit at home and want to see real progress: which facts are slow, how many minutes were practiced, and how many days this week.
+- **Teachers and tutors** working with a small group on one shared computer or iPad. It holds several player profiles, and versus mode suits two kids at once.
+- **Kids who need a calm, focused setup.** One card at a time, a big friendly layout, short sessions, no ads or pop-ups, and optional focus music. It was designed with ADHD-friendly practice in mind.
+- **Devices:** Chrome on a computer (Mac, Windows, Chromebook) for full voice answers, and iPad or iPhone using the keyboard's dictation mic or tapping. Phones work too.
 
-## Your data stays yours
+## Features
 
-There are no accounts, ads or tracking. Records are saved in the browser on each device. You can also keep them in a `.multiplymountain` file in a folder you choose (iCloud Drive, for example) so several devices share the same history. The Records screen can save a backup and reset history.
+### Climbing and problem sets
+- **The mountain:** ten trail camps on a cartoon mountain. Finishing Set N reaches Camp N, and the summit flag waits at the top.
+- **10 mixed sets of 30 cards**, from easier to harder. Every one of the 144 facts has a home set, and each set mixes in review facts from earlier sets.
+- **All 144 facts:** the full 1 × 1 to 12 × 12 deck in a new random order every run.
+- **One set per times table** (× 1 to × 12), each with both orders, such as 7 × 3 and 3 × 7.
+- **Slowest 20:** a drill built from the facts this player is slowest on. It changes as they improve.
+- **Ready, Set, Go:** a countdown before each run while the microphone gets ready. The child can say it along with the app, and the clock starts on "Go!".
+- **Quick animations:** stars burst for a right answer, the card shakes for a wrong one, and the next card slides straight in.
+
+### Three ways to answer
+- **Talk (computer):** say the answer out loud in Chrome; no buttons needed. It is lenient with how numbers are spoken: "one hundred twenty", "one-twenty", "one twenty", "one two zero" and "one oh eight" all count.
+- **iPad keyboard mic:** uses the iPad keyboard's dictation key, since iPad browsers don't let web pages listen directly.
+- **Tap only:** a big on-screen number pad.
+- **Microphone setup and test:** asks for microphone permission, checks that it hears the child, and goes straight into the run. It only needs doing once per browser.
+- The answer method is saved for each player.
+
+### Practice Mode (10 minutes)
+- A timed 10-minute session aimed at the set for the next camp.
+- Facts the child misses come back sooner. A fact counts as **learned after 2 correct in a row**.
+- **Hints:** a tip appears after 6 seconds, and the answer after 14 seconds.
+- The session ends by pointing to the next climb ("Climb to Camp N!"). After the summit, it suggests racing the slowest facts.
+- **Practice days this week:** Sunday to Saturday dots on the start screen. A day counts once a full session is done.
+
+### Records and progress
+- **Every run is saved** with date, time, total time, seconds per card and misses.
+- **Best, last and full history** for each set and player, with a filter for all players or one.
+- **Slowest facts** after each run and on the Records screen.
+- **Player profile stats:**
+  - timed runs done
+  - practice time, all time and this week
+  - practice days this week
+  - day streak
+  - facts answered in under 3 seconds (out of 78)
+
+### Players and versus
+- **Several players**, each with their own records and settings. Switch Player on the start screen, and a name tag shows who's climbing with a daily cheer.
+- **Versus mode:** two players take turns on the same cards, then see a head-to-head result.
+- **Climber designer (gear button):**
+  - name
+  - boy or girl
+  - skin tone
+  - 12 hairstyles: short, classic, spiky, curly, buzz, soccer, long, ponytail, bob, buns, braids, ballet bun
+  - hair color
+  - baseball cap (forward or backwards) and cap color
+  - clothes (T-shirt, hoodie, striped sweater, plaid shirt) and clothes color
+  - background color
+
+  The climber on the mountain wears the same outfit.
+
+### Music
+- Background music made live in the browser, with four choices: **Bouncy beat**, **Calm space**, **Brown noise** and **No music**.
+- **One tap mutes or unmutes** the music button; when muted, a line runs across it.
+- **Long-press the button** for a vertical volume slider.
+- Music plays softer while the microphone is listening, so it never drowns out an answer.
+
+### Data, backup and devices
+- **No account, no ads, no tracking.** Everything is stored in the browser on the device.
+- **Data file:** records, players and settings can live in a `.multiplymountain` file in a folder you choose, such as iCloud Drive, so several devices share one history. The newest change wins.
+- **All settings are remembered** between visits: player, set, mode, answer method, music and volume.
+- **Backup and reset:** save a backup file, then reset everyone's history or one player's. It asks twice before deleting, and a backup file can restore it.
+- **Home Screen app:** installs on an iPad like an app, opens full screen and works offline.
 
 ## Install it on an iPad
 
